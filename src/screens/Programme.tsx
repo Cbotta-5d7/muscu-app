@@ -38,7 +38,7 @@ export function Programme({ seanceId }: { seanceId?: string }) {
           <button type="button" aria-label="Paramètres des séances" data-testid="gear" onClick={() => navigate({ name: 'parametres' })} style={{ width: 44, height: 44, borderRadius: 22, border: 0, padding: 0, background: '#FFFFFF', boxShadow: SHADOW, color: '#5236D9', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><IcGear /></button></div>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8, flex: '0 1 auto', minHeight: 0 }}>
-        <DragList items={seance.items} keyOf={(it, i) => it.exerciseId + i} style={{ flex: '0 1 auto', minHeight: 0 }}
+        <DragList items={seance.items} keyOf={(it, i) => it.exerciseId + i} style={{ flex: '0 1 auto', minHeight: 0, overflowY: 'auto' }}
           onReorder={(a, b) => updateSeance(seance.id, { items: move(seance.items, a, b) })}
           render={(it, i, handle) => {
             const ex = exById(st, it.exerciseId)
