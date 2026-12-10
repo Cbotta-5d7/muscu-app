@@ -1,0 +1,701 @@
+{
+ "updatedAt": 1796924434829,
+ "items": [
+  {
+   "id": "chest-press",
+   "name": "Chest Press",
+   "equipment": "Machine Matrix Aura (réf. G3-S13)",
+   "muscle": "Pectoraux",
+   "rest": 120,
+   "status": "Confirmé",
+   "technique": "Poignées à mi-poitrine, dos et tête collés au dossier, pieds à plat. Pousse le siège avec ton dos.",
+   "lumbar": "",
+   "alternatives": [
+    "Dumbbell Bench Press",
+    "Smith Machine Bench Press"
+   ],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/b7851d721fff5d030a6d82fdf0629a284ae5a9a5/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/machine-chest-press"
+  },
+  {
+   "id": "pec-fly",
+   "name": "Pec Fly",
+   "equipment": "Machine Matrix Aura (Pec Fly / Rear Delt)",
+   "muscle": "Pectoraux",
+   "rest": 90,
+   "status": "Confirmé",
+   "technique": "Règle le siège pour que les poignées soient à hauteur des épaules et tes bras parallèles au sol. Dos et tête collés au dossier, pieds à plat. Coudes légèrement fléchis et fixes du début à la fin : seules les épaules bougent. Rapproche les poignées devant la poitrine en 1 s, reviens en 2 s jusqu'à sentir l'étirement des pectoraux, sans que les coudes passent derrière la ligne des épaules.",
+   "lumbar": "",
+   "alternatives": [
+    "Dumbbell Fly",
+    "Incline Dumbbell Fly"
+   ],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/f5e0e2b2c471c8da5721788764b33757ca2a72fa/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/machine-pec-fly"
+  },
+  {
+   "id": "rear-delt-fly",
+   "name": "Rear Delt Fly",
+   "equipment": "Machine Matrix Aura (Pec Fly / Rear Delt, en position inversée)",
+   "muscle": "Épaules",
+   "rest": 90,
+   "status": "Probable",
+   "technique": "Assis face à la machine, poitrine contre le dossier. Règle le siège pour que les poignées soient à hauteur des épaules. Prise neutre (paumes face à face) ou paumes vers le bas, coudes légèrement fléchis et fixes. Ouvre les bras vers l'arrière en arc de cercle jusqu'à ce que les mains soient dans l'alignement des épaules, pas au-delà. Ne serre pas trop les omoplates et ne hausse pas les épaules. Buste immobile, reviens en 2 s.",
+   "lumbar": "",
+   "alternatives": [
+    "Chest-Supported Dumbbell Rear Delt Fly"
+   ],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/b3ca5cd68a8c83f426b3ff741dc55bcc85999a66/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/machine-reverse-fly"
+  },
+  {
+   "id": "shoulder-press",
+   "name": "Shoulder Press",
+   "equipment": "Machine Matrix Aura (réf. G3-S20)",
+   "muscle": "Épaules",
+   "rest": 120,
+   "status": "Confirmé",
+   "technique": "Règle le siège pour que les poignées soient à hauteur des épaules (ou juste au-dessus) au départ. Dos, tête et bas du dos collés au dossier, pieds à plat. Prise neutre (paumes face à face) si tes épaules sont sensibles, sinon paumes vers l'avant. Coudes légèrement devant le buste, sous les poignets. Pousse vers le haut sans verrouiller, redescends en 2 s jusqu'à hauteur des épaules. Si tu cambres pour finir, la série est terminée.",
+   "lumbar": "Ne jamais décoller le bas du dos du dossier.",
+   "alternatives": [
+    "Seated Dumbbell Shoulder Press",
+    "Smith Machine Seated Shoulder Press"
+   ],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/d87fdcc182e3fb569c969b36a956c3f8f912b1b3/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/machine-overhand-overhead-press"
+  },
+  {
+   "id": "lat-pulldown",
+   "name": "Lat Pulldown",
+   "equipment": "Machine Matrix Aura (réf. G3-S30)",
+   "muscle": "Dos",
+   "rest": 120,
+   "status": "Confirmé",
+   "technique": "Règle le boudin pour bloquer les cuisses, pieds à plat. Prise un peu plus large que les épaules, paumes vers l'avant, pouces au-dessus de la barre si tu sens trop les biceps. Buste légèrement incliné en arrière (10-20°), poitrine sortie. Commence en abaissant les épaules, puis tire les coudes vers le bas et vers les hanches jusqu'à ce que la barre touche le haut de la poitrine. Jamais derrière la nuque. Remonte en 2 s jusqu'à bras tendus.",
+   "lumbar": "Pas d'élan avec le buste.",
+   "alternatives": [
+    "Assisted Pull-up",
+    "Chest-Supported Dumbbell Row"
+   ],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/a31b774d6107720f926047f05edec04edb470d09/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/machine-pulldown"
+  },
+  {
+   "id": "seated-row",
+   "name": "Seated Row",
+   "equipment": "Machine Matrix à disques, assis poitrine appuyée (poignées à 90°)",
+   "muscle": "Dos",
+   "rest": 120,
+   "status": "Confirmé",
+   "technique": "Règle le siège pour que les poignées soient à hauteur du bas de la poitrine, et le coussin pour que ta poitrine y repose bras tendus. Poignées verticales, paumes face à face, poignets droits. Poitrine collée au coussin du début à la fin. Tire les coudes vers l'arrière le long du corps, jusqu'à ce qu'ils dépassent légèrement le buste, en serrant les omoplates. Tire avec les coudes, pas avec les mains. Reviens en 2 s jusqu'à bras tendus et omoplates écartées.",
+   "lumbar": "Garder la poitrine collée à l'appui.",
+   "alternatives": [
+    "Chest-Supported Dumbbell Row",
+    "Lat Pulldown"
+   ],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/617ea4b9339f1319abc366b4534d9caff9232b1c/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/machine-seated-cable-row"
+  },
+  {
+   "id": "assisted-pull-up",
+   "name": "Assisted Pull-up",
+   "equipment": "Machine Matrix Aura (Assisted Chin / Dip)",
+   "muscle": "Dos",
+   "rest": 120,
+   "status": "Confirmé",
+   "technique": "Genoux sur le plateau, buste droit, monte en tirant les coudes vers les hanches.",
+   "lumbar": "",
+   "alternatives": [
+    "Lat Pulldown"
+   ],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/0c2ef8e6ca07d0da8cee90ca3557e293c19996e3/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://www.youtube.com/results?search_query=assisted+pull+up+machine+how+to"
+  },
+  {
+   "id": "assisted-dip",
+   "name": "Assisted Dip",
+   "equipment": "Machine Matrix Aura (Assisted Chin / Dip)",
+   "muscle": "Triceps",
+   "rest": 90,
+   "status": "Probable",
+   "technique": "Buste droit, descends jusqu'à environ 90° aux coudes, sans douleur à l'épaule.",
+   "lumbar": "",
+   "alternatives": [
+    "Triceps Press",
+    "Dumbbell Overhead Triceps Extension"
+   ],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/0c2ef8e6ca07d0da8cee90ca3557e293c19996e3/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://www.youtube.com/results?search_query=assisted+dip+machine+how+to"
+  },
+  {
+   "id": "leg-press",
+   "name": "Leg Press",
+   "equipment": "Machine Matrix Aura (réf. G3-S70)",
+   "muscle": "Quadriceps",
+   "rest": 120,
+   "status": "Confirmé",
+   "technique": "Dos et fessiers collés au dossier, poignées en main. Pieds à plat au milieu de la plateforme, écartés largeur d'épaules, pointes légèrement ouvertes. Genoux dans l'axe des pieds, sans rentrer vers l'intérieur. Descends en 2 s jusqu'à environ 90° aux genoux, et stop avant que le bassin décolle ou que le bas du dos s'arrondisse. Pousse avec tout le pied, sans verrouiller les genoux en haut.",
+   "lumbar": "Si le bassin décolle en bas, réduis l'amplitude : c'est la flexion lombaire chargée à éviter.",
+   "alternatives": [
+    "Magnum 45-degree Leg Press",
+    "Leg Extension"
+   ],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/9051c73da092604e62d75966c281c425455fcc41/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/machine-horizontal-leg-press"
+  },
+  {
+   "id": "leg-extension",
+   "name": "Leg Extension",
+   "equipment": "Machine Matrix Aura (réf. G3-S71)",
+   "muscle": "Quadriceps",
+   "rest": 75,
+   "status": "Confirmé",
+   "technique": "Règle le dossier pour que l'arrière des genoux touche le bord du siège et que l'axe de rotation de la machine soit en face de tes genoux. Le boudin repose sur le bas des tibias, juste au-dessus des chevilles. Tiens les poignées, fessiers collés au siège. Tends les jambes en 1 s sans à-coup, marque un temps en haut, redescends en 2-3 s jusqu'à environ 90°.",
+   "lumbar": "",
+   "alternatives": [
+    "Leg Press"
+   ],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/f66adfd5b04f7a821581096d8943532404244565/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/machine-leg-extension"
+  },
+  {
+   "id": "seated-leg-curl",
+   "name": "Seated Leg Curl",
+   "equipment": "Machine Matrix Aura",
+   "muscle": "Ischio-jambiers",
+   "rest": 75,
+   "status": "Probable",
+   "technique": "Règle le dossier pour que l'axe de rotation de la machine soit en face de tes genoux. Le boudin inférieur se place sous les mollets, juste au-dessus des talons. Le boudin supérieur bloque les cuisses juste au-dessus des genoux, bien serré. Buste légèrement penché en avant, poignées en main. Fléchis les jambes en 1 s le plus loin possible, redescends en 2-3 s jusqu'à jambes presque tendues.",
+   "lumbar": "Préférer cette version assise à la version allongée.",
+   "alternatives": [
+    "Prone Leg Curl"
+   ],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/4663d310bc0b610fbf8d8fb88c5c38329441f19d/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/machine-seated-leg-curl"
+  },
+  {
+   "id": "prone-leg-curl",
+   "name": "Prone Leg Curl",
+   "equipment": "Machine Matrix Aura",
+   "muscle": "Ischio-jambiers",
+   "rest": 75,
+   "status": "Probable",
+   "technique": "Bassin plaqué sur le banc, sans cambrer.",
+   "lumbar": "Risque de cambrure : charge modérée.",
+   "alternatives": [
+    "Seated Leg Curl"
+   ],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/006a074d29fa75e1d06c5a01f369e6b1bf1cfc43/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://www.youtube.com/results?search_query=lying+leg+curl+machine+how+to"
+  },
+  {
+   "id": "hip-adductor",
+   "name": "Hip Adductor",
+   "equipment": "Machine Matrix Aura",
+   "muscle": "Adducteurs",
+   "rest": 75,
+   "status": "Confirmé",
+   "technique": "Dos au dossier, amplitude confortable, contrôle le retour.",
+   "lumbar": "",
+   "alternatives": [],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/f0c0930d191d43d467624b052a26f1304cb35a1a/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/machine-hip-adduction"
+  },
+  {
+   "id": "biceps-curl",
+   "name": "Biceps Curl",
+   "equipment": "Machine Matrix Aura",
+   "muscle": "Biceps",
+   "rest": 75,
+   "status": "Probable",
+   "technique": "Coudes calés sur le pupitre. Contrôle la descente.",
+   "lumbar": "",
+   "alternatives": [
+    "Seated Dumbbell Curl",
+    "Incline Dumbbell Curl"
+   ],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/e742bda51e9e5c6784888ae1068783bdb36c4444/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/machine-bicep-curl"
+  },
+  {
+   "id": "triceps-press",
+   "name": "Triceps Press",
+   "equipment": "Machine Matrix Aura",
+   "muscle": "Triceps",
+   "rest": 75,
+   "status": "Probable",
+   "technique": "Règle le siège pour que les poignées soient à hauteur du bas de la poitrine, coudes fléchis à environ 90° au départ. Dos collé au dossier, ceinture ou cuisses bloquées si la machine le permet. Prise neutre ou paumes vers le bas, poignets droits. Coudes serrés le long du corps et fixes : pousse vers le bas uniquement en tendant les avant-bras, sans hausser les épaules ni pencher le buste. Remonte en 2 s.",
+   "lumbar": "",
+   "alternatives": [
+    "Assisted Dip",
+    "Dumbbell Lying Triceps Extension"
+   ],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/f16b7a5a86c5294945f32dcc9b9dd4d75b98837d/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://www.youtube.com/results?search_query=seated+triceps+press+machine+how+to"
+  },
+  {
+   "id": "abdominal-crunch",
+   "name": "Abdominal Crunch",
+   "equipment": "Machine Matrix Aura (réf. G3-S51)",
+   "muscle": "Abdominaux",
+   "rest": 60,
+   "status": "Confirmé",
+   "technique": "Mouvement d'enroulement du tronc.",
+   "lumbar": "À ÉVITER : flexion lombaire répétée et chargée. Remplacer par les McGill Big 3 en échauffement.",
+   "alternatives": [],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/18cc939b95aa1f7b390f22f5611b3cad78a4afc9/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/machine-crunch"
+  },
+  {
+   "id": "magnum-45-degree-leg-press",
+   "name": "Magnum 45-degree Leg Press",
+   "equipment": "Machine Magnum à charge libre",
+   "muscle": "Quadriceps",
+   "rest": 120,
+   "status": "Probable",
+   "technique": "Mêmes consignes que le Leg Press.",
+   "lumbar": "Même règle d'amplitude que le Leg Press.",
+   "alternatives": [
+    "Leg Press"
+   ],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/b6db815a9eedc484f395ea7ce1db9dd8c571e92e/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://www.youtube.com/results?search_query=45+degree+leg+press+how+to"
+  },
+  {
+   "id": "hack-squat",
+   "name": "Hack Squat",
+   "equipment": "Machine Matrix à charge libre",
+   "muscle": "Quadriceps",
+   "rest": 120,
+   "status": "Probable",
+   "technique": "Dos plaqué, butée haute.",
+   "lumbar": "À ÉVITER pour l'instant : charge axiale par les épaulières. Seulement sur avis du kiné.",
+   "alternatives": [
+    "Leg Press"
+   ],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/44b9806910273f613af4072dd6de47ecd313480e/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/machine-hack-squat"
+  },
+  {
+   "id": "hip-thrust",
+   "name": "Hip Thrust",
+   "equipment": "Machine Matrix",
+   "muscle": "Fessiers",
+   "rest": 90,
+   "status": "Probable",
+   "technique": "Fin d'amplitude contrôlée, sans cambrer.",
+   "lumbar": "À ÉVITER pour l'instant : risque d'hyperextension lombaire. Seulement sur avis du kiné.",
+   "alternatives": [
+    "Leg Press"
+   ],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/7009f01e67a38682b80793e4a115254c9a852db2/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/machine-hip-thrust"
+  },
+  {
+   "id": "smith-machine-bench-press",
+   "name": "Smith Machine Bench Press",
+   "equipment": "Smith Machine",
+   "muscle": "Pectoraux",
+   "rest": 120,
+   "status": "Probable",
+   "technique": "Dos plat sur le banc, cambrure naturelle sans pont.",
+   "lumbar": "",
+   "alternatives": [
+    "Chest Press"
+   ],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/d541eb5a3aeb4364e60163091a65adc5ce0dcfd3/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/smith-machine-bench-press"
+  },
+  {
+   "id": "smith-machine-incline-press",
+   "name": "Smith Machine Incline Press",
+   "equipment": "Smith Machine",
+   "muscle": "Pectoraux",
+   "rest": 120,
+   "status": "Probable",
+   "technique": "Banc à environ 30°, fessiers et omoplates sur le banc.",
+   "lumbar": "",
+   "alternatives": [
+    "Incline Dumbbell Press"
+   ],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/d541eb5a3aeb4364e60163091a65adc5ce0dcfd3/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://www.youtube.com/results?search_query=smith+machine+incline+bench+press+how+to"
+  },
+  {
+   "id": "smith-machine-seated-shoulder-press",
+   "name": "Smith Machine Seated Shoulder Press",
+   "equipment": "Smith Machine",
+   "muscle": "Épaules",
+   "rest": 120,
+   "status": "Probable",
+   "technique": "Banc à dossier vertical, dos plaqué.",
+   "lumbar": "Ne jamais décoller le bas du dos.",
+   "alternatives": [
+    "Shoulder Press"
+   ],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/d541eb5a3aeb4364e60163091a65adc5ce0dcfd3/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://www.youtube.com/results?search_query=smith+machine+seated+shoulder+press+how+to"
+  },
+  {
+   "id": "smith-machine-squat",
+   "name": "Smith Machine Squat",
+   "equipment": "Smith Machine",
+   "muscle": "Quadriceps",
+   "rest": 120,
+   "status": "Probable",
+   "technique": "Aucune.",
+   "lumbar": "À ÉVITER : charge axiale lourde sur les disques.",
+   "alternatives": [
+    "Leg Press"
+   ],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/d541eb5a3aeb4364e60163091a65adc5ce0dcfd3/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://www.youtube.com/results?search_query=smith+machine+squat+how+to"
+  },
+  {
+   "id": "dumbbell-bench-press",
+   "name": "Dumbbell Bench Press",
+   "equipment": "Haltères + banc plat",
+   "muscle": "Pectoraux",
+   "rest": 120,
+   "status": "Confirmé",
+   "technique": "Cambrure naturelle uniquement, sans pont. Pieds sur le banc si les lombaires tirent.",
+   "lumbar": "Pose et reprends les haltères assis, genoux d'abord.",
+   "alternatives": [
+    "Chest Press",
+    "Smith Machine Bench Press"
+   ],
+   "officialPhoto": "https://commons.wikimedia.org/wiki/Special:FilePath/Dumbbell-bench-press-1.png?width=800",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://www.youtube.com/results?search_query=dumbbell+bench+press+how+to"
+  },
+  {
+   "id": "incline-dumbbell-press",
+   "name": "Incline Dumbbell Press",
+   "equipment": "Haltères + banc incliné à 30°",
+   "muscle": "Pectoraux",
+   "rest": 120,
+   "status": "Confirmé",
+   "technique": "Banc incliné à 30° (deux crans au-dessus du plat, pas plus de 45°). Tête, omoplates et fessiers contre le banc, pieds à plat. Haltères au-dessus du haut de la poitrine, paumes vers les pieds. Descends en 2 s jusqu'à ce que les haltères arrivent au niveau des épaules, coudes à environ 45-60° du buste et sous les poignets. Remonte en rapprochant légèrement les haltères, sans les entrechoquer.",
+   "lumbar": "Pose et reprends les haltères assis, genoux d'abord, sans te pencher en avant.",
+   "alternatives": [
+    "Smith Machine Incline Press",
+    "Chest Press siège abaissé"
+   ],
+   "officialPhoto": "https://commons.wikimedia.org/wiki/Special:FilePath/Dumbbell-bench-press-1.png?width=800",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/dumbbell-incline-bench-press"
+  },
+  {
+   "id": "incline-dumbbell-fly",
+   "name": "Incline Dumbbell Fly",
+   "equipment": "Haltères + banc incliné à 30°",
+   "muscle": "Pectoraux",
+   "rest": 75,
+   "status": "Confirmé",
+   "technique": "Coudes légèrement fléchis, descends jusqu'à l'étirement sans douleur à l'épaule.",
+   "lumbar": "",
+   "alternatives": [
+    "Pec Fly"
+   ],
+   "officialPhoto": "https://commons.wikimedia.org/wiki/Special:FilePath/Dumbbell-flys-1.png?width=800",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/dumbbell-incline-chest-fly"
+  },
+  {
+   "id": "dumbbell-fly",
+   "name": "Dumbbell Fly",
+   "equipment": "Haltères + banc plat",
+   "muscle": "Pectoraux",
+   "rest": 75,
+   "status": "Confirmé",
+   "technique": "Amplitude contrôlée, coudes légèrement fléchis.",
+   "lumbar": "",
+   "alternatives": [
+    "Pec Fly"
+   ],
+   "officialPhoto": "https://commons.wikimedia.org/wiki/Special:FilePath/Dumbbell-flys-1.png?width=800",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/dumbbell-chest-fly"
+  },
+  {
+   "id": "dumbbell-lateral-raise",
+   "name": "Dumbbell Lateral Raise",
+   "equipment": "Haltères, assis sur banc avec dossier",
+   "muscle": "Épaules",
+   "rest": 75,
+   "status": "Confirmé",
+   "technique": "Assis sur un banc, dossier vertical, dos collé. Haltères le long du corps, paumes vers le corps, coudes légèrement fléchis. Monte les bras sur les côtés en menant avec les coudes, jusqu'à hauteur des épaules, pas plus haut. Les coudes restent au niveau des poignets ou légèrement au-dessus. Pas d'élan, pas de haussement d'épaules. Redescends en 2-3 s.",
+   "lumbar": "Assis et dos soutenu pour supprimer l'élan lombaire.",
+   "alternatives": [
+    "Lateral Raise sur buste en appui sur banc incliné"
+   ],
+   "officialPhoto": "https://commons.wikimedia.org/wiki/Special:FilePath/Dumbbell-lateral-raises-1.png?width=800",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/dumbbell-lateral-raise"
+  },
+  {
+   "id": "seated-dumbbell-shoulder-press",
+   "name": "Seated Dumbbell Shoulder Press",
+   "equipment": "Haltères, banc à dossier vertical",
+   "muscle": "Épaules",
+   "rest": 120,
+   "status": "Confirmé",
+   "technique": "Dos plaqué au dossier.",
+   "lumbar": "Ne jamais décoller le bas du dos.",
+   "alternatives": [
+    "Shoulder Press"
+   ],
+   "officialPhoto": "https://commons.wikimedia.org/wiki/Special:FilePath/Dumbbell-shoulder-press-1.png?width=800",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/dumbbell-seated-overhead-press"
+  },
+  {
+   "id": "chest-supported-dumbbell-rear-delt-fly",
+   "name": "Chest-Supported Dumbbell Rear Delt Fly",
+   "equipment": "Haltères, poitrine sur banc incliné",
+   "muscle": "Épaules",
+   "rest": 60,
+   "status": "Confirmé",
+   "technique": "Poitrine sur le banc, ouvre les bras sans hausser les épaules.",
+   "lumbar": "",
+   "alternatives": [
+    "Rear Delt Fly"
+   ],
+   "officialPhoto": "https://commons.wikimedia.org/wiki/Special:FilePath/Lying-rear-lateral-raise-1.png?width=800",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://www.youtube.com/results?search_query=chest+supported+dumbbell+rear+delt+fly+how+to"
+  },
+  {
+   "id": "chest-supported-dumbbell-row",
+   "name": "Chest-Supported Dumbbell Row",
+   "equipment": "Haltères, poitrine sur banc incliné",
+   "muscle": "Dos",
+   "rest": 90,
+   "status": "Confirmé",
+   "technique": "Poitrine sur le banc, tire les coudes vers les hanches.",
+   "lumbar": "",
+   "alternatives": [
+    "Seated Row"
+   ],
+   "officialPhoto": "",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://www.youtube.com/results?search_query=chest+supported+dumbbell+row+how+to"
+  },
+  {
+   "id": "incline-dumbbell-curl",
+   "name": "Incline Dumbbell Curl",
+   "equipment": "Haltères, assis sur banc incliné",
+   "muscle": "Biceps",
+   "rest": 75,
+   "status": "Confirmé",
+   "technique": "Dossier du banc à environ 60° par rapport au sol (incliné de 30° en arrière). Dos et tête collés au dossier, bras pendants à la verticale, légèrement derrière le buste. Paumes vers l'avant. Coudes immobiles et pointés vers le sol. Monte sans avancer les coudes, redescends en 2-3 s jusqu'à bras complètement tendus pour garder l'étirement. Charge plus légère qu'au curl assis.",
+   "lumbar": "",
+   "alternatives": [
+    "Biceps Curl",
+    "Seated Dumbbell Curl"
+   ],
+   "officialPhoto": "https://commons.wikimedia.org/wiki/Special:FilePath/Biceps-curl-1.png?width=800",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/dumbbell-incline-curl"
+  },
+  {
+   "id": "seated-dumbbell-curl",
+   "name": "Seated Dumbbell Curl",
+   "equipment": "Haltères, assis sur banc avec dossier",
+   "muscle": "Biceps",
+   "rest": 75,
+   "status": "Confirmé",
+   "technique": "Assis sur un banc, dossier vertical, dos et tête collés. Haltères bras tendus le long du corps, paumes vers l'avant. Coudes collés aux flancs et fixes : ils ne doivent pas avancer. Monte jusqu'à ce que les avant-bras soient presque verticaux, serre les biceps, redescends en 2-3 s jusqu'à bras tendus. Aucun balancement.",
+   "lumbar": "",
+   "alternatives": [
+    "Biceps Curl"
+   ],
+   "officialPhoto": "https://commons.wikimedia.org/wiki/Special:FilePath/Biceps-curl-1.png?width=800",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/dumbbell-seated-curl"
+  },
+  {
+   "id": "seated-dumbbell-hammer-curl",
+   "name": "Seated Dumbbell Hammer Curl",
+   "equipment": "Haltères, assis sur banc avec dossier",
+   "muscle": "Biceps",
+   "rest": 75,
+   "status": "Confirmé",
+   "technique": "Assis sur un banc, dossier vertical, dos collé. Haltères le long du corps, paumes face à face (prise marteau), qu'elles gardent toute la série. Coudes collés aux flancs et fixes. Monte jusqu'à ce que les avant-bras soient presque verticaux, redescends en 2-3 s jusqu'à bras tendus. Travaille surtout le brachial et l'avant-bras.",
+   "lumbar": "",
+   "alternatives": [
+    "Biceps Curl",
+    "Seated Dumbbell Curl"
+   ],
+   "officialPhoto": "https://commons.wikimedia.org/wiki/Special:FilePath/Bicep-hammer-curl-1.png?width=800",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/dumbbell-seated-hammer-curl"
+  },
+  {
+   "id": "dumbbell-overhead-triceps-extension",
+   "name": "Dumbbell Overhead Triceps Extension",
+   "equipment": "Haltère, assis sur banc à dossier vertical",
+   "muscle": "Triceps",
+   "rest": 75,
+   "status": "Confirmé",
+   "technique": "Dos plaqué, un haltère tenu à deux mains, descends derrière la tête jusqu'à l'étirement.",
+   "lumbar": "Côtes basses, pas de cambrure.",
+   "alternatives": [
+    "Triceps Press",
+    "Dumbbell Lying Triceps Extension"
+   ],
+   "officialPhoto": "https://commons.wikimedia.org/wiki/Special:FilePath/Seated-overhead-triceps-extension-1.gif?width=800",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/dumbbell-seated-overhead-tricep-extension"
+  },
+  {
+   "id": "dumbbell-lying-triceps-extension",
+   "name": "Dumbbell Lying Triceps Extension",
+   "equipment": "Haltères + banc plat",
+   "muscle": "Triceps",
+   "rest": 75,
+   "status": "Confirmé",
+   "technique": "Allongé sur un banc plat, pieds au sol. Haltères bras tendus au-dessus des épaules, paumes face à face (prise neutre). Bras légèrement inclinés vers la tête. Garde les bras fixes et les coudes serrés, pointés vers le plafond : seuls les avant-bras bougent. Descends en 2-3 s jusqu'à ce que les haltères arrivent à côté des tempes, puis tends les bras sans verrouiller.",
+   "lumbar": "",
+   "alternatives": [
+    "Dumbbell Overhead Triceps Extension",
+    "Triceps Press"
+   ],
+   "officialPhoto": "",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://musclewiki.com/exercise/dumbbell-skullcrusher"
+  },
+  {
+   "id": "lying-chest-press",
+   "name": "Lying Chest Press",
+   "equipment": "Machine Matrix à charge libre (banc couché guidé, sans barre libre)",
+   "muscle": "Pectoraux",
+   "rest": 120,
+   "status": "Confirmé",
+   "technique": "Règle le banc pour que les poignées soient à hauteur du milieu de la poitrine (ligne des tétons). Allongé, tête, omoplates et fessiers en contact avec le banc, pieds à plat au sol. Prise un peu plus large que les épaules, paumes vers les pieds, poignets droits dans l'axe des avant-bras. Coudes à environ 45-60° du buste (pas à 90°), juste sous la ligne des épaules. Descends en 2 s jusqu'à l'étirement de la poitrine, pousse sans verrouiller les coudes.",
+   "lumbar": "Cambrure naturelle uniquement, sans pont. Pieds sur le banc si les lombaires tirent.",
+   "alternatives": [
+    "Chest Press",
+    "Dumbbell Bench Press"
+   ],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/deb8fa9814eb6d30df7da5ee2c0b67e0b53dc5d0/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://www.youtube.com/results?search_query=plate+loaded+supine+bench+press+machine+how+to"
+  },
+  {
+   "id": "seated-calf-raise",
+   "name": "Seated Calf Raise",
+   "equipment": "Machine Matrix Magnum à charge libre (réf. MG-PL77)",
+   "muscle": "Mollets",
+   "rest": 60,
+   "status": "Probable",
+   "technique": "Assis, avant des pieds (sous les orteils) sur le bord du repose-pieds, talons dans le vide, pieds écartés largeur de hanches, pointes droites. Règle les boudins pour qu'ils appuient sur le bas des cuisses, juste au-dessus des genoux, genoux pliés à 90°. Monte un peu pour libérer la sécurité. Descends les talons le plus bas possible en 2 s et marque 1 à 2 s de pause en bas, en étirement. Monte sur la pointe des pieds le plus haut possible, sans rebond. Travaille surtout le soléaire, le muscle sous le mollet visible.",
+   "lumbar": "",
+   "alternatives": [
+    "Leg Press Calf Raise"
+   ],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/8ef661299d4fb8d1df9a24e3434fb8de7c2a386e/",
+   "video": "https://www.youtube.com/results?search_query=seated+calf+raise+machine+how+to",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false
+  }
+ ]
+}
