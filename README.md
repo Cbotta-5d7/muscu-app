@@ -47,4 +47,4 @@ Machines : photos du catalogue Matrix Fitness (fr.matrixfitness.com), affichées
 - [Приседания в тренажере Смита.jpg](https://commons.wikimedia.org/wiki/File:Приседания_в_тренажере_Смита.jpg)
 
 ## Icônes de muscles
-Silhouettes dessinées par la bibliothèque react-body-highlighter (licence MIT).
+Tracés du corps repris de react-native-body-highlighter, © 2022 ELABBASSI Hicham (licence MIT).
