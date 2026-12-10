@@ -25,6 +25,7 @@ const ROWS: Row[] = [
   ['Magnum 45-degree Leg Press', 'Machine Magnum à charge libre', 'Quadriceps', 120, 'Probable', 'Mêmes consignes que le Leg Press.', "Même règle d'amplitude que le Leg Press.", 'Leg Press'],
   ['Hack Squat', 'Machine Matrix à charge libre', 'Quadriceps', 120, 'Probable', 'Dos plaqué, butée haute.', "À ÉVITER pour l'instant : charge axiale par les épaulières. Seulement sur avis du kiné.", 'Leg Press'],
   ['Hip Thrust', 'Machine Matrix', 'Fessiers', 90, 'Probable', "Fin d'amplitude contrôlée, sans cambrer.", "À ÉVITER pour l'instant : risque d'hyperextension lombaire. Seulement sur avis du kiné.", 'Leg Press'],
+  ['Lying Chest Press', 'Machine Matrix à charge libre (banc couché guidé, sans barre libre)', 'Pectoraux', 120, 'Confirmé', 'Allongé, omoplates serrées, pieds au sol. Poignées à mi-poitrine, descends en contrôle jusqu\'à l\'étirement sans décoller les fessiers.', 'Cambrure naturelle uniquement, sans pont. Pieds sur le banc si les lombaires tirent.', 'Chest Press ; Dumbbell Bench Press'],
   ['Smith Machine Bench Press', 'Smith Machine', 'Pectoraux', 120, 'Probable', 'Dos plat sur le banc, cambrure naturelle sans pont.', 'Aucun', 'Chest Press'],
   ['Smith Machine Incline Press', 'Smith Machine', 'Pectoraux', 120, 'Probable', 'Banc à environ 30°, fessiers et omoplates sur le banc.', 'Aucun', 'Incline Dumbbell Press'],
   ['Smith Machine Seated Shoulder Press', 'Smith Machine', 'Épaules', 120, 'Probable', 'Banc à dossier vertical, dos plaqué.', 'Ne jamais décoller le bas du dos.', 'Shoulder Press'],
@@ -102,7 +103,7 @@ export function seedExercises(): Exercise[] {
 type Line = [name: string, sets: number, reps: string, rir: string, note?: string]
 const SEANCES: [name: string, title: string, lines: Line[]][] = [
   ['Séance 1', 'Pecs, dos, jambes, bras', [
-    ['Chest Press', 4, '6-10', '1-2'],
+    ['Lying Chest Press', 4, '6-10', '1-2'],
     ['Lat Pulldown', 3, '8-12', '1-2'],
     ['Leg Press', 3, '10-15', '2'],
     ['Dumbbell Lateral Raise', 4, '12-20', '0-1'],
@@ -122,7 +123,7 @@ const SEANCES: [name: string, title: string, lines: Line[]][] = [
     ['Triceps Press', 3, '10-15', '0-1', "Superset avec l'exercice précédent"],
   ]],
   ['Séance 3', 'Pecs, jambes, épaules, bras', [
-    ['Dumbbell Bench Press', 4, '8-12', '1-2'],
+    ['Lying Chest Press', 4, '8-12', '1-2'],
     ['Lat Pulldown', 3, '10-12', '1-2', 'Prise serrée neutre ou supination'],
     ['Leg Press', 2, '12-15', '2', 'Pieds un peu plus bas'],
     ['Leg Extension', 3, '12-15', '0-1'],

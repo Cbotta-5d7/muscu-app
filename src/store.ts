@@ -102,6 +102,18 @@ export async function loadAll() {
       commit('exercises', state.exercises.map(e => ((!e.officialPhoto || /wikimedia\.org/.test(e.officialPhoto)) && byName.has(e.name) ? { ...e, officialPhoto: byName.get(e.name)! } : e)))
     await kvSet('photosV2', true)
   }
+  // Une seule fois : banc couché guidé (Lying Chest Press) à la place du Chest Press (Séance 1) et du Dumbbell Bench Press (Séance 3).
+  if (files[0] && !(await kvGet('progV3'))) {
+    const ex = seedExercises().find(e => e.id === 'lying-chest-press')!
+    if (!state.exercises.some(e => e.id === ex.id)) commit('exercises', [...state.exercises, ex])
+    const swap: Record<string, [string, number, number]> = { 'seance-1': ['chest-press', 6, 10], 'seance-3': ['dumbbell-bench-press', 8, 12] }
+    if (state.seances.some(s => swap[s.id] && s.items.some(i => i.exerciseId === swap[s.id][0])))
+      commit('seances', state.seances.map(s => {
+        const w = swap[s.id]
+        return w ? { ...s, items: s.items.map(i => (i.exerciseId === w[0] ? { ...i, exerciseId: ex.id, sets: 4, repsMin: w[1], repsMax: w[2] } : i)) } : s
+      }))
+    await kvSet('progV3', true)
+  }
 }
 
 /** Remplace un type de données par la version du dépôt (synchronisation). */

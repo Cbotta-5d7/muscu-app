@@ -66,13 +66,13 @@ async function phone(browser) {
   await A.page.click('h1')
   await A.page.waitForFunction(() => document.querySelector('[data-testid="sync-text"]')?.textContent.startsWith('Synchronisé'), null, { timeout: 15000 })
   ok(['exercises.json', 'seances.json', 'sessions.json', 'sets.json'].every(p => repo.has(p)), 'dépôt vide → données initiales envoyées (4 fichiers)')
-  ok(read('exercises.json').items.length === 36, '36 exercices dans exercises.json')
+  ok(read('exercises.json').items.length === 37, '37 exercices dans exercises.json')
 
   console.log('Saisie d\'une série : envoi groupé après 2 s')
   await A.page.click(T('back'))
   await A.page.click('a[href="#muscu"]')
   await A.page.click(T('start-next'))
-  await A.page.click(T('exo-Chest Press'))
+  await A.page.click(T('exo-Lying Chest Press'))
   await A.page.fill(T('kg'), '62,5')
   await A.page.fill(T('reps'), '8')
   const p0 = puts
