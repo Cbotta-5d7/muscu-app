@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useStore, getState, setState, activeSession, restFinished, autoCloseCheck, type Route } from './store'
-import { beep, keepAwake, vibrate } from './lib/device'
+import { alarmArmed, beep, keepAwake, vibrate } from './lib/device'
 import { Header } from './ui/Header'
 import { screen } from './ui/tokens'
 import { Accueil } from './screens/Accueil'
@@ -31,8 +31,8 @@ function tick() {
     if (document.visibilityState === 'visible') restFinished(late < 3000 ? 'flash' : 'static')
     else {
       // Téléphone verrouillé ou appli en arrière-plan : bip tenté, état « repos terminé » au retour.
-      if (late < 3000) { if (s.settings.beep) beep(2); vibrate() }
-      restFinished('static', false)
+      if (late < 3000) { if (s.settings.beep && !alarmArmed()) beep(2); vibrate() }
+      restFinished('static', alarmArmed())
     }
   }
 }

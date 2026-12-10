@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useStore, ackRestDone, getState } from '../store'
-import { beep, vibrate } from '../lib/device'
+import { alarmArmed, beep, vibrate } from '../lib/device'
 import { IcPlay, IcSound } from '../ui/Icons'
 
 /** Fin du repos : écran vert. 'flash' clignote 2 s avec bip puis revient ; 'static' attend un geste. */
@@ -8,7 +8,7 @@ export function ReposFini() {
   const d = useStore(s => s.restDone)
   useEffect(() => {
     if (!d || d.mode !== 'flash') return
-    if (d.sound && getState().settings.beep) beep(2)
+    if (d.sound && getState().settings.beep && !alarmArmed()) beep(2)
     if (d.sound) vibrate()
     const t = setTimeout(ackRestDone, 2000)
     return () => clearTimeout(t)

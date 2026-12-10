@@ -4,6 +4,7 @@ import { kvGet, kvSet, photoSet } from './lib/db'
 import { seedExercises, seedSeances } from './seed'
 import { uid } from './lib/format'
 import { sync } from './lib/sync'
+import { armAlarm, disarmAlarm } from './lib/device'
 
 export type Route =
   | { name: 'muscu' }
@@ -103,7 +104,14 @@ export async function applyRemote(key: DataKey, file: { updatedAt: number; items
 }
 
 // ---------- Navigation ----------
+/** Dernière vue de l'onglet Muscu (séance ou exercice), pour y revenir depuis un autre onglet. */
+let lastMuscu: Route = { name: 'muscu' }
+export function muscuTarget(): Route {
+  if (lastMuscu.name === 'exercise' && activeSession(state) && exById(state, lastMuscu.id)) return lastMuscu
+  return { name: 'muscu' }
+}
 export function navigate(route: Route, replace = false) {
+  if (route.name === 'muscu' || route.name === 'exercise') lastMuscu = route
   setState({ route, sheet: null })
   const h = '#' + route.name + ('id' in route ? '/' + route.id : '') + ('sessionId' in route ? '/' + route.sessionId : '')
   if (replace) history.replaceState(route, '', h)
@@ -166,6 +174,7 @@ export function addSet(exerciseId: string, kg: number, reps: number) {
   const r: RestState = { exerciseId, setId: set.id, startedAt: set.ts, endsAt: set.ts + rest * 1000 }
   setState({ rest: r, restDone: null })
   saveLocal('rest', r)
+  if (state.settings.beep && !isFixture()) armAlarm(r.endsAt)
   return set
 }
 export function updateSet(id: string, kg: number, reps: number) {
@@ -181,11 +190,13 @@ export function addRest(sec: number) {
   if (!state.rest) return
   const r = { ...state.rest, endsAt: state.rest.endsAt + sec * 1000 }
   setState({ rest: r }); saveLocal('rest', r)
+  if (state.settings.beep && !isFixture()) armAlarm(r.endsAt)
 }
-export function stopRest() { setState({ rest: null }); saveLocal('rest', null) }
+export function stopRest() { disarmAlarm(); setState({ rest: null }); saveLocal('rest', null) }
 export function restFinished(mode: 'flash' | 'static', sound = true) {
   const r = state.rest
   if (!r) return
+  if (!sound) disarmAlarm()
   setState({ rest: null, restDone: { mode, exerciseId: r.exerciseId, sound } })
   saveLocal('rest', null)
 }

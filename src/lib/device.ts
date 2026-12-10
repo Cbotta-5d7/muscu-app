@@ -49,3 +49,50 @@ export async function resizePhoto(file: Blob, max = 1280): Promise<Blob> {
   c.getContext('2d')!.drawImage(bmp, 0, 0, c.width, c.height)
   return new Promise((res, rej) => c.toBlob(b => (b ? res(b) : rej(new Error('jpeg'))), 'image/jpeg', 0.8))
 }
+
+// ---- Alarme de fin de repos jouée comme un média ----
+// Un fichier audio « silence de la durée du repos + bip de 2 s » continue de jouer
+// quand une autre appli est au premier plan ou que l'écran est verrouillé.
+let alarm: HTMLAudioElement | null = null
+let alarmUrl = ''
+let alarmEnd = 0
+function alarmWav(silenceSec: number): Blob {
+  const rate = 8000, beepSec = 2
+  const n = Math.round((silenceSec + beepSec) * rate)
+  const buf = new ArrayBuffer(44 + n)
+  const v = new DataView(buf)
+  const w = (o: number, s: string) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)))
+  w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt ')
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true)
+  v.setUint32(24, rate, true); v.setUint32(28, rate, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true)
+  w(36, 'data'); v.setUint32(40, n, true)
+  const start = Math.round(silenceSec * rate)
+  for (let i = 0; i < n; i++) {
+    let s = 128
+    if (i >= start) {
+      const t = (i - start) / rate
+      const on = (t % 0.5) < 0.42 // quatre impulsions sur 2 s
+      if (on) s = 128 + (Math.sin(2 * Math.PI * 880 * t) > 0 ? 70 : -70)
+    }
+    v.setUint8(44 + i, s)
+  }
+  return new Blob([buf], { type: 'audio/wav' })
+}
+/** À appeler lors d'un geste (validation, +30 s). */
+export function armAlarm(endsAt: number) {
+  disarmAlarm()
+  try {
+    alarm ??= new Audio()
+    alarmUrl = URL.createObjectURL(alarmWav(Math.max(0, (endsAt - Date.now()) / 1000)))
+    alarm.src = alarmUrl
+    alarmEnd = endsAt
+    void alarm.play().catch(() => { alarmEnd = 0 })
+  } catch { alarmEnd = 0 }
+}
+export function disarmAlarm() {
+  alarmEnd = 0
+  if (alarm) { alarm.pause(); alarm.removeAttribute('src'); alarm.load() }
+  if (alarmUrl) { URL.revokeObjectURL(alarmUrl); alarmUrl = '' }
+}
+/** Vrai si l'alarme média est en cours : elle joue elle-même le bip. */
+export const alarmArmed = () => alarmEnd > 0 && !!alarm && !alarm.paused

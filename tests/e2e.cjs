@@ -106,6 +106,11 @@ async function noScroll(page, label) {
   await page.click(T('skip'))
   await page.clock.runFor(2300)
 
+  console.log('Onglet Muscu : retour à l\'exercice en cours')
+  await page.click('a[href="#historique"]')
+  await page.click('a[href="#muscu"]')
+  ok((await page.textContent(T('exercise-name'))) === 'Chest Press', 'Muscu ramène à Chest Press')
+
   console.log('Autre exercice')
   await page.click('[aria-label="Retour à la séance"]')
   ok((await page.textContent(T('exo-Chest Press'))).includes('3/4'), 'carte Chest Press 3/4')

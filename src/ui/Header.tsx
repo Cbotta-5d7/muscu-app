@@ -1,4 +1,4 @@
-import { useStore, activeSession, seanceById, navigate, type Route } from '../store'
+import { useStore, activeSession, seanceById, navigate, muscuTarget, type Route } from '../store'
 import { mss } from '../lib/format'
 import { C, FONT } from './tokens'
 import { IcTimer } from './Icons'
@@ -34,7 +34,7 @@ export function Header() {
       </div>
       <nav style={{ height: 52, display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', borderBottom: '1px solid #EEE8FA' }} aria-label="Onglets">
         {TABS.map(([k, label]) => (
-          <a key={k} href={'#' + k} onClick={e => { e.preventDefault(); navigate({ name: k } as Route) }} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, fontSize: 14, fontWeight: 700, textDecoration: 'none', color: k === current ? '#1D1A26' : '#6B6679', borderBottom: `3px solid ${k === current ? '#6C4DF6' : 'transparent'}` }}>
+          <a key={k} href={'#' + k} onClick={e => { e.preventDefault(); navigate(k === 'muscu' && current !== 'muscu' ? muscuTarget() : ({ name: k } as Route)) }} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, fontSize: 14, fontWeight: 700, textDecoration: 'none', color: k === current ? '#1D1A26' : '#6B6679', borderBottom: `3px solid ${k === current ? '#6C4DF6' : 'transparent'}` }}>
             {k === 'muscu' && sess && <span className="pulse" style={{ width: 8, height: 8, borderRadius: 4, background: '#6C4DF6', boxShadow: '0 0 0 4px rgba(108,77,246,0.22)' }} />}
             {label}
           </a>
