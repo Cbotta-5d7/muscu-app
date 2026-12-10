@@ -7,7 +7,7 @@ export function unlockAudio() {
     if (ctx.state === 'suspended') void ctx.resume()
   } catch { /* pas de son */ }
 }
-/** Cloche douce de fin de repos, jouée comme un son court (moins de 5 s) :
+/** Son de notification court et moderne en fin de repos, jouée comme un son court (moins de 5 s) :
  *  Android baisse la musique (Spotify) un instant au lieu de la couper. */
 export function beep(_seconds = 2) {
   try {
@@ -20,7 +20,7 @@ let bell: HTMLAudioElement | null = null
 let bellSrc = ''
 function bellUrl(): string {
   if (bellSrc) return bellSrc
-  const rate = 22050, dur = 2.4, n = Math.round(dur * rate)
+  const rate = 22050, dur = 0.8, n = Math.round(dur * rate)
   const buf = new ArrayBuffer(44 + n * 2)
   const v = new DataView(buf)
   const w = (o: number, t: string) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)))
@@ -28,18 +28,18 @@ function bellUrl(): string {
   v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true)
   v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true)
   w(36, 'data'); v.setUint32(40, n * 2, true)
-  // Deux coups de cloche (mi puis do), attaque douce, décroissance lente.
-  const strikes: [number, number][] = [[0, 659.25], [0.9, 523.25]]
+  // Deux notes brèves montantes (la puis mi), son pur, attaque nette, extinction rapide.
+  const notes: [number, number][] = [[0, 880], [0.14, 1318.5]]
   for (let i = 0; i < n; i++) {
     const t = i / rate
     let x = 0
-    for (const [t0, f] of strikes) {
+    for (const [t0, f] of notes) {
       const u = t - t0
       if (u < 0) continue
-      const env = Math.min(1, u / 0.012) * Math.exp(-u * 2.2)
-      x += env * (Math.sin(2 * Math.PI * f * u) + 0.35 * Math.sin(2 * Math.PI * f * 2.01 * u) * Math.exp(-u * 3) + 0.15 * Math.sin(2 * Math.PI * f * 3.02 * u) * Math.exp(-u * 5))
+      const env = Math.min(1, u / 0.004) * Math.exp(-u * 14)
+      x += env * (Math.sin(2 * Math.PI * f * u) + 0.12 * Math.sin(4 * Math.PI * f * u))
     }
-    v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x * 0.22)) * 32767, true)
+    v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x * 0.3)) * 32767, true)
   }
   bellSrc = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }))
   return bellSrc
