@@ -102,6 +102,13 @@ export async function loadAll() {
       commit('exercises', state.exercises.map(e => ((!e.officialPhoto || /wikimedia\.org/.test(e.officialPhoto)) && byName.has(e.name) ? { ...e, officialPhoto: byName.get(e.name)! } : e)))
     await kvSet('photosV2', true)
   }
+  // Une seule fois : photos du catalogue Matrix pour les machines.
+  if (files[0] && !(await kvGet('photosV3'))) {
+    const byName = new Map(Object.entries(OFFICIAL_PHOTOS))
+    const old = (e: Exercise) => (!e.officialPhoto || /wikimedia\.org/.test(e.officialPhoto)) && /jhtbrand/.test(byName.get(e.name) ?? '')
+    if (state.exercises.some(old)) commit('exercises', state.exercises.map(e => (old(e) ? { ...e, officialPhoto: byName.get(e.name)! } : e)))
+    await kvSet('photosV3', true)
+  }
   // Une seule fois : banc couché guidé (Lying Chest Press) à la place du Chest Press (Séance 1) et du Dumbbell Bench Press (Séance 3).
   if (files[0] && !(await kvGet('progV3'))) {
     const ex = seedExercises().find(e => e.id === 'lying-chest-press')!

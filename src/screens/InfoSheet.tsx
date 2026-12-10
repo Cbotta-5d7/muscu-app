@@ -53,7 +53,7 @@ export function InfoSheet({ exerciseId }: { exerciseId: string }) {
         <button type="button" aria-label="Fermer" data-testid="close-info" onClick={closeSheet} style={{ width: 44, height: 44, borderRadius: 22, border: 0, padding: 0, color: '#1D1A26', background: '#EEE8FA', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><IcClose /></button>
       </div>
       <div data-picture-slot style={{ position: 'relative', width: '100%', height: 220, flex: 'none', borderRadius: 26, background: '#EEE8FA', color: '#6B6679', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 600, overflow: 'hidden' }}>
-        {photo && !broken ? <img src={photo} alt={ex.name} referrerPolicy="no-referrer" onError={() => setBroken(true)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : 'Photo de la machine'}
+        {photo && !broken ? <img src={photo} alt={ex.name} referrerPolicy="no-referrer" onError={() => setBroken(true)} style={{ width: '100%', height: '100%', objectFit: photo === ex.officialPhoto ? 'contain' : 'cover', background: '#fff' }} /> : 'Photo de la machine'}
       </div>
       <input ref={file} type="file" accept="image/*" capture="environment" hidden onChange={async e => {
         const f = e.target.files?.[0]

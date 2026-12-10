@@ -22,7 +22,7 @@ npm run test:visual   # captures maquette / appli côte à côte
 Chaque envoi sur `main` déploie l'appli sur GitHub Pages (`.github/workflows/deploy.yml`).
 
 ## Crédits photos
-Photos des exercices : Wikimedia Commons (licences libres, voir chaque fichier).
+Machines : photos du catalogue Matrix Fitness (fr.matrixfitness.com), affichées par leur adresse, non stockées ici. Exercices aux haltères : Wikimedia Commons (licences libres, voir chaque fichier).
 - [Auto crunch machine.JPG](https://commons.wikimedia.org/wiki/File:Auto_crunch_machine.JPG)
 - [Bicep curl machine.jpg](https://commons.wikimedia.org/wiki/File:Bicep_curl_machine.jpg)
 - [Bicep-hammer-curl-1.png](https://commons.wikimedia.org/wiki/File:Bicep-hammer-curl-1.png)
