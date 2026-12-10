@@ -45,3 +45,6 @@ Machines : photos du catalogue Matrix Fitness (fr.matrixfitness.com), affichées
 - [Smith machine.GIF](https://commons.wikimedia.org/wiki/File:Smith_machine.GIF)
 - [SmithMachineBenchPress.JPG](https://commons.wikimedia.org/wiki/File:SmithMachineBenchPress.JPG)
 - [Приседания в тренажере Смита.jpg](https://commons.wikimedia.org/wiki/File:Приседания_в_тренажере_Смита.jpg)
+
+## Icônes de muscles
+Silhouettes dessinées par la bibliothèque react-body-highlighter (licence MIT).
