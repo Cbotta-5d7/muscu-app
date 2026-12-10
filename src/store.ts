@@ -79,6 +79,13 @@ function commit<K extends DataKey>(key: K, items: State[K]) {
   setState({ [key]: items } as Partial<State>)
   void persist([key])
 }
+/** Changement fait par une migration : si l'utilisateur n'a jamais modifié ces données (date 0), on garde la date 0
+ *  pour qu'un appareil neuf n'écrase pas le dépôt ; sinon c'est un enregistrement normal. */
+function migCommit<K extends DataKey>(key: K, items: State[K]) {
+  if (state.updatedAt[key]) return commit(key, items)
+  setState({ [key]: items } as Partial<State>)
+  if (!isFixture()) void kvSet(key, { updatedAt: 0, items })
+}
 const saveLocal = (k: 'settings' | 'rest', v: unknown) => { if (!isFixture()) void kvSet(k, v) }
 
 export async function loadAll() {
@@ -100,28 +107,28 @@ export async function loadAll() {
   if (files[0] && !(await kvGet('photosV2'))) {
     const byName = new Map(Object.entries(OFFICIAL_PHOTOS))
     if (state.exercises.some(e => (!e.officialPhoto || /wikimedia\.org/.test(e.officialPhoto)) && byName.has(e.name)))
-      commit('exercises', state.exercises.map(e => ((!e.officialPhoto || /wikimedia\.org/.test(e.officialPhoto)) && byName.has(e.name) ? { ...e, officialPhoto: byName.get(e.name)! } : e)))
+      migCommit('exercises', state.exercises.map(e => ((!e.officialPhoto || /wikimedia\.org/.test(e.officialPhoto)) && byName.has(e.name) ? { ...e, officialPhoto: byName.get(e.name)! } : e)))
     await kvSet('photosV2', true)
   }
   // Une seule fois : photos du catalogue Matrix pour les machines.
   if (files[0] && !(await kvGet('photosV3'))) {
     const byName = new Map(Object.entries(OFFICIAL_PHOTOS))
     const old = (e: Exercise) => (!e.officialPhoto || /wikimedia\.org/.test(e.officialPhoto)) && /jhtbrand/.test(byName.get(e.name) ?? '')
-    if (state.exercises.some(old)) commit('exercises', state.exercises.map(e => (old(e) ? { ...e, officialPhoto: byName.get(e.name)! } : e)))
+    if (state.exercises.some(old)) migCommit('exercises', state.exercises.map(e => (old(e) ? { ...e, officialPhoto: byName.get(e.name)! } : e)))
     await kvSet('photosV3', true)
   }
   // Une seule fois : liens vidéo par défaut.
   if (files[0] && !(await kvGet('videosV1'))) {
-    if (state.exercises.some(e => !e.video && VIDEOS[e.name])) commit('exercises', state.exercises.map(e => (!e.video && VIDEOS[e.name] ? { ...e, video: VIDEOS[e.name] } : e)))
+    if (state.exercises.some(e => !e.video && VIDEOS[e.name])) migCommit('exercises', state.exercises.map(e => (!e.video && VIDEOS[e.name] ? { ...e, video: VIDEOS[e.name] } : e)))
     await kvSet('videosV1', true)
   }
   // Une seule fois : banc couché guidé (Lying Chest Press) à la place du Chest Press (Séance 1) et du Dumbbell Bench Press (Séance 3).
   if (files[0] && !(await kvGet('progV3'))) {
     const ex = seedExercises().find(e => e.id === 'lying-chest-press')!
-    if (!state.exercises.some(e => e.id === ex.id)) commit('exercises', [...state.exercises, ex])
+    if (!state.exercises.some(e => e.id === ex.id)) migCommit('exercises', [...state.exercises, ex])
     const swap: Record<string, [string, number, number]> = { 'seance-1': ['chest-press', 6, 10], 'seance-3': ['dumbbell-bench-press', 8, 12] }
     if (state.seances.some(s => swap[s.id] && s.items.some(i => i.exerciseId === swap[s.id][0])))
-      commit('seances', state.seances.map(s => {
+      migCommit('seances', state.seances.map(s => {
         const w = swap[s.id]
         return w ? { ...s, items: s.items.map(i => (i.exerciseId === w[0] ? { ...i, exerciseId: ex.id, sets: 4, repsMin: w[1], repsMax: w[2] } : i)) } : s
       }))
@@ -130,26 +137,26 @@ export async function loadAll() {
   // Une seule fois : programme mardi / mercredi / vendredi (poussée + jambes, tirage, complète légère).
   if (files[0] && !(await kvGet('progV4'))) {
     const seeds = new Map(seedSeances().map(s => [s.id, s]))
-    commit('seances', state.seances.map(s => (seeds.has(s.id) ? { ...s, title: seeds.get(s.id)!.title, items: seeds.get(s.id)!.items } : s)))
+    migCommit('seances', state.seances.map(s => (seeds.has(s.id) ? { ...s, title: seeds.get(s.id)!.title, items: seeds.get(s.id)!.items } : s)))
     await kvSet('progV4', true)
   }
   // Une seule fois : séance 3 en alternance pecs/dos et biceps/triceps.
   if (files[0] && !(await kvGet('progV5'))) {
     const s3 = seedSeances().find(s => s.id === 'seance-3')!
     const note = new Map(s3.items.map(i => [i.exerciseId, i.note]))
-    commit('seances', state.seances.map(s => (s.id === 'seance-3' ? { ...s, items: s.items.map(i => (note.has(i.exerciseId) ? { ...i, note: note.get(i.exerciseId)! } : i)) } : s)))
+    migCommit('seances', state.seances.map(s => (s.id === 'seance-3' ? { ...s, items: s.items.map(i => (note.has(i.exerciseId) ? { ...i, note: note.get(i.exerciseId)! } : i)) } : s)))
     await kvSet('progV5', true)
   }
   // Une seule fois : Shoulder Press ajouté à la séance 1.
   if (files[0] && !(await kvGet('progV6'))) {
     const s1 = seedSeances().find(s => s.id === 'seance-1')!
-    commit('seances', state.seances.map(s => (s.id === 'seance-1' ? { ...s, items: s1.items } : s)))
+    migCommit('seances', state.seances.map(s => (s.id === 'seance-1' ? { ...s, items: s1.items } : s)))
     await kvSet('progV6', true)
   }
   // Une seule fois : fourchettes de répétitions resserrées (8-10 / 10-12 / 12-15).
   if (files[0] && !(await kvGet('progV7'))) {
     const seeds = new Map(seedSeances().map(s => [s.id, s]))
-    commit('seances', state.seances.map(s => {
+    migCommit('seances', state.seances.map(s => {
       const ref = seeds.get(s.id)
       if (!ref) return s
       return { ...s, items: s.items.map(i => { const r = ref.items.find(x => x.exerciseId === i.exerciseId); return r ? { ...i, repsMin: r.repsMin, repsMax: r.repsMax } : i }) }
@@ -159,7 +166,7 @@ export async function loadAll() {
   // Une seule fois : position des mains précisée pour les tirages.
   if (files[0] && !(await kvGet('progV8'))) {
     const seeds = new Map(seedSeances().map(s => [s.id, s]))
-    commit('seances', state.seances.map(s => {
+    migCommit('seances', state.seances.map(s => {
       const ref = seeds.get(s.id)
       if (!ref) return s
       return { ...s, items: s.items.map(i => { const r = ref.items.find(x => x.exerciseId === i.exerciseId); return r && r.note ? { ...i, note: r.note } : i }) }
@@ -169,20 +176,20 @@ export async function loadAll() {
   // Une seule fois : Seated Row = rowing à disques poitrine appuyée (pas la machine à taquet).
   if (files[0] && !(await kvGet('exV1'))) {
     const ref = seedExercises().find(e => e.id === 'seated-row')!
-    commit('exercises', state.exercises.map(e => (e.id === 'seated-row' ? { ...e, equipment: ref.equipment, officialPhoto: /aa15e4179c5d/.test(e.officialPhoto) ? ref.officialPhoto : e.officialPhoto } : e)))
+    migCommit('exercises', state.exercises.map(e => (e.id === 'seated-row' ? { ...e, equipment: ref.equipment, officialPhoto: /aa15e4179c5d/.test(e.officialPhoto) ? ref.officialPhoto : e.officialPhoto } : e)))
     await kvSet('exV1', true)
   }
   // Une seule fois : curl haltères assis à la place de la machine à curl.
   if (files[0] && !(await kvGet('progV9'))) {
     const ref = seedSeances().find(s => s.id === 'seance-2')!.items.find(i => i.exerciseId === 'seated-dumbbell-curl')!
-    commit('seances', state.seances.map(s => (s.id === 'seance-2' ? { ...s, items: s.items.map(i => (i.exerciseId === 'biceps-curl' ? { ...ref } : i)) } : s)))
+    migCommit('seances', state.seances.map(s => (s.id === 'seance-2' ? { ...s, items: s.items.map(i => (i.exerciseId === 'biceps-curl' ? { ...ref } : i)) } : s)))
     await kvSet('progV9', true)
   }
   // Une seule fois : dernière séance de chaque exercice reprise de l'ancienne appli.
   if (files[0] && !(await kvGet('importV1'))) {
     if (!state.sessions.some(x => x.id.startsWith('old-'))) {
-      commit('sessions', [...OLD_SESSIONS, ...state.sessions])
-      commit('sets', [...OLD_SETS, ...state.sets])
+      migCommit('sessions', [...OLD_SESSIONS, ...state.sessions])
+      migCommit('sets', [...OLD_SETS, ...state.sets])
     }
     await kvSet('importV1', true)
   }

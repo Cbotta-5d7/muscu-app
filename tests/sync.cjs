@@ -114,7 +114,7 @@ async function phone(browser) {
   await B.page.click('a[href="#historique"]')
   const txt = await B.page.textContent('#root')
   ok(txt.includes('62,5×8') && txt.includes('65×8'), 'séries de A visibles sur B')
-  ok(read('sets.json').items.length === 2, 'B n\'a pas écrasé le dépôt avec ses données vides')
+  ok(read('sets.json').items.filter(x => !x.id.startsWith('old-')).length === 2, 'B n\'a pas écrasé le dépôt avec ses données vides')
 
   await browser.close(); server.close()
   console.log(failures ? `\n${failures} échec(s)` : '\nTout est passé.')
