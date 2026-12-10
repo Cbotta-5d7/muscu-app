@@ -165,6 +165,12 @@ export async function loadAll() {
     }))
     await kvSet('progV8', true)
   }
+  // Une seule fois : Seated Row = rowing à disques poitrine appuyée (pas la machine à taquet).
+  if (files[0] && !(await kvGet('exV1'))) {
+    const ref = seedExercises().find(e => e.id === 'seated-row')!
+    commit('exercises', state.exercises.map(e => (e.id === 'seated-row' ? { ...e, equipment: ref.equipment, officialPhoto: /aa15e4179c5d/.test(e.officialPhoto) ? ref.officialPhoto : e.officialPhoto } : e)))
+    await kvSet('exV1', true)
+  }
 }
 
 /** Remplace un type de données par la version du dépôt (synchronisation). */
