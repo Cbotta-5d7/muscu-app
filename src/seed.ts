@@ -45,9 +45,38 @@ const ROWS: Row[] = [
   ['Dumbbell Lying Triceps Extension', 'Haltères + banc plat', 'Triceps', 75, 'Confirmé', 'Allongé, coudes orientés légèrement vers l\'arrière, descends les haltères près de la tête.', 'Aucun', 'Dumbbell Overhead Triceps Extension ; Triceps Press'],
 ]
 
-// URL des photos officielles Matrix : matrixfitness.com était inaccessible lors de la construction,
-// les champs restent vides (modifiables dans la bulle info).
-const OFFICIAL_PHOTOS: Record<string, string> = {}
+// Photos : matrixfitness.com n'étant pas accessible lors de la construction, photos équivalentes
+// libres de droits issues de Wikimedia Commons (affichées par leur URL, non copiées dans le dépôt).
+export const OFFICIAL_PHOTOS: Record<string, string> = {
+  "Chest Press": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Girl_doing_chest_press_machine_exercise.jpg/960px-Girl_doing_chest_press_machine_exercise.jpg",
+  "Pec Fly": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Pec_deck_Fly.jpg/960px-Pec_deck_Fly.jpg",
+  "Rear Delt Fly": "https://upload.wikimedia.org/wikipedia/commons/5/51/Lying-rear-lateral-raise-1.png_unscaled",
+  "Shoulder Press": "https://upload.wikimedia.org/wikipedia/commons/1/15/Dumbbell-shoulder-press-1.png_unscaled",
+  "Lat Pulldown": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Lat_Pull_down_Machine.jpg/960px-Lat_Pull_down_Machine.jpg",
+  "Leg Press": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Leg_press_machine.jpg/960px-Leg_press_machine.jpg",
+  "Leg Extension": "https://upload.wikimedia.org/wikipedia/commons/3/36/LegExtensionMachineExercise.JPG_unscaled",
+  "Seated Leg Curl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Seated-leg-curl-1.png_unscaled",
+  "Prone Leg Curl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/LyingLegCurlMachineExercise.JPG_unscaled",
+  "Biceps Curl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Bicep_curl_machine.jpg/960px-Bicep_curl_machine.jpg",
+  "Abdominal Crunch": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Auto_crunch_machine.JPG/960px-Auto_crunch_machine.JPG",
+  "Magnum 45-degree Leg Press": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Leg_press_machine_loaded_with_plates.jpg/960px-Leg_press_machine_loaded_with_plates.jpg",
+  "Hack Squat": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/David_Jobson_%26_Ziggy_Chima%3B_machine_hack_squat.jpg/960px-David_Jobson_%26_Ziggy_Chima%3B_machine_hack_squat.jpg",
+  "Smith Machine Bench Press": "https://upload.wikimedia.org/wikipedia/commons/4/43/SmithMachineBenchPress.JPG_unscaled",
+  "Smith Machine Incline Press": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Smith_machine.GIF_unscaled",
+  "Smith Machine Seated Shoulder Press": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Smith_machine.GIF_unscaled",
+  "Smith Machine Squat": "https://upload.wikimedia.org/wikipedia/commons/a/ad/%D0%9F%D1%80%D0%B8%D1%81%D0%B5%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F_%D0%B2_%D1%82%D1%80%D0%B5%D0%BD%D0%B0%D0%B6%D0%B5%D1%80%D0%B5_%D0%A1%D0%BC%D0%B8%D1%82%D0%B0.jpg_unscaled",
+  "Dumbbell Bench Press": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Dumbbell-bench-press-1.png_unscaled",
+  "Incline Dumbbell Press": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Dumbbell-bench-press-1.png_unscaled",
+  "Incline Dumbbell Fly": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Dumbbell-flys-1.png_unscaled",
+  "Dumbbell Fly": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Dumbbell-flys-1.png_unscaled",
+  "Dumbbell Lateral Raise": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Dumbbell-lateral-raises-1.png_unscaled",
+  "Seated Dumbbell Shoulder Press": "https://upload.wikimedia.org/wikipedia/commons/1/15/Dumbbell-shoulder-press-1.png_unscaled",
+  "Chest-Supported Dumbbell Rear Delt Fly": "https://upload.wikimedia.org/wikipedia/commons/5/51/Lying-rear-lateral-raise-1.png_unscaled",
+  "Incline Dumbbell Curl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Biceps-curl-1.png_unscaled",
+  "Seated Dumbbell Curl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Biceps-curl-1.png_unscaled",
+  "Seated Dumbbell Hammer Curl": "https://upload.wikimedia.org/wikipedia/commons/6/66/Bicep-hammer-curl-1.png_unscaled",
+  "Dumbbell Overhead Triceps Extension": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Seated-overhead-triceps-extension-1.gif_unscaled",
+}
 
 export const slug = (s: string) =>
   s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')

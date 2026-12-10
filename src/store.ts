@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import type { DataKey, Exercise, RestState, Seance, SeanceItem, Session, SetEntry, Settings } from './types'
 import { kvGet, kvSet, photoSet } from './lib/db'
-import { seedExercises, seedSeances } from './seed'
+import { seedExercises, seedSeances, OFFICIAL_PHOTOS } from './seed'
 import { uid } from './lib/format'
 import { sync } from './lib/sync'
 import { armAlarm, disarmAlarm } from './lib/device'
@@ -95,6 +95,13 @@ export async function loadAll() {
   patch.rest = (await kvGet<RestState | null>('rest')) ?? null
   setState({ ...patch, loaded: true })
   if (!files[0]) await Promise.all(keys.map(k => kvSet(k, { updatedAt: 0, items: state[k] })))
+  // Une seule fois : photos ajoutées après la première installation, sur les exercices sans photo.
+  if (files[0] && !(await kvGet('photosV1'))) {
+    const byName = new Map(Object.entries(OFFICIAL_PHOTOS))
+    if (state.exercises.some(e => !e.officialPhoto && byName.has(e.name)))
+      commit('exercises', state.exercises.map(e => (!e.officialPhoto && byName.has(e.name) ? { ...e, officialPhoto: byName.get(e.name)! } : e)))
+    await kvSet('photosV1', true)
+  }
 }
 
 /** Remplace un type de données par la version du dépôt (synchronisation). */
