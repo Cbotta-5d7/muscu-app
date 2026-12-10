@@ -139,6 +139,12 @@ export async function loadAll() {
     commit('seances', state.seances.map(s => (s.id === 'seance-3' ? { ...s, items: s.items.map(i => (note.has(i.exerciseId) ? { ...i, note: note.get(i.exerciseId)! } : i)) } : s)))
     await kvSet('progV5', true)
   }
+  // Une seule fois : Shoulder Press ajouté à la séance 1.
+  if (files[0] && !(await kvGet('progV6'))) {
+    const s1 = seedSeances().find(s => s.id === 'seance-1')!
+    commit('seances', state.seances.map(s => (s.id === 'seance-1' ? { ...s, items: s1.items } : s)))
+    await kvSet('progV6', true)
+  }
 }
 
 /** Remplace un type de données par la version du dépôt (synchronisation). */

@@ -154,8 +154,9 @@ const SEANCES: [name: string, title: string, lines: Line[]][] = [
   ['Séance 1', 'Pecs, épaules, triceps, jambes', [
     ['Lying Chest Press', 4, '6-10', '1-2'],
     ['Incline Dumbbell Press', 3, '8-12', '1-2'],
-    ['Pec Fly', 3, '12-15', '0-1'],
-    ['Dumbbell Lateral Raise', 3, '12-20', '0-1', 'Léger, sans dépasser la hauteur des épaules'],
+    ['Shoulder Press', 3, '8-12', '1-2', "Arrête la série si l'épaule fait mal"],
+    ['Pec Fly', 2, '12-15', '0-1'],
+    ['Dumbbell Lateral Raise', 2, '12-20', '0-1', 'Léger, sans dépasser la hauteur des épaules'],
     ['Dumbbell Lying Triceps Extension', 3, '10-15', '0-1'],
     ['Leg Extension', 2, '12-15', '0-1'],
     ['Leg Press', 2, '10-15', '1-2', 'Stop avant que le bassin décolle'],

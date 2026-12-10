@@ -46,7 +46,7 @@ async function noScroll(page, label) {
   ok((await page.textContent(T('start-next'))).includes('Séance 1 · Pecs, épaules, triceps, jambes'), 'carte « Suivante » = Séance 1')
   await page.click(T('start-next'))
   await page.waitForSelector(T('session-card'))
-  ok(await page.locator('[data-testid^="exo-"]').count() === 7, '7 cartes d\'exercice')
+  ok(await page.locator('[data-testid^="exo-"]').count() === 8, '8 cartes d\'exercice')
   ok((await page.textContent(T('exo-Lying Chest Press'))).includes('Pectoraux · 6-10 reps'), 'deuxième ligne « Pectoraux · 6-10 reps »')
   await noScroll(page, 'Muscu, Séance 1')
 
@@ -147,7 +147,7 @@ async function noScroll(page, label) {
   await page.click('[aria-label="Retour à la séance"]')
   await page.click(T('finish'))
   await page.waitForSelector(T('resume'))
-  ok((await page.textContent(T('resume-sets'))).replace(/\s/g, '') === '3/20+1', 'résumé 3/20 +1')
+  ok((await page.textContent(T('resume-sets'))).replace(/\s/g, '') === '3/21+1', 'résumé 3/21 +1')
   await page.click(T('close-resume'))
   ok((await page.textContent(T('start-next'))).includes('Séance 2'), 'suivante = Séance 2')
 
