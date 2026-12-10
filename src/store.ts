@@ -126,6 +126,12 @@ export async function loadAll() {
       }))
     await kvSet('progV3', true)
   }
+  // Une seule fois : programme mardi / mercredi / vendredi (poussée + jambes, tirage, complète légère).
+  if (files[0] && !(await kvGet('progV4'))) {
+    const seeds = new Map(seedSeances().map(s => [s.id, s]))
+    commit('seances', state.seances.map(s => (seeds.has(s.id) ? { ...s, title: seeds.get(s.id)!.title, items: seeds.get(s.id)!.items } : s)))
+    await kvSet('progV4', true)
+  }
 }
 
 /** Remplace un type de données par la version du dépôt (synchronisation). */

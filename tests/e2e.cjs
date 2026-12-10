@@ -43,7 +43,7 @@ async function noScroll(page, label) {
   await page.waitForSelector(T('start-next'))
 
   console.log('Démarrer la Séance 1')
-  ok((await page.textContent(T('start-next'))).includes('Séance 1 · Pecs, dos, jambes, bras'), 'carte « Suivante » = Séance 1')
+  ok((await page.textContent(T('start-next'))).includes('Séance 1 · Pecs, épaules, triceps, jambes'), 'carte « Suivante » = Séance 1')
   await page.click(T('start-next'))
   await page.waitForSelector(T('session-card'))
   ok(await page.locator('[data-testid^="exo-"]').count() === 7, '7 cartes d\'exercice')
@@ -147,7 +147,7 @@ async function noScroll(page, label) {
   await page.click('[aria-label="Retour à la séance"]')
   await page.click(T('finish'))
   await page.waitForSelector(T('resume'))
-  ok((await page.textContent(T('resume-sets'))).replace(/\s/g, '') === '3/22+1', 'résumé 3/22 +1')
+  ok((await page.textContent(T('resume-sets'))).replace(/\s/g, '') === '3/20+1', 'résumé 3/20 +1')
   await page.click(T('close-resume'))
   ok((await page.textContent(T('start-next'))).includes('Séance 2'), 'suivante = Séance 2')
 
@@ -165,13 +165,13 @@ async function noScroll(page, label) {
   console.log('Programme : modifier les répétitions')
   await page.click('a[href="#programme"]')
   await noScroll(page, 'Programme, Séance 1')
-  await page.locator(T('prog-row')).nth(2).click()
-  await page.fill(T('item-max'), '12')
+  await page.locator(T('prog-row')).nth(1).click()
+  await page.fill(T('item-max'), '10')
   await page.click(T('close-item'))
-  ok((await page.locator(T('prog-row')).nth(2).textContent()).includes('10-12 reps'), 'Leg Press 10-12 reps')
-  for (const s of ['Séance 2', 'Séance 3']) {
+  ok((await page.locator(T('prog-row')).nth(1).textContent()).includes('8-10 reps'), 'Incline Dumbbell Press 8-10 reps')
+  for (const [s, n] of [['Séance 2', 6], ['Séance 3', 7]]) {
     await page.click(T('tab-' + s))
-    ok(await page.locator(T('prog-row')).count() === 9, `${s} : 9 exercices`)
+    ok(await page.locator(T('prog-row')).count() === n, `${s} : ${n} exercices`)
     await noScroll(page, `Programme, ${s}`)
   }
 
@@ -184,13 +184,13 @@ async function noScroll(page, label) {
   ok(await page.locator(T('param-seance')).count() === 5, 'Séance 1 dupliquée (5 séances)')
   ok((await page.textContent(T('sync-text'))).includes('Jeton non renseigné'), 'état de synchronisation affiché')
 
-  console.log('Séance de 9 exercices sans défilement')
+  console.log('Séance 2 sans défilement')
   await page.click(T('back'))
   await page.click(T('tab-Séance 2'))
   await page.click(T('launch'))
   await page.waitForSelector(T('session-card'))
-  ok(await page.locator('[data-testid^="exo-"]').count() === 9, '9 cartes')
-  await noScroll(page, 'Muscu, Séance 2 (9 exercices)')
+  ok(await page.locator('[data-testid^="exo-"]').count() === 6, '6 cartes')
+  await noScroll(page, 'Muscu, Séance 2')
   await page.click(T('exo-Seated Row'))
   await noScroll(page, 'écran exercice, Séance 2')
 

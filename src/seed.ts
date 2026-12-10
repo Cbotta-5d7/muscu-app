@@ -151,36 +151,31 @@ export function seedExercises(): Exercise[] {
 
 type Line = [name: string, sets: number, reps: string, rir: string, note?: string]
 const SEANCES: [name: string, title: string, lines: Line[]][] = [
-  ['Séance 1', 'Pecs, dos, jambes, bras', [
+  ['Séance 1', 'Pecs, épaules, triceps, jambes', [
     ['Lying Chest Press', 4, '6-10', '1-2'],
-    ['Lat Pulldown', 3, '8-12', '1-2'],
-    ['Leg Press', 3, '10-15', '2'],
-    ['Dumbbell Lateral Raise', 4, '12-20', '0-1'],
-    ['Pec Fly', 2, '10-15', '0-1'],
-    ['Dumbbell Overhead Triceps Extension', 3, '10-15', '0-1', "Superset avec l'exercice suivant"],
-    ['Biceps Curl', 3, '10-15', '0-1', "Superset avec l'exercice précédent"],
+    ['Incline Dumbbell Press', 3, '8-12', '1-2'],
+    ['Pec Fly', 3, '12-15', '0-1'],
+    ['Dumbbell Lateral Raise', 3, '12-20', '0-1', 'Léger, sans dépasser la hauteur des épaules'],
+    ['Dumbbell Lying Triceps Extension', 3, '10-15', '0-1'],
+    ['Leg Extension', 2, '12-15', '0-1'],
+    ['Leg Press', 2, '10-15', '1-2', 'Stop avant que le bassin décolle'],
   ]],
-  ['Séance 2', 'Pecs haut, épaules, dos, bras', [
-    ['Incline Dumbbell Press', 4, '8-12', '1-2'],
-    ['Seated Row', 3, '8-12', '1-2'],
-    ['Shoulder Press', 3, '8-12', '1-2'],
-    ['Seated Leg Curl', 2, '10-15', '1-2'],
-    ['Pec Fly', 2, '10-15', '0-1'],
-    ['Dumbbell Lateral Raise', 3, '12-20', '0-1'],
+  ['Séance 2', 'Dos, biceps, ischios', [
+    ['Lat Pulldown', 4, '8-12', '1-2'],
+    ['Seated Row', 4, '8-12', '1-2'],
     ['Rear Delt Fly', 2, '12-20', '0-1'],
-    ['Incline Dumbbell Curl', 3, '10-15', '0-1', "Superset avec l'exercice suivant"],
-    ['Triceps Press', 3, '10-15', '0-1', "Superset avec l'exercice précédent"],
+    ['Biceps Curl', 3, '10-15', '0-1'],
+    ['Incline Dumbbell Curl', 2, '10-15', '0-1'],
+    ['Seated Leg Curl', 2, '10-15', '0-1'],
   ]],
-  ['Séance 3', 'Pecs, jambes, épaules, bras', [
+  ['Séance 3', 'Complète, plus légère', [
     ['Lying Chest Press', 4, '8-12', '1-2'],
-    ['Lat Pulldown', 3, '10-12', '1-2', 'Prise serrée neutre ou supination'],
-    ['Leg Press', 2, '12-15', '2', 'Pieds un peu plus bas'],
-    ['Leg Extension', 3, '12-15', '0-1'],
-    ['Seated Leg Curl', 2, '10-15', '1'],
-    ['Dumbbell Lateral Raise', 4, '12-20', '0-1'],
-    ['Incline Dumbbell Fly', 2, '12-15', '1'],
-    ['Seated Dumbbell Hammer Curl', 3, '10-15', '0-1', "Superset avec l'exercice suivant"],
-    ['Dumbbell Lying Triceps Extension', 3, '10-15', '0-1', "Superset avec l'exercice précédent"],
+    ['Lat Pulldown', 3, '10-12', '1-2', 'Prise serrée neutre'],
+    ['Seated Dumbbell Hammer Curl', 2, '10-15', '0-1'],
+    ['Triceps Press', 2, '10-15', '0-1'],
+    ['Leg Extension', 2, '12-15', '0-1'],
+    ['Leg Press', 2, '10-15', '1-2', 'Stop avant que le bassin décolle'],
+    ['Seated Leg Curl', 2, '10-15', '0-1'],
   ]],
 ]
 
