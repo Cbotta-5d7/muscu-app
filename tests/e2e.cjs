@@ -198,7 +198,7 @@ async function noScroll(page, label) {
   await page.reload()
   await page.waitForSelector('#root > div')
   await page.click('a[href="#historique"]')
-  ok(await page.locator(T('hist-session')).count() === 1, 'historique conservé (IndexedDB)')
+  ok(await page.locator(T('hist-session')).count() === 7, 'historique conservé (IndexedDB), avec les 6 séances importées')
 
   await page.screenshot({ path: path.join(process.argv[2] || '.', 'e2e-last.png') })
   await browser.close(); server.close()

@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import type { DataKey, Exercise, RestState, Seance, SeanceItem, Session, SetEntry, Settings } from './types'
 import { kvGet, kvSet, photoSet } from './lib/db'
+import { OLD_SESSIONS, OLD_SETS } from './importAncien'
 import { seedExercises, seedSeances, OFFICIAL_PHOTOS, VIDEOS } from './seed'
 import { uid } from './lib/format'
 import { sync } from './lib/sync'
@@ -176,6 +177,14 @@ export async function loadAll() {
     const ref = seedSeances().find(s => s.id === 'seance-2')!.items.find(i => i.exerciseId === 'seated-dumbbell-curl')!
     commit('seances', state.seances.map(s => (s.id === 'seance-2' ? { ...s, items: s.items.map(i => (i.exerciseId === 'biceps-curl' ? { ...ref } : i)) } : s)))
     await kvSet('progV9', true)
+  }
+  // Une seule fois : dernière séance de chaque exercice reprise de l'ancienne appli.
+  if (files[0] && !(await kvGet('importV1'))) {
+    if (!state.sessions.some(x => x.id.startsWith('old-'))) {
+      commit('sessions', [...OLD_SESSIONS, ...state.sessions])
+      commit('sets', [...OLD_SETS, ...state.sets])
+    }
+    await kvSet('importV1', true)
   }
 }
 
