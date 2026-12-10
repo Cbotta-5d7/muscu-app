@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import type { DataKey, Exercise, RestState, Seance, SeanceItem, Session, SetEntry, Settings } from './types'
 import { kvGet, kvSet, photoSet } from './lib/db'
-import { seedExercises, seedSeances, OFFICIAL_PHOTOS } from './seed'
+import { seedExercises, seedSeances, OFFICIAL_PHOTOS, VIDEOS } from './seed'
 import { uid } from './lib/format'
 import { sync } from './lib/sync'
 import { armAlarm, disarmAlarm } from './lib/device'
@@ -108,6 +108,11 @@ export async function loadAll() {
     const old = (e: Exercise) => (!e.officialPhoto || /wikimedia\.org/.test(e.officialPhoto)) && /jhtbrand/.test(byName.get(e.name) ?? '')
     if (state.exercises.some(old)) commit('exercises', state.exercises.map(e => (old(e) ? { ...e, officialPhoto: byName.get(e.name)! } : e)))
     await kvSet('photosV3', true)
+  }
+  // Une seule fois : liens vidéo par défaut.
+  if (files[0] && !(await kvGet('videosV1'))) {
+    if (state.exercises.some(e => !e.video && VIDEOS[e.name])) commit('exercises', state.exercises.map(e => (!e.video && VIDEOS[e.name] ? { ...e, video: VIDEOS[e.name] } : e)))
+    await kvSet('videosV1', true)
   }
   // Une seule fois : banc couché guidé (Lying Chest Press) à la place du Chest Press (Séance 1) et du Dumbbell Bench Press (Séance 3).
   if (files[0] && !(await kvGet('progV3'))) {
