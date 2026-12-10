@@ -1,3 +1,4 @@
+import { MuscleIcon } from '../ui/MuscleIcon'
 import { useState } from 'react'
 import { useStore, openSheet, navigate, closeSheet, addItem, createExercise, getState } from '../store'
 import { mss, parseMss } from '../lib/format'
@@ -26,6 +27,7 @@ function CatalogList({ onPick, picker }: { onPick: (e: Exercise) => void; picker
           <div style={{ background: '#FFFFFF', boxShadow: SHADOW, borderRadius: 22, overflow: 'hidden' }}>
             {g.items.map(x => (
               <div key={x.id} data-testid={'cat-' + x.name} onClick={() => onPick(x)} style={{ display: 'flex', alignItems: 'center', gap: 10, minHeight: 46, padding: '0 6px 0 14px', borderBottom: '1px solid #F0ECF6', cursor: 'pointer' }}>
+                <MuscleIcon muscle={x.muscle} size={30} />
                 <span style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', padding: '4px 0' }}>
                   <span style={{ fontSize: 15, fontWeight: 600 }}>{x.name}</span>
                   {x.lumbar && <LumbarPill small />}

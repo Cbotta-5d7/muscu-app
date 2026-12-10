@@ -1,3 +1,4 @@
+import { MuscleIcon } from '../ui/MuscleIcon'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStore, activeSession, exById, navigate, openSheet, addSet, addRest, deleteSet, restFinished, stopRest, type State } from '../store'
 import { fmtKg, parseNum, mss, dayMonth } from '../lib/format'
@@ -69,6 +70,7 @@ export function Exercise({ id }: { id: string }) {
     <div className="noscroll" data-testid="exercise-screen" style={{ flex: 1, padding: '12px 16px 16px', display: 'flex', flexDirection: 'column', gap: 12, minHeight: 0, overflowY: 'auto' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 'none' }}>
         <button type="button" aria-label="Retour à la séance" onClick={() => navigate({ name: 'muscu' })} style={{ width: 44, height: 44, borderRadius: 22, background: '#FFFFFF', border: 0, padding: 0, color: '#1D1A26', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}><IcBack /></button>
+        <MuscleIcon muscle={ex.muscle} size={40} bg="#FFFFFF" />
         <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
             <span data-testid="exercise-name" style={{ fontSize: 20, fontWeight: 800, letterSpacing: '-0.01em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{ex.name}</span>

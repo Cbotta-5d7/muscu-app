@@ -1,3 +1,4 @@
+import { MuscleIcon } from '../ui/MuscleIcon'
 import { useStore, navigate, seanceById, exById } from '../store'
 import { mss, fmtKg } from '../lib/format'
 import { recordsOf, sessionRows } from '../lib/stats'
@@ -47,6 +48,7 @@ export function Resume({ sessionId }: { sessionId: string }) {
           return (
             <div key={r.exerciseId} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 2px', borderBottom: '1px solid #ECE7F3', fontSize: 14 }}>
               <span style={{ width: 22, height: 22, borderRadius: 11, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', background: x ? '#2F74F0' : ok ? '#1DAE6B' : '#C3BCD3', color: '#FFFFFF' }}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+              <MuscleIcon muscle={exById(st, r.exerciseId)?.muscle} size={24} />
               <span style={{ flex: 1, fontWeight: 600 }}>{exById(st, r.exerciseId)?.name}</span>
               <span style={{ color: x ? '#2F74F0' : '#6B6679', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{x ? `hors prog. · ${r.done}` : `${r.done}/${r.planned}`}</span>
             </div>

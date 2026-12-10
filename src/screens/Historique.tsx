@@ -1,3 +1,4 @@
+import { MuscleIcon } from '../ui/MuscleIcon'
 import { useState } from 'react'
 import { useStore, openSheet, closeSheet, updateSet, deleteSet, seanceById, exById, type State } from '../store'
 import { dayLong, fmtKg, minutes, parseNum, plural } from '../lib/format'
@@ -30,7 +31,7 @@ export function Historique() {
             </div>
             {sessionRows(st, sess).filter(r => r.done).map(r => (
               <div key={r.exerciseId} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                <span style={{ fontSize: 14, fontWeight: 700 }}>{exById(st, r.exerciseId)?.name} {!r.planned && <span style={{ color: '#2F74F0', fontWeight: 600, fontSize: 12 }}>hors programme</span>}</span>
+                <span style={{ fontSize: 14, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}><MuscleIcon muscle={exById(st, r.exerciseId)?.muscle} size={24} />{exById(st, r.exerciseId)?.name} {!r.planned && <span style={{ color: '#2F74F0', fontWeight: 600, fontSize: 12 }}>hors programme</span>}</span>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                   {sets.filter(x => x.exerciseId === r.exerciseId).sort((a, b) => a.ts - b.ts).map(x => (
                     <button className="hit" key={x.id} type="button" data-testid="hist-set" onClick={() => openSheet({ kind: 'editSet', setId: x.id })} style={{ padding: '6px 10px', border: 0, borderRadius: 14, background: '#EEE8FA', color: '#1D1A26', fontSize: 13, fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{fmtKg(x.kg)}×{x.reps}</button>

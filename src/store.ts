@@ -96,11 +96,11 @@ export async function loadAll() {
   setState({ ...patch, loaded: true })
   if (!files[0]) await Promise.all(keys.map(k => kvSet(k, { updatedAt: 0, items: state[k] })))
   // Une seule fois : photos ajoutées après la première installation, sur les exercices sans photo.
-  if (files[0] && !(await kvGet('photosV1'))) {
+  if (files[0] && !(await kvGet('photosV2'))) {
     const byName = new Map(Object.entries(OFFICIAL_PHOTOS))
-    if (state.exercises.some(e => !e.officialPhoto && byName.has(e.name)))
-      commit('exercises', state.exercises.map(e => (!e.officialPhoto && byName.has(e.name) ? { ...e, officialPhoto: byName.get(e.name)! } : e)))
-    await kvSet('photosV1', true)
+    if (state.exercises.some(e => (!e.officialPhoto || /wikimedia\.org/.test(e.officialPhoto)) && byName.has(e.name)))
+      commit('exercises', state.exercises.map(e => ((!e.officialPhoto || /wikimedia\.org/.test(e.officialPhoto)) && byName.has(e.name) ? { ...e, officialPhoto: byName.get(e.name)! } : e)))
+    await kvSet('photosV2', true)
   }
 }
 

@@ -1,3 +1,4 @@
+import { MuscleIcon } from '../ui/MuscleIcon'
 import { useStore, activeSession, seanceById, navigate, openSheet, finishSession, exById } from '../store'
 import { sessionRows } from '../lib/stats'
 import { FillCard } from '../ui/FillCard'
@@ -38,6 +39,7 @@ export function MainSession() {
             <FillCard key={r.exerciseId} testId={'exo-' + (ex?.name ?? '')} as="button" onClick={() => navigate({ name: 'exercise', id: r.exerciseId })}
               pct={extra ? 100 : (r.done / r.planned) * 100} fill={fill}
               style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '0 12px 0 16px', flex: '0 1 62px', minHeight: 44, boxSizing: 'border-box', background: '#FFFFFF', boxShadow: SHADOW, borderRadius: 22, border: `1px solid ${extra ? '#CFE0FD' : 'transparent'}` }}>
+              <MuscleIcon muscle={ex?.muscle} size={36} bg="rgba(255,255,255,0.75)" />
               <div style={{ position: 'relative', flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
                 <span style={{ fontSize: 15, fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{ex?.name ?? '?'}</span>
                 <span style={{ fontSize: 12, fontWeight: 500, color: '#6B6679', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{second}</span>

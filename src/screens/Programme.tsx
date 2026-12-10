@@ -1,3 +1,4 @@
+import { MuscleIcon } from '../ui/MuscleIcon'
 import { useEffect, useRef } from 'react'
 import { useStore, sortedSeances, seanceById, exById, navigate, openSheet, closeSheet, updateSeance, updateItem, removeItem, createSeance, startSession, setState } from '../store'
 import { DragList, move } from '../ui/DragList'
@@ -44,6 +45,7 @@ export function Programme({ seanceId }: { seanceId?: string }) {
             return (
               <div data-testid="prog-row" onClick={() => openSheet({ kind: 'editItem', seanceId: seance.id, index: i })} style={{ display: 'flex', alignItems: 'center', gap: 10, height: 66, maxHeight: '100%', minHeight: 40, padding: '0 8px 0 6px', boxSizing: 'border-box', background: '#FFFFFF', boxShadow: SHADOW, borderRadius: 22, cursor: 'pointer' }}>
                 <span onPointerDown={handle} onClick={e => e.stopPropagation()} aria-label="Déplacer" style={{ touchAction: 'none', display: 'flex', alignItems: 'center', alignSelf: 'stretch', cursor: 'grab' }}><IcGrip /></span>
+                <MuscleIcon muscle={ex?.muscle} size={34} />
                 <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
                   <span style={{ fontSize: 15, fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{ex?.name ?? '?'}</span>
                   <span style={{ fontSize: 12, color: '#6B6679', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{ex?.muscle} · {it.repsMin}-{it.repsMax} reps · RIR {it.rir}</span>
