@@ -66,7 +66,7 @@ async function phone(browser) {
   await A.page.click('h1')
   await A.page.waitForFunction(() => document.querySelector('[data-testid="sync-text"]')?.textContent.startsWith('Synchronisé'), null, { timeout: 15000 })
   ok(['exercises.json', 'seances.json', 'sessions.json', 'sets.json'].every(p => repo.has(p)), 'dépôt vide → données initiales envoyées (4 fichiers)')
-  ok(read('exercises.json').items.length === 37, '37 exercices dans exercises.json')
+  ok(read('exercises.json').items.length === 38, '38 exercices dans exercises.json')
 
   console.log('Saisie d\'une série : envoi groupé après 2 s')
   await A.page.click(T('back'))

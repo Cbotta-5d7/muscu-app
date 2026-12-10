@@ -203,6 +203,12 @@ export async function loadAll() {
     if (state.exercises.some(e => T[e.name] && e.technique === T[e.name][0])) migCommit('exercises', state.exercises.map(e => (T[e.name] && e.technique === T[e.name][0] ? { ...e, technique: T[e.name][1] } : e)))
     await kvSet('techV1', true)
   }
+  // Une seule fois : ajoute le mollet assis au catalogue (sans toucher aux séances).
+  if (files[0] && !(await kvGet('exV2'))) {
+    const add = seedExercises().filter(e => e.id === 'seated-calf-raise' && !state.exercises.some(x => x.id === e.id))
+    if (add.length) migCommit('exercises', [...state.exercises, ...add])
+    await kvSet('exV2', true)
+  }
 }
 
 /** Remplace un type de données par la version du dépôt (synchronisation). */
