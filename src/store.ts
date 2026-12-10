@@ -132,6 +132,13 @@ export async function loadAll() {
     commit('seances', state.seances.map(s => (seeds.has(s.id) ? { ...s, title: seeds.get(s.id)!.title, items: seeds.get(s.id)!.items } : s)))
     await kvSet('progV4', true)
   }
+  // Une seule fois : séance 3 en alternance pecs/dos et biceps/triceps.
+  if (files[0] && !(await kvGet('progV5'))) {
+    const s3 = seedSeances().find(s => s.id === 'seance-3')!
+    const note = new Map(s3.items.map(i => [i.exerciseId, i.note]))
+    commit('seances', state.seances.map(s => (s.id === 'seance-3' ? { ...s, items: s.items.map(i => (note.has(i.exerciseId) ? { ...i, note: note.get(i.exerciseId)! } : i)) } : s)))
+    await kvSet('progV5', true)
+  }
 }
 
 /** Remplace un type de données par la version du dépôt (synchronisation). */
