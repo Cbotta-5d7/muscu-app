@@ -162,8 +162,8 @@ const SEANCES: [name: string, title: string, lines: Line[]][] = [
     ['Leg Press', 2, '8-10', '1-2', 'Stop avant que le bassin décolle'],
   ]],
   ['Séance 2', 'Dos, biceps, ischios', [
-    ['Lat Pulldown', 4, '8-10', '1-2'],
-    ['Seated Row', 4, '8-10', '1-2'],
+    ['Lat Pulldown', 4, '8-10', '1-2', "Prise un peu plus large que les épaules, paumes vers l'avant"],
+    ['Seated Row', 4, '8-10', '1-2', 'Poignées verticales, paumes face à face'],
     ['Rear Delt Fly', 2, '12-15', '0-1'],
     ['Biceps Curl', 3, '10-12', '0-1'],
     ['Incline Dumbbell Curl', 2, '10-12', '0-1'],
@@ -171,7 +171,7 @@ const SEANCES: [name: string, title: string, lines: Line[]][] = [
   ]],
   ['Séance 3', 'Complète, plus légère', [
     ['Lying Chest Press', 4, '8-10', '1-2', "En alternance avec l'exercice suivant"],
-    ['Lat Pulldown', 3, '8-10', '1-2', "Prise serrée neutre, en alternance avec l'exercice précédent"],
+    ['Lat Pulldown', 3, '8-10', '1-2', "Poignées serrées, paumes face à face, en alternance avec l'exercice précédent"],
     ['Seated Dumbbell Hammer Curl', 2, '10-12', '0-1', "En alternance avec l'exercice suivant"],
     ['Triceps Press', 2, '10-12', '0-1', "En alternance avec l'exercice précédent"],
     ['Leg Extension', 2, '10-12', '0-1'],

@@ -155,6 +155,16 @@ export async function loadAll() {
     }))
     await kvSet('progV7', true)
   }
+  // Une seule fois : position des mains précisée pour les tirages.
+  if (files[0] && !(await kvGet('progV8'))) {
+    const seeds = new Map(seedSeances().map(s => [s.id, s]))
+    commit('seances', state.seances.map(s => {
+      const ref = seeds.get(s.id)
+      if (!ref) return s
+      return { ...s, items: s.items.map(i => { const r = ref.items.find(x => x.exerciseId === i.exerciseId); return r && r.note ? { ...i, note: r.note } : i }) }
+    }))
+    await kvSet('progV8', true)
+  }
 }
 
 /** Remplace un type de données par la version du dépôt (synchronisation). */
