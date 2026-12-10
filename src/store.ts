@@ -171,6 +171,12 @@ export async function loadAll() {
     commit('exercises', state.exercises.map(e => (e.id === 'seated-row' ? { ...e, equipment: ref.equipment, officialPhoto: /aa15e4179c5d/.test(e.officialPhoto) ? ref.officialPhoto : e.officialPhoto } : e)))
     await kvSet('exV1', true)
   }
+  // Une seule fois : curl haltères assis à la place de la machine à curl.
+  if (files[0] && !(await kvGet('progV9'))) {
+    const ref = seedSeances().find(s => s.id === 'seance-2')!.items.find(i => i.exerciseId === 'seated-dumbbell-curl')!
+    commit('seances', state.seances.map(s => (s.id === 'seance-2' ? { ...s, items: s.items.map(i => (i.exerciseId === 'biceps-curl' ? { ...ref } : i)) } : s)))
+    await kvSet('progV9', true)
+  }
 }
 
 /** Remplace un type de données par la version du dépôt (synchronisation). */

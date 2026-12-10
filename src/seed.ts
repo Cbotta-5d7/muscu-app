@@ -165,7 +165,7 @@ const SEANCES: [name: string, title: string, lines: Line[]][] = [
     ['Lat Pulldown', 4, '8-10', '1-2', "Prise un peu plus large que les épaules, paumes vers l'avant"],
     ['Seated Row', 4, '8-10', '1-2', 'Poignées verticales, paumes face à face'],
     ['Rear Delt Fly', 2, '12-15', '0-1'],
-    ['Biceps Curl', 3, '10-12', '0-1'],
+    ['Seated Dumbbell Curl', 3, '10-12', '0-1', 'Assis, dos contre le dossier, sans balancer'],
     ['Incline Dumbbell Curl', 2, '10-12', '0-1'],
     ['Seated Leg Curl', 2, '10-12', '0-1'],
   ]],
