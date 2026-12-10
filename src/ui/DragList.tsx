@@ -43,7 +43,7 @@ export function DragList<T>({ items, keyOf, render, onReorder, gap = 8, style }:
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap, ...style }}>
       {items.map((t, i) => (
-        <div key={keyOf(t, i)} ref={el => { refs.current[i] = el }} style={{ display: 'flex', flexDirection: 'column', flex: '0 1 auto', minHeight: 44, position: 'relative', zIndex: drag?.from === i ? 2 : 1, transform: `translateY(${drag?.from === i ? drag.dy : shift(i)}px)`, transition: drag?.from === i ? 'none' : 'transform 0.15s ease' }}>
+        <div key={keyOf(t, i)} ref={el => { refs.current[i] = el }} style={{ display: 'flex', flexDirection: 'column', flex: '0 1 auto', minHeight: 40, position: 'relative', zIndex: drag?.from === i ? 2 : 1, transform: `translateY(${drag?.from === i ? drag.dy : shift(i)}px)`, transition: drag?.from === i ? 'none' : 'transform 0.15s ease' }}>
           {render(t, i, start(i), drag?.from === i)}
         </div>
       ))}

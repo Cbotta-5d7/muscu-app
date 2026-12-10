@@ -67,12 +67,10 @@ export function Programme({ seanceId }: { seanceId?: string }) {
   )
 }
 
-/** Titre de la séance : même style que la maquette, passe à la ligne s'il est long. */
+/** Titre de la séance (une ligne, comme la maquette). */
 function TitleField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
-  const ref = useRef<HTMLTextAreaElement>(null)
-  useEffect(() => { const t = ref.current; if (t) { t.style.height = '0px'; t.style.height = Math.max(44, t.scrollHeight) + 'px' } }, [value])
-  return <textarea ref={ref} data-testid="seance-title" rows={1} value={value} onChange={e => onChange(e.target.value.replace(/\n/g, ' '))} aria-label="Nom de la séance"
-    style={{ background: 'transparent', border: 0, color: '#1D1A26', fontSize: 24, fontWeight: 800, letterSpacing: '-0.02em', padding: '7px 0', flex: 1, minWidth: 0, lineHeight: 1.25, resize: 'none', overflow: 'hidden', boxSizing: 'border-box', display: 'block' }} />
+  return <input data-testid="seance-title" value={value} onChange={e => onChange(e.target.value)} aria-label="Nom de la séance"
+    style={{ background: 'transparent', border: 0, color: '#1D1A26', fontSize: 24, fontWeight: 800, letterSpacing: '-0.02em', padding: 0, flex: 1, minWidth: 0, height: 44, textOverflow: 'ellipsis' }} />
 }
 
 const label = { display: 'flex', flexDirection: 'column', gap: 6, fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', color: '#6B6679' } as const
