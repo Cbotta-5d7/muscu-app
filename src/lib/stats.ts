@@ -87,3 +87,9 @@ export function weekProgress(s: State, seanceId: string, now = Date.now()): numb
   const done = seance!.items.reduce((n, i) => n + Math.min(i.sets, week.filter(x => x.exerciseId === i.exerciseId).length), 0)
   return Math.min(1, done / total)
 }
+
+/** Séance terminée cette semaine (lundi 8 h - dimanche 23 h). */
+export function weekDone(s: State, seanceId: string, now = Date.now()): boolean {
+  const w = weekWindow(now)
+  return !!w && s.sessions.some(x => x.seanceId === seanceId && x.end && x.start >= w[0] && x.start < w[1])
+}

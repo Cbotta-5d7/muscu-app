@@ -159,9 +159,12 @@ async function noScroll(page, label) {
   ok((await page.textContent(T('start-next'))).includes('Séance 2'), 'suivante = Séance 2')
   ok((await page.getAttribute(T('start-Séance 1'), 'data-week')) === '14', 'barre bleue de la semaine sur la Séance 1 (Muscu)')
   ok((await page.getAttribute(T('start-next'), 'data-week')) === '0', 'pas de barre sur la Séance 2')
+  ok(await page.isVisible(T('done-Séance 1')), 'Séance 1 faite : coche verte (Muscu)')
   await page.click('a[href="#programme"]')
   await page.click(T('tab-Séance 1'))
   ok((await page.getAttribute(T('tab-Séance 1'), 'data-week')) === '14', 'barre bleue de la semaine sur la Séance 1 (Programme)')
+  ok(await page.isVisible(T('done-tab-Séance 1')), 'Séance 1 faite : coche verte (Programme)')
+  await page.click(T('tab-Séance 2'))
   await page.click('a[href="#muscu"]')
 
   console.log('Historique : modifier puis supprimer une série')
