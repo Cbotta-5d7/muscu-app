@@ -33,9 +33,9 @@ export const VIEWS: Record<string, { side: 'f' | 'b'; slugs: string[]; box: [num
    "biceps"
   ],
   "box": [
-   145,
-   231,
-   438
+   116,
+   363,
+   173
   ]
  },
  "Triceps": {
@@ -44,9 +44,9 @@ export const VIEWS: Record<string, { side: 'f' | 'b'; slugs: string[]; box: [num
    "triceps"
   ],
   "box": [
-   862,
-   236,
-   444
+   777,
+   305,
+   306
   ]
  },
  "Dos": {
