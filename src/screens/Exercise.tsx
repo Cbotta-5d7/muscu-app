@@ -113,13 +113,13 @@ function Pills({ sets, resting, color }: { sets: SetEntry[]; resting: boolean; c
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => { ref.current?.scrollTo({ left: 9999 }) }, [sets.length])
   return (
-    <div ref={ref} className="noscroll" style={{ position: 'relative', display: 'flex', gap: 6, overflowX: 'auto' }}>
+    <div ref={ref} className="noscroll" style={{ position: 'relative', display: 'flex', gap: 6, overflowX: 'auto', padding: '8px 3px', margin: '-8px -3px' }}>
       {sets.map((s, i) => {
         const lastOne = resting && i === sets.length - 1
         return (
-          <span key={s.id} style={{ padding: resting ? '5px 9px' : '5px 10px', borderRadius: 14, background: lastOne ? '#FFFFFF' : 'rgba(255,255,255,0.8)', color: lastOne ? color : undefined, fontSize: 13, fontWeight: lastOne ? 700 : 600, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', flex: 'none' }}>
+          <button key={s.id} type="button" className="hit" data-testid="today-set" aria-label={`Modifier la série ${i + 1}`} onClick={() => openSheet({ kind: 'editSet', setId: s.id })} style={{ border: 0, margin: 0, padding: resting ? '5px 9px' : '5px 10px', borderRadius: 14, background: lastOne ? '#FFFFFF' : 'rgba(255,255,255,0.8)', color: lastOne ? color : '#1D1A26', fontSize: 13, fontWeight: lastOne ? 700 : 600, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', flex: 'none' }}>
             S{i + 1} · {fmtKg(s.kg)}{resting ? '' : ' kg'} × {s.reps}
-          </span>
+          </button>
         )
       })}
     </div>

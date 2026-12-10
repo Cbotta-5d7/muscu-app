@@ -79,6 +79,15 @@ async function noScroll(page, label) {
   ok((await page.textContent(T('series-title'))) === 'Série 2 sur 4', 'série 2 supprimée')
   ok((await page.inputValue(T('kg'))) === '52,5', 'valeurs de la série annulée reprises')
 
+  console.log('Corriger une série depuis sa pastille')
+  await page.locator(T('today-set')).first().click()
+  await page.fill(T('edit-reps'), '11')
+  await page.click(T('save-set'))
+  ok((await page.locator(T('today-set')).first().textContent()).includes('× 11'), 'pastille S1 corrigée (× 11)')
+  await page.locator(T('today-set')).first().click()
+  await page.fill(T('edit-reps'), '10')
+  await page.click(T('save-set'))
+
   console.log('Fin de repos naturelle')
   await page.click(T('validate'))
   await page.clock.runFor(121000)
