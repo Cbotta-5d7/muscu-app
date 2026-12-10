@@ -61,7 +61,8 @@ async function put(path: string, content: string, retry = true): Promise<void> {
     if (sha) meta.shas[path] = sha; else delete meta.shas[path]
     return put(path, content, false)
   }
-  if (r.status === 401 || r.status === 403) throw new Error('Jeton refusé')
+  if (r.status === 401) throw new Error('Jeton invalide ou expiré')
+  if (r.status === 403) throw new Error("Jeton sans droit d'écriture sur ce dépôt")
   if (r.status === 404) throw new Error('Dépôt introuvable')
   throw new Error(`GitHub ${r.status}`)
 }
@@ -113,7 +114,8 @@ function schedule(delay = 2000) {
 async function readRemote(path: string): Promise<{ sha: string; text: string } | null> {
   const r = await fetch(api(path), { headers: headers(), cache: 'no-store' })
   if (r.status === 404) return null
-  if (r.status === 401 || r.status === 403) throw new Error('Jeton refusé')
+  if (r.status === 401) throw new Error('Jeton invalide ou expiré')
+  if (r.status === 403) throw new Error("Jeton sans droit d'écriture sur ce dépôt")
   if (!r.ok) throw new Error(`GitHub ${r.status}`)
   const j = await r.json()
   let b64: string = j.content
