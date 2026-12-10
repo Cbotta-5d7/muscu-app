@@ -2,7 +2,7 @@ import { MuscleIcon } from '../ui/MuscleIcon'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStore, activeSession, exById, navigate, openSheet, addSet, addRest, deleteSet, deleteSets, restFinished, stopRest, type State } from '../store'
 import { fmtKg, parseNum, mss, dayMonth } from '../lib/format'
-import { exerciseHistory, lastSetOf, planOf, best1RM } from '../lib/stats'
+import { exerciseHistory, lastSetOf, planOf } from '../lib/stats'
 import { unlockAudio } from '../lib/device'
 import { FillCard } from '../ui/FillCard'
 import { NumField } from '../ui/NumField'
@@ -165,13 +165,16 @@ function RestCard({ st, done, onCancel }: { st: State; done: number; onCancel: (
   )
 }
 
+/** Volume moyen par série : somme des kg × répétitions, divisée par le nombre de séries. */
+const avgVolume = (sets: SetEntry[]) => sets.reduce((t, x) => t + x.kg * x.reps, 0) / sets.length
+
 const XS = [15, 88, 161, 234, 307]
 
 function Curve({ st, id, sessionId, today, finished }: { st: State; id: string; sessionId?: string; today: SetEntry[]; finished: boolean }) {
   const hist = useMemo(() => exerciseHistory(st, id, sessionId), [st.sets, id, sessionId]) // eslint-disable-line react-hooks/exhaustive-deps
   const past = hist.slice(0, 4).reverse()
-  const pastVals = past.map(h => best1RM(h.sets))
-  const todayVal = today.length ? best1RM(today) : null
+  const pastVals = past.map(h => avgVolume(h.sets))
+  const todayVal = today.length ? avgVolume(today) : null
   const prev = pastVals.length ? pastVals[pastVals.length - 1] : null
   const all = [...pastVals, ...(todayVal !== null ? [todayVal] : [])]
   const min = Math.min(...all), max = Math.max(...all)
@@ -187,10 +190,10 @@ function Curve({ st, id, sessionId, today, finished }: { st: State; id: string; 
     <>
       <div style={{ background: '#FFFFFF', boxShadow: SHADOW, borderRadius: 26, padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 8, flex: 'none' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-          <span style={capsS}>FORCE ESTIMÉE (1RM)</span>
-          <span data-testid="rm" style={{ fontSize: 18, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{shown !== null ? `${fmtKg(Math.round(shown * 10) / 10)} kg` : '–'}{delta !== null && <> <span data-testid="rm-delta" style={{ fontSize: 13, color: tc }}>{delta >= 0 ? '+' : '-'}{fmtKg(Math.abs(Math.round(delta * 10) / 10))} %</span></>}</span>
+          <span style={capsS}>VOLUME MOYEN PAR SÉRIE (kg × reps)</span>
+          <span data-testid="rm" style={{ fontSize: 18, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{shown !== null ? `${fmtKg(Math.round(shown))}` : '–'}{delta !== null && <> <span data-testid="rm-delta" style={{ fontSize: 13, color: tc }}>{delta >= 0 ? '+' : '-'}{fmtKg(Math.abs(Math.round(delta * 10) / 10))} %</span></>}</span>
         </div>
-        <svg width="100%" height="84" viewBox="0 0 326 84" preserveAspectRatio="none" role="img" aria-label="Courbe du 1RM estimé sur les 4 dernières séances" style={{ display: 'block' }}>
+        <svg width="100%" height="84" viewBox="0 0 326 84" preserveAspectRatio="none" role="img" aria-label="Courbe du volume moyen par série sur les 4 dernières séances" style={{ display: 'block' }}>
           <line x1="0" y1="78" x2="326" y2="78" stroke="#E8E2F3" />
           {pts.length > 1 && <polyline points={pts.map(p => p.join(',')).join(' ')} fill="none" stroke="#C3BCD3" strokeWidth="2.5" strokeLinejoin="round" />}
           {todayVal !== null && pts.length > 0 && <polyline points={`${pts[pts.length - 1].join(',')} 307,${y(todayVal)}`} fill="none" stroke={tc} strokeWidth="3" strokeDasharray={finished ? undefined : '5 4'} />}
