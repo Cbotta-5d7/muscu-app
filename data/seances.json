@@ -1,0 +1,213 @@
+{
+ "updatedAt": 1796925051292,
+ "items": [
+  {
+   "id": "seance-1",
+   "name": "Séance 1",
+   "title": "Pecs, épaules, triceps, jambes",
+   "order": 0,
+   "items": [
+    {
+     "exerciseId": "lying-chest-press",
+     "sets": 4,
+     "repsMin": 8,
+     "repsMax": 10,
+     "rir": "1-2",
+     "note": ""
+    },
+    {
+     "exerciseId": "incline-dumbbell-press",
+     "sets": 3,
+     "repsMin": 8,
+     "repsMax": 10,
+     "rir": "1-2",
+     "note": ""
+    },
+    {
+     "exerciseId": "shoulder-press",
+     "sets": 3,
+     "repsMin": 8,
+     "repsMax": 10,
+     "rir": "1-2",
+     "note": "Arrête la série si l'épaule fait mal"
+    },
+    {
+     "exerciseId": "pec-fly",
+     "sets": 2,
+     "repsMin": 10,
+     "repsMax": 12,
+     "rir": "0-1",
+     "note": ""
+    },
+    {
+     "exerciseId": "dumbbell-lateral-raise",
+     "sets": 2,
+     "repsMin": 12,
+     "repsMax": 15,
+     "rir": "0-1",
+     "note": "Léger, sans dépasser la hauteur des épaules"
+    },
+    {
+     "exerciseId": "dumbbell-lying-triceps-extension",
+     "sets": 3,
+     "repsMin": 10,
+     "repsMax": 12,
+     "rir": "0-1",
+     "note": ""
+    },
+    {
+     "exerciseId": "leg-extension",
+     "sets": 2,
+     "repsMin": 10,
+     "repsMax": 12,
+     "rir": "0-1",
+     "note": ""
+    },
+    {
+     "exerciseId": "leg-press",
+     "sets": 2,
+     "repsMin": 8,
+     "repsMax": 10,
+     "rir": "1-2",
+     "note": "Stop avant que le bassin décolle"
+    }
+   ]
+  },
+  {
+   "id": "seance-2",
+   "name": "Séance 2",
+   "title": "Dos, biceps, ischios",
+   "order": 1,
+   "items": [
+    {
+     "exerciseId": "lat-pulldown",
+     "sets": 4,
+     "repsMin": 8,
+     "repsMax": 10,
+     "rir": "1-2",
+     "note": "Prise un peu plus large que les épaules, paumes vers l'avant"
+    },
+    {
+     "exerciseId": "seated-row",
+     "sets": 4,
+     "repsMin": 8,
+     "repsMax": 10,
+     "rir": "1-2",
+     "note": "Poignées verticales, paumes face à face"
+    },
+    {
+     "exerciseId": "rear-delt-fly",
+     "sets": 2,
+     "repsMin": 12,
+     "repsMax": 15,
+     "rir": "0-1",
+     "note": ""
+    },
+    {
+     "exerciseId": "seated-dumbbell-curl",
+     "sets": 3,
+     "repsMin": 10,
+     "repsMax": 12,
+     "rir": "0-1",
+     "note": "Assis, dos contre le dossier, sans balancer"
+    },
+    {
+     "exerciseId": "incline-dumbbell-curl",
+     "sets": 2,
+     "repsMin": 10,
+     "repsMax": 12,
+     "rir": "0-1",
+     "note": ""
+    },
+    {
+     "exerciseId": "prone-leg-curl",
+     "sets": 3,
+     "repsMin": 10,
+     "repsMax": 12,
+     "rir": "1-2",
+     "note": ""
+    },
+    {
+     "exerciseId": "seated-calf-raise",
+     "sets": 2,
+     "repsMin": 8,
+     "repsMax": 12,
+     "rir": "1-2",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "seance-3",
+   "name": "Séance 3",
+   "title": "Complète, plus légère",
+   "order": 2,
+   "items": [
+    {
+     "exerciseId": "lying-chest-press",
+     "sets": 4,
+     "repsMin": 8,
+     "repsMax": 10,
+     "rir": "1-2",
+     "note": "En alternance avec l'exercice suivant"
+    },
+    {
+     "exerciseId": "lat-pulldown",
+     "sets": 3,
+     "repsMin": 8,
+     "repsMax": 10,
+     "rir": "1-2",
+     "note": "Poignées serrées, paumes face à face, en alternance avec l'exercice précédent"
+    },
+    {
+     "exerciseId": "seated-dumbbell-hammer-curl",
+     "sets": 2,
+     "repsMin": 10,
+     "repsMax": 12,
+     "rir": "0-1",
+     "note": "En alternance avec l'exercice suivant"
+    },
+    {
+     "exerciseId": "triceps-press",
+     "sets": 2,
+     "repsMin": 10,
+     "repsMax": 12,
+     "rir": "0-1",
+     "note": "En alternance avec l'exercice précédent"
+    },
+    {
+     "exerciseId": "leg-extension",
+     "sets": 2,
+     "repsMin": 10,
+     "repsMax": 12,
+     "rir": "0-1",
+     "note": ""
+    },
+    {
+     "exerciseId": "leg-press",
+     "sets": 2,
+     "repsMin": 8,
+     "repsMax": 10,
+     "rir": "1-2",
+     "note": "Stop avant que le bassin décolle"
+    },
+    {
+     "exerciseId": "prone-leg-curl",
+     "sets": 3,
+     "repsMin": 10,
+     "repsMax": 12,
+     "rir": "1-2",
+     "note": ""
+    },
+    {
+     "exerciseId": "seated-calf-raise",
+     "sets": 2,
+     "repsMin": 8,
+     "repsMax": 12,
+     "rir": "1-2",
+     "note": ""
+    }
+   ]
+  }
+ ]
+}
