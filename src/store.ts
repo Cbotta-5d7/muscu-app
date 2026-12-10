@@ -220,6 +220,12 @@ export function muscuTarget(): Route {
 }
 export function navigate(route: Route, replace = false) {
   if (route.name === 'muscu' || route.name === 'exercise') lastMuscu = route
+  // Repos en cours et ouverture d'un autre exercice : le repos suit ce nouvel exercice,
+  // pour que la fin du repos ne ramène pas à l'exercice précédent.
+  if (route.name === 'exercise' && state.rest && state.rest.exerciseId !== route.id) {
+    const r = { ...state.rest, exerciseId: route.id }
+    setState({ rest: r }); saveLocal('rest', r)
+  }
   setState({ route, sheet: null })
   const h = '#' + route.name + ('id' in route ? '/' + route.id : '') + ('sessionId' in route ? '/' + route.sessionId : '')
   if (replace) history.replaceState(route, '', h)

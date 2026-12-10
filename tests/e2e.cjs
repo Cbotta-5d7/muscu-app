@@ -130,6 +130,13 @@ async function noScroll(page, label) {
   await page.clock.runFor(2300)
   await page.click('[aria-label="Retour à la séance"]')
   ok((await page.textContent(T('exo-Hip Adductor'))).includes('1 série'), 'exercice hors programme en carte bleue')
+  await page.click(T('exo-Hip Adductor'))
+  await page.click(T('validate'))
+  await page.click('[aria-label="Retour à la séance"]')
+  await page.click(T('exo-Incline Dumbbell Press'))
+  await page.clock.runFor(200000)
+  ok(page.url().includes('incline-dumbbell-press'), 'fin du repos : reste sur le nouvel exercice')
+  await page.click('[aria-label="Retour à la séance"]')
 
   console.log('Bulle info : consigne, lombaires, alternative')
   await page.click(T('exo-Leg Press'))
@@ -147,7 +154,7 @@ async function noScroll(page, label) {
   await page.click('[aria-label="Retour à la séance"]')
   await page.click(T('finish'))
   await page.waitForSelector(T('resume'))
-  ok((await page.textContent(T('resume-sets'))).replace(/\s/g, '') === '3/21+1', 'résumé 3/21 +1')
+  ok((await page.textContent(T('resume-sets'))).replace(/\s/g, '') === '3/21+2', 'résumé 3/21 +2')
   await page.click(T('close-resume'))
   ok((await page.textContent(T('start-next'))).includes('Séance 2'), 'suivante = Séance 2')
 
