@@ -1,6 +1,7 @@
 import { useStore, sortedSeances, startSession, navigate, type State } from '../store'
 import { dayLong, dayMonth, minutes, plural } from '../lib/format'
-import { recordsOf } from '../lib/stats'
+import { recordsOf, weekProgress } from '../lib/stats'
+import { WeekBar } from '../ui/WeekBar'
 import type { Seance } from '../types'
 import { C, SHADOW } from '../ui/tokens'
 import { IcPlay, IcPlus } from '../ui/Icons'
@@ -31,7 +32,8 @@ export function Accueil() {
     <div className="noscroll" style={{ flex: 1, padding: '20px 16px 16px', display: 'flex', flexDirection: 'column', gap: 12, minHeight: 0, overflowY: 'auto' }}>
       <h1 style={{ margin: '0 0 4px', fontSize: 26, fontWeight: 800, letterSpacing: '-0.02em' }}>Démarrer une séance</h1>
       {next && (
-        <a href="#" data-testid="start-next" onClick={e => { e.preventDefault(); go(next.id) }} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: 18, borderRadius: 30, background: '#EE6100', color: '#FFFFFF', textDecoration: 'none', flex: 'none' }}>
+        <a href="#" data-testid="start-next" onClick={e => { e.preventDefault(); go(next.id) }} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: 18, borderRadius: 30, background: '#EE6100', color: '#FFFFFF', textDecoration: 'none', flex: 'none', position: 'relative', overflow: 'hidden' }}>
+          <WeekBar pct={weekProgress(st, next.id)} testId={'week-' + next.name} />
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 4 }}>
             <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: '0.08em' }}>SUIVANTE</span>
             <span style={{ fontSize: 22, fontWeight: 800 }}>{label(next)}</span>
@@ -43,7 +45,8 @@ export function Accueil() {
       {others.map(s => {
         const d = lastDone(st, s.id)
         return (
-          <a key={s.id} href="#" data-testid={'start-' + s.name} onClick={e => { e.preventDefault(); go(s.id) }} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '16px 18px', borderRadius: 30, background: '#FFFFFF', textDecoration: 'none', flex: 'none' }}>
+          <a key={s.id} href="#" data-testid={'start-' + s.name} onClick={e => { e.preventDefault(); go(s.id) }} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '16px 18px', borderRadius: 30, background: '#FFFFFF', textDecoration: 'none', flex: 'none', position: 'relative', overflow: 'hidden' }}>
+            <WeekBar pct={weekProgress(st, s.id)} testId={'week-' + s.name} />
             <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 4 }}>
               <span style={{ fontSize: 18, fontWeight: 700 }}>{label(s)}</span>
               <span style={{ fontSize: 13, color: '#6B6679' }}>{plural(s.items.length, 'exercice')} · {plural(seriesCount(s), 'série')}{d ? ` · faite le ${dayMonth(d)}` : ''}</span>

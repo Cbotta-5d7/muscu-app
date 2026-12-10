@@ -66,3 +66,22 @@ export function sessionRows(s: State, sess: Session) {
   }
   return rows
 }
+
+/** Semaine en cours : du lundi 8 h au dimanche 23 h (heure du téléphone). Hors de cette plage : null. */
+export function weekWindow(now = Date.now()): [number, number] | null {
+  const d = new Date(now)
+  const mon = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7), 8)
+  const end = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6, 23)
+  return now >= mon.getTime() && now < end.getTime() ? [mon.getTime(), end.getTime()] : null
+}
+
+/** Part des séries prévues d'une séance faites cette semaine (0 à 1). */
+export function weekProgress(s: State, seanceId: string, now = Date.now()): number {
+  const w = weekWindow(now)
+  const seance = s.seances.find(x => x.id === seanceId)
+  const total = seance ? seance.items.reduce((n, i) => n + i.sets, 0) : 0
+  if (!w || !total) return 0
+  const ids = new Set(s.sessions.filter(x => x.seanceId === seanceId).map(x => x.id))
+  const done = s.sets.filter(x => ids.has(x.sessionId) && x.ts >= w[0] && x.ts < w[1]).length
+  return Math.min(1, done / total)
+}
