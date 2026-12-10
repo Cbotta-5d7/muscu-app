@@ -65,7 +65,7 @@ export function Exercise({ id }: { id: string }) {
   else if (extra) title = `Série ${done + 1}`
   else title = `Série ${done + 1} sur ${planned}`
   const titleColor = full ? '#13804E' : '#1D1A26'
-  const fill = extra ? '#DCE8FE' : full ? '#CDEFDD' : '#E3DAFF'
+  const fill = extra ? '#DCE8FE' : full ? '#CDEFDD' : '#FFE0C7'
   const pct = extra ? (done ? 100 : 0) : (done / planned) * 100
   const count = extra ? `${done} série${done > 1 ? 's' : ''}` : `${done}/${planned}`
   const countColor = full ? '#13804E' : extra ? '#2F74F0' : '#1D1A26'
@@ -96,7 +96,7 @@ export function Exercise({ id }: { id: string }) {
           {prevLine && <span data-testid="prev-sets" style={{ fontSize: 13, fontWeight: 600, color: '#1D1A26', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{prevLine}</span>}
           {tip && <span data-testid="tip" style={{ fontSize: 12, fontWeight: 500, color: '#2F74F0' }}>{tip}</span>}
         </div>
-        {today.length > 0 && <Pills sets={today} resting={!!resting} color={full ? '#13804E' : extra ? '#2F74F0' : '#5236D9'} />}
+        {today.length > 0 && <Pills sets={today} resting={!!resting} color={full ? '#13804E' : extra ? '#2F74F0' : '#C24E00'} />}
       </FillCard>
 
       {resting ? (
@@ -110,7 +110,7 @@ export function Exercise({ id }: { id: string }) {
           <div style={{ display: 'flex', gap: 10 }}>
             <button type="button" data-testid="cancel" onClick={cancelExercise} style={{ width: 112, height: 60, flex: 'none', borderRadius: 30, border: '2px solid #F3C9CF', background: 'transparent', color: '#C2364A', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, fontSize: 15, fontWeight: 700 }}>
               <IcClose size={16} w={2.8} />Annuler</button>
-            <button type="button" data-testid="validate" disabled={!valid} onClick={validate} style={{ flex: 1, height: 60, borderRadius: 30, border: 0, background: '#6C4DF6', opacity: valid ? 1 : 0.5, color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, fontSize: 18, fontWeight: 800 }}>
+            <button type="button" data-testid="validate" disabled={!valid} onClick={validate} style={{ flex: 1, height: 60, borderRadius: 30, border: 0, background: '#EE6100', opacity: valid ? 1 : 0.5, color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, fontSize: 18, fontWeight: 800 }}>
               <IcCheck size={22} w={2.8} />Valider la série</button>
           </div>
         </div>
@@ -146,8 +146,8 @@ function RestCard({ st, done, onCancel }: { st: State; done: number; onCancel: (
     <div data-testid="rest-card" style={{ background: '#FFFFFF', boxShadow: SHADOW, borderRadius: 30, padding: 16, display: 'flex', alignItems: 'center', gap: 16, flex: 'none' }}>
       <div style={{ position: 'relative', width: 132, height: 132, flex: 'none' }}>
         <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
-          <circle cx="66" cy="66" r="58" fill="none" stroke="#E8E2F3" strokeWidth="10" />
-          {frac > 0 && <circle cx="66" cy="66" r="58" fill="none" stroke="#6C4DF6" strokeWidth="10" strokeLinecap="round" strokeDasharray={`${frac * 365} 365`} transform="rotate(-90 66 66)" />}
+          <circle cx="66" cy="66" r="58" fill="none" stroke="#ECE5DE" strokeWidth="10" />
+          {frac > 0 && <circle cx="66" cy="66" r="58" fill="none" stroke="#EE6100" strokeWidth="10" strokeLinecap="round" strokeDasharray={`${frac * 365} 365`} transform="rotate(-90 66 66)" />}
         </svg>
         <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
           <span data-testid="rest-left" style={{ fontSize: 38, fontWeight: 800, fontVariantNumeric: 'tabular-nums', lineHeight: 1 }}>{mss(left)}</span>
@@ -155,8 +155,8 @@ function RestCard({ st, done, onCancel }: { st: State; done: number; onCancel: (
         </div>
       </div>
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 10 }}>
-        <button type="button" data-testid="plus30" onClick={() => addRest(30)} style={{ height: 52, borderRadius: 26, border: '2px solid #DCD4EA', background: 'transparent', color: '#1D1A26', font: "700 16px 'Plus Jakarta Sans', sans-serif" }}>+30 s</button>
-        <button type="button" data-testid="skip" onClick={() => restFinished('flash', false)} style={{ height: 52, borderRadius: 26, border: 0, background: '#EEE8FA', color: '#1D1A26', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, fontWeight: 700, fontSize: 16 }}>Passer
+        <button type="button" data-testid="plus30" onClick={() => addRest(30)} style={{ height: 52, borderRadius: 26, border: '2px solid #E6DDD5', background: 'transparent', color: '#1D1A26', font: "700 16px 'Plus Jakarta Sans', sans-serif" }}>+30 s</button>
+        <button type="button" data-testid="skip" onClick={() => restFinished('flash', false)} style={{ height: 52, borderRadius: 26, border: 0, background: '#FFEEDF', color: '#1D1A26', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, fontWeight: 700, fontSize: 16 }}>Passer
           <IcSkip /></button>
         <button type="button" data-testid="cancel-set" onClick={onCancel} style={{ height: 36, border: 0, background: 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, fontSize: 14, fontWeight: 700, color: '#C2364A' }}>
           <IcUndo />Annuler la série {done}</button>
@@ -194,10 +194,10 @@ function Curve({ st, id, sessionId, today, finished }: { st: State; id: string; 
           <span data-testid="rm" style={{ fontSize: 18, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{shown !== null ? `${fmtKg(Math.round(shown))}` : '–'}{delta !== null && <> <span data-testid="rm-delta" style={{ fontSize: 13, color: tc }}>{delta >= 0 ? '+' : '-'}{fmtKg(Math.abs(Math.round(delta * 10) / 10))} %</span></>}</span>
         </div>
         <svg width="100%" height="84" viewBox="0 0 326 84" preserveAspectRatio="none" role="img" aria-label="Courbe du volume moyen par série sur les 4 dernières séances" style={{ display: 'block' }}>
-          <line x1="0" y1="78" x2="326" y2="78" stroke="#E8E2F3" />
-          {pts.length > 1 && <polyline points={pts.map(p => p.join(',')).join(' ')} fill="none" stroke="#C3BCD3" strokeWidth="2.5" strokeLinejoin="round" />}
+          <line x1="0" y1="78" x2="326" y2="78" stroke="#ECE5DE" />
+          {pts.length > 1 && <polyline points={pts.map(p => p.join(',')).join(' ')} fill="none" stroke="#CFC5BC" strokeWidth="2.5" strokeLinejoin="round" />}
           {todayVal !== null && pts.length > 0 && <polyline points={`${pts[pts.length - 1].join(',')} 307,${y(todayVal)}`} fill="none" stroke={tc} strokeWidth="3" strokeDasharray={finished ? undefined : '5 4'} />}
-          {pts.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r="4" fill="#C3BCD3" />)}
+          {pts.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r="4" fill="#CFC5BC" />)}
           {todayVal !== null && <circle data-testid="today-dot" cx="307" cy={y(todayVal)} r="6" fill={tc} />}
         </svg>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: '#6B6679' }}>{labels.map((l, i) => <span key={i}>{l}</span>)}<span style={{ color: tc, fontWeight: 700 }}>Auj.</span></div>
@@ -205,7 +205,7 @@ function Curve({ st, id, sessionId, today, finished }: { st: State; id: string; 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 2, flex: 'none' }}>
         <span style={{ ...capsS, marginBottom: 4 }}>4 DERNIÈRES SÉANCES</span>
         {hist.slice(0, 4).map(h => (
-          <div key={h.sessionId} style={{ display: 'flex', gap: 12, fontSize: 13, padding: '5px 0', borderBottom: '1px solid #ECE7F3' }}>
+          <div key={h.sessionId} style={{ display: 'flex', gap: 12, fontSize: 13, padding: '5px 0', borderBottom: '1px solid #EEE8E2' }}>
             <span style={{ width: 52, color: '#6B6679', flex: 'none' }}>{dayMonth(h.ts)}</span>
             <span style={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{h.sets.map(s => `${fmtKg(s.kg)}×${s.reps}`).join(' · ')}</span>
           </div>

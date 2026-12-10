@@ -16,9 +16,9 @@ export function MainSession() {
   const finish = () => { const id = finishSession(); navigate(id ? { name: 'resume', sessionId: id } : { name: 'muscu' }, true) }
   return (
     <div style={{ flex: 1, padding: 16, display: 'flex', flexDirection: 'column', gap: 12, minHeight: 0 }}>
-      <FillCard testId="session-card" pct={pct} fill="#DDD3FF" style={{ background: '#FFFFFF', boxShadow: SHADOW, borderRadius: 26, padding: '18px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flex: 'none' }}>
+      <FillCard testId="session-card" pct={pct} fill="#FFD8B8" style={{ background: '#FFFFFF', boxShadow: SHADOW, borderRadius: 26, padding: '18px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flex: 'none' }}>
         <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
-          <span style={{ fontSize: 13, fontWeight: 700, color: '#5236D9', letterSpacing: '0.04em' }}>{(seance?.name ?? 'Séance libre').toUpperCase()}</span>
+          <span style={{ fontSize: 13, fontWeight: 700, color: '#C24E00', letterSpacing: '0.04em' }}>{(seance?.name ?? 'Séance libre').toUpperCase()}</span>
           <span style={{ fontSize: 18, fontWeight: 800 }}>{seance?.title ?? 'Au fil de l\'eau'}</span>
         </div>
         <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'flex-end', flex: 'none' }}>
@@ -31,9 +31,9 @@ export function MainSession() {
           const ex = exById(st, r.exerciseId)
           const extra = r.planned === 0
           const full = !extra && r.done >= r.planned
-          const color = extra ? '#2F74F0' : full ? '#13804E' : '#6C4DF6'
+          const color = extra ? '#2F74F0' : full ? '#13804E' : '#EE6100'
           const countColor = full ? '#13804E' : extra ? '#2F74F0' : '#1D1A26'
-          const fill = extra ? '#DCE8FE' : full ? '#CDEFDD' : '#E3DAFF'
+          const fill = extra ? '#DCE8FE' : full ? '#CDEFDD' : '#FFE0C7'
           const second = extra ? `${ex?.muscle ?? ''} · Hors programme` : `${ex?.muscle ?? ''} · ${r.item!.repsMin}-${r.item!.repsMax} reps`
           return (
             <FillCard key={r.exerciseId} testId={'exo-' + (ex?.name ?? '')} as="button" onClick={() => navigate({ name: 'exercise', id: r.exerciseId })}
@@ -54,7 +54,7 @@ export function MainSession() {
       </div>
       <div style={{ flex: 1 }} />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10, flex: 'none' }}>
-        <button type="button" data-testid="other-exercise" onClick={() => openSheet({ kind: 'picker', mode: 'session' })} style={{ height: 56, borderRadius: 28, border: '2px solid #DCD4EA', background: 'transparent', color: '#1D1A26', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, fontWeight: 700, fontSize: 15 }}>
+        <button type="button" data-testid="other-exercise" onClick={() => openSheet({ kind: 'picker', mode: 'session' })} style={{ height: 56, borderRadius: 28, border: '2px solid #E6DDD5', background: 'transparent', color: '#1D1A26', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, fontWeight: 700, fontSize: 15 }}>
           <IcPlus />Autre exercice</button>
         <button type="button" data-testid="finish" onClick={finish} style={{ height: 56, borderRadius: 28, border: 0, background: '#FDE8EA', color: '#D13B4D', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, fontWeight: 700, fontSize: 15 }}>
           <IcStop />Terminer</button>

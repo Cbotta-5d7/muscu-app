@@ -1,15 +1,15 @@
 @import './fonts/fonts.css';
-html, body { margin: 0; background: #F5F2FB; height: 100%; overscroll-behavior: none; }
+html, body { margin: 0; background: #F7F4F1; height: 100%; overscroll-behavior: none; }
 body { -webkit-tap-highlight-color: transparent; }
 #root { height: 100%; }
 a { color: inherit; }
 button, input, textarea, select { font-family: inherit; }
 button { cursor: pointer; }
-input:focus, textarea:focus, select:focus { outline: none; border-color: #6C4DF6 !important; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: #EE6100 !important; }
 * { -webkit-user-select: none; user-select: none; }
 input, textarea { -webkit-user-select: text; user-select: text; }
 .fill { transition: width 0.5s ease, background-color 0.3s ease; }
-@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 4px rgba(108,77,246,0.22); } 50% { box-shadow: 0 0 0 7px rgba(108,77,246,0.08); } }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 4px rgba(238,97,0,0.22); } 50% { box-shadow: 0 0 0 7px rgba(238,97,0,0.08); } }
 .pulse { animation: pulse 2s ease-in-out infinite; }
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 .blink { animation: blink 0.5s steps(1, end) 4; }

@@ -46,8 +46,8 @@ export function Resume({ sessionId }: { sessionId: string }) {
           const x = !r.planned
           const ok = x || r.done >= r.planned
           return (
-            <div key={r.exerciseId} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 2px', borderBottom: '1px solid #ECE7F3', fontSize: 14 }}>
-              <span style={{ width: 22, height: 22, borderRadius: 11, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', background: x ? '#2F74F0' : ok ? '#1DAE6B' : '#C3BCD3', color: '#FFFFFF' }}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+            <div key={r.exerciseId} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 2px', borderBottom: '1px solid #EEE8E2', fontSize: 14 }}>
+              <span style={{ width: 22, height: 22, borderRadius: 11, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', background: x ? '#2F74F0' : ok ? '#1DAE6B' : '#CFC5BC', color: '#FFFFFF' }}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
               <MuscleIcon muscle={exById(st, r.exerciseId)?.muscle} size={24} />
               <span style={{ flex: 1, fontWeight: 600 }}>{exById(st, r.exerciseId)?.name}</span>
               <span style={{ color: x ? '#2F74F0' : '#6B6679', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{x ? `hors prog. · ${r.done}` : `${r.done}/${r.planned}`}</span>
@@ -56,7 +56,7 @@ export function Resume({ sessionId }: { sessionId: string }) {
         })}
       </div>
       <div style={{ flex: 1 }} />
-      <button type="button" data-testid="close-resume" onClick={() => navigate({ name: 'muscu' }, true)} style={{ height: 60, flex: 'none', borderRadius: 30, border: 0, background: '#6C4DF6', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, fontWeight: 800 }}>Fermer</button>
+      <button type="button" data-testid="close-resume" onClick={() => navigate({ name: 'muscu' }, true)} style={{ height: 60, flex: 'none', borderRadius: 30, border: 0, background: '#EE6100', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, fontWeight: 800 }}>Fermer</button>
     </div>
   )
 }

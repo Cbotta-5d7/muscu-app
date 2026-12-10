@@ -5,12 +5,12 @@ import { DragList, move } from '../ui/DragList'
 import { SHADOW } from '../ui/tokens'
 import { IcBack, IcCopy, IcEdit, IcGrip, IcPlus, IcTrash } from '../ui/Icons'
 
-const caps = { fontSize: 12, fontWeight: 800, letterSpacing: '0.08em', color: '#5236D9' } as const
+const caps = { fontSize: 12, fontWeight: 800, letterSpacing: '0.08em', color: '#C24E00' } as const
 const iconBtn = (bg: string, color: string) => ({ width: 44, height: 44, flex: 'none', border: 0, padding: 0, borderRadius: 22, background: bg, color, display: 'flex', alignItems: 'center', justifyContent: 'center' }) as const
 
 function Toggle({ on, onChange, label, testId }: { on: boolean; onChange: (v: boolean) => void; label: string; testId?: string }) {
   return (
-    <button type="button" data-testid={testId} aria-pressed={on} aria-label={label} onClick={() => onChange(!on)} style={{ width: 52, height: 32, border: 0, borderRadius: 16, background: on ? '#6C4DF6' : '#DCD4EA', padding: 3, display: 'flex', justifyContent: on ? 'flex-end' : 'flex-start', transition: 'background 0.2s' }}>
+    <button type="button" data-testid={testId} aria-pressed={on} aria-label={label} onClick={() => onChange(!on)} style={{ width: 52, height: 32, border: 0, borderRadius: 16, background: on ? '#EE6100' : '#E6DDD5', padding: 3, display: 'flex', justifyContent: on ? 'flex-end' : 'flex-start', transition: 'background 0.2s' }}>
       <span style={{ width: 26, height: 26, borderRadius: 13, background: '#FFFFFF' }} />
     </button>
   )
@@ -48,21 +48,21 @@ export function Parametres() {
                 <span style={{ fontSize: 15, fontWeight: 800 }}>{s.name}</span>
                 <span style={{ fontSize: 12, color: '#6B6679', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{s.title} · {s.items.length} exos</span>
               </div>
-              <button type="button" aria-label="Modifier" onClick={() => edit(s.id)} style={iconBtn('#EEE8FA', '#5236D9')}><IcEdit /></button>
-              <button type="button" aria-label="Dupliquer" data-testid={'dup-' + s.name} onClick={() => duplicateSeance(s.id)} style={iconBtn('#EEE8FA', '#5236D9')}><IcCopy /></button>
+              <button type="button" aria-label="Modifier" onClick={() => edit(s.id)} style={iconBtn('#FFEEDF', '#C24E00')}><IcEdit /></button>
+              <button type="button" aria-label="Dupliquer" data-testid={'dup-' + s.name} onClick={() => duplicateSeance(s.id)} style={iconBtn('#FFEEDF', '#C24E00')}><IcCopy /></button>
               <button type="button" aria-label="Supprimer" data-testid={'del-' + s.name} onClick={() => { if (confirm(`Supprimer ${s.name} ?`)) deleteSeance(s.id) }} style={iconBtn('#FDE8EA', '#C2364A')}><IcTrash /></button>
             </div>
           )} />
-        <button type="button" data-testid="create-seance" onClick={() => edit(createSeance().id)} style={{ height: 52, flex: 'none', borderRadius: 26, border: 0, background: '#6C4DF6', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, fontSize: 16, fontWeight: 800 }}>
+        <button type="button" data-testid="create-seance" onClick={() => edit(createSeance().id)} style={{ height: 52, flex: 'none', borderRadius: 26, border: 0, background: '#EE6100', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, fontSize: 16, fontWeight: 800 }}>
           <IcPlus w={2.8} />Créer une séance</button>
         <span style={{ ...caps, marginTop: 8 }}>RÉGLAGES</span>
         <div style={{ background: '#FFFFFF', boxShadow: SHADOW, borderRadius: 26, padding: '4px 16px', flex: 'none' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 56, borderBottom: '1px solid #F0ECF6' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 56, borderBottom: '1px solid #F2EDE8' }}>
             <span style={{ fontSize: 15, fontWeight: 600 }}>Repos par défaut</span>
             <input aria-label="Repos par défaut" value={rest} onChange={e => { setRest(e.target.value); const v = parseMss(e.target.value); if (v > 0) updateSettings({ defaultRest: v }) }} onBlur={() => setRest(mss(st.settings.defaultRest))}
-              style={{ width: 72, height: 38, boxSizing: 'border-box', padding: '8px 14px', border: 0, borderRadius: 14, background: '#EEE8FA', color: '#1D1A26', fontSize: 16, fontWeight: 800, fontVariantNumeric: 'tabular-nums', textAlign: 'center' }} />
+              style={{ width: 72, height: 38, boxSizing: 'border-box', padding: '8px 14px', border: 0, borderRadius: 14, background: '#FFEEDF', color: '#1D1A26', fontSize: 16, fontWeight: 800, fontVariantNumeric: 'tabular-nums', textAlign: 'center' }} />
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 56, borderBottom: '1px solid #F0ECF6' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 56, borderBottom: '1px solid #F2EDE8' }}>
             <span style={{ fontSize: 15, fontWeight: 600 }}>Bip de fin de repos</span>
             <Toggle on={st.settings.beep} onChange={v => updateSettings({ beep: v })} label="Bip de fin de repos" />
           </div>
@@ -81,11 +81,11 @@ export function Parametres() {
         <div style={{ background: '#FFFFFF', boxShadow: SHADOW, borderRadius: 26, padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 10, flex: 'none' }}>
           <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', color: '#6B6679' }}>JETON GITHUB
             <input data-testid="token" type="password" autoComplete="off" value={token} placeholder="github_pat_…" onChange={e => setToken(e.target.value)} onBlur={() => token !== st.settings.token && updateSettings({ token: token.trim() })}
-              style={{ height: 48, borderRadius: 18, border: '2px solid #DCD4EA', background: '#F5F2FB', color: '#1D1A26', fontSize: 15, fontWeight: 600, padding: '0 14px', boxSizing: 'border-box', width: '100%', letterSpacing: 0 }} />
+              style={{ height: 48, borderRadius: 18, border: '2px solid #E6DDD5', background: '#F7F4F1', color: '#1D1A26', fontSize: 15, fontWeight: 600, padding: '0 14px', boxSizing: 'border-box', width: '100%', letterSpacing: 0 }} />
           </label>
           <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', color: '#6B6679' }}>DÉPÔT
             <input data-testid="repo" autoCapitalize="off" autoCorrect="off" value={repo} placeholder="utilisateur/muscu-data" onChange={e => setRepo(e.target.value)} onBlur={() => repo !== st.settings.repo && updateSettings({ repo: repo.trim() })}
-              style={{ height: 48, borderRadius: 18, border: '2px solid #DCD4EA', background: '#F5F2FB', color: '#1D1A26', fontSize: 15, fontWeight: 600, padding: '0 14px', boxSizing: 'border-box', width: '100%', letterSpacing: 0 }} />
+              style={{ height: 48, borderRadius: 18, border: '2px solid #E6DDD5', background: '#F7F4F1', color: '#1D1A26', fontSize: 15, fontWeight: 600, padding: '0 14px', boxSizing: 'border-box', width: '100%', letterSpacing: 0 }} />
           </label>
         </div>
       </div>

@@ -31,13 +31,13 @@ export function Accueil() {
     <div className="noscroll" style={{ flex: 1, padding: '20px 16px 16px', display: 'flex', flexDirection: 'column', gap: 12, minHeight: 0, overflowY: 'auto' }}>
       <h1 style={{ margin: '0 0 4px', fontSize: 26, fontWeight: 800, letterSpacing: '-0.02em' }}>Démarrer une séance</h1>
       {next && (
-        <a href="#" data-testid="start-next" onClick={e => { e.preventDefault(); go(next.id) }} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: 18, borderRadius: 30, background: '#6C4DF6', color: '#FFFFFF', textDecoration: 'none', flex: 'none' }}>
+        <a href="#" data-testid="start-next" onClick={e => { e.preventDefault(); go(next.id) }} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: 18, borderRadius: 30, background: '#EE6100', color: '#FFFFFF', textDecoration: 'none', flex: 'none' }}>
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 4 }}>
             <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: '0.08em' }}>SUIVANTE</span>
             <span style={{ fontSize: 22, fontWeight: 800 }}>{label(next)}</span>
             <span style={{ fontSize: 14, fontWeight: 600 }}>{plural(next.items.length, 'exercice')} · {plural(seriesCount(next), 'série')}</span>
           </div>
-          <span style={{ width: 60, height: 60, flex: 'none', borderRadius: 30, background: '#F5F2FB', color: '#6C4DF6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><IcPlay /></span>
+          <span style={{ width: 60, height: 60, flex: 'none', borderRadius: 30, background: '#F7F4F1', color: '#EE6100', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><IcPlay /></span>
         </a>
       )}
       {others.map(s => {
@@ -48,16 +48,16 @@ export function Accueil() {
               <span style={{ fontSize: 18, fontWeight: 700 }}>{label(s)}</span>
               <span style={{ fontSize: 13, color: '#6B6679' }}>{plural(s.items.length, 'exercice')} · {plural(seriesCount(s), 'série')}{d ? ` · faite le ${dayMonth(d)}` : ''}</span>
             </div>
-            <span style={{ width: 52, height: 52, flex: 'none', borderRadius: 26, background: '#EEE8FA', color: '#6C4DF6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><IcPlay size={20} /></span>
+            <span style={{ width: 52, height: 52, flex: 'none', borderRadius: 26, background: '#FFEEDF', color: '#EE6100', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><IcPlay size={20} /></span>
           </a>
         )
       })}
-      <a href="#" data-testid="start-free" onClick={e => { e.preventDefault(); go(null) }} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '16px 18px', borderRadius: 30, border: '2px dashed #DCD4EA', textDecoration: 'none', flex: 'none' }}>
+      <a href="#" data-testid="start-free" onClick={e => { e.preventDefault(); go(null) }} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '16px 18px', borderRadius: 30, border: '2px dashed #E6DDD5', textDecoration: 'none', flex: 'none' }}>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 4 }}>
           <span style={{ fontSize: 18, fontWeight: 700 }}>Séance libre</span>
           <span style={{ fontSize: 13, color: '#6B6679' }}>Sans programme, tu choisis au fil de l'eau</span>
         </div>
-        <span style={{ width: 52, height: 52, flex: 'none', borderRadius: 26, background: '#EEE8FA', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><IcPlus size={20} /></span>
+        <span style={{ width: 52, height: 52, flex: 'none', borderRadius: 26, background: '#FFEEDF', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><IcPlus size={20} /></span>
       </a>
       <div style={{ flex: 1 }} />
       {last && (

@@ -8,7 +8,7 @@ export function NumField({ label, value, onChange, decimal, testId }: { label: s
         onChange={e => onChange(decimal ? e.target.value.replace(/[^0-9.,]/g, '').replace('.', ',') : e.target.value.replace(/\D/g, ''))}
         onFocus={e => e.target.select()}
         onKeyDown={e => { if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); e.currentTarget.blur() } }}
-        style={{ height: 64, borderRadius: 22, border: '2px solid #DCD4EA', background: '#F5F2FB', color: '#1D1A26', fontSize: 32, fontWeight: 800, textAlign: 'center', boxSizing: 'border-box', width: '100%', fontVariantNumeric: 'tabular-nums', letterSpacing: 0 }} />
+        style={{ height: 64, borderRadius: 22, border: '2px solid #E6DDD5', background: '#F7F4F1', color: '#1D1A26', fontSize: 32, fontWeight: 800, textAlign: 'center', boxSizing: 'border-box', width: '100%', fontVariantNumeric: 'tabular-nums', letterSpacing: 0 }} />
     </label>
   )
 }

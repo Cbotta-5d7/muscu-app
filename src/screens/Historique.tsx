@@ -34,7 +34,7 @@ export function Historique() {
                 <span style={{ fontSize: 14, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}><MuscleIcon muscle={exById(st, r.exerciseId)?.muscle} size={24} />{exById(st, r.exerciseId)?.name} {!r.planned && <span style={{ color: '#2F74F0', fontWeight: 600, fontSize: 12 }}>hors programme</span>}</span>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                   {sets.filter(x => x.exerciseId === r.exerciseId).sort((a, b) => a.ts - b.ts).map(x => (
-                    <button className="hit" key={x.id} type="button" data-testid="hist-set" onClick={() => openSheet({ kind: 'editSet', setId: x.id })} style={{ padding: '6px 10px', border: 0, borderRadius: 14, background: '#EEE8FA', color: '#1D1A26', fontSize: 13, fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{fmtKg(x.kg)}×{x.reps}</button>
+                    <button className="hit" key={x.id} type="button" data-testid="hist-set" onClick={() => openSheet({ kind: 'editSet', setId: x.id })} style={{ padding: '6px 10px', border: 0, borderRadius: 14, background: '#FFEEDF', color: '#1D1A26', fontSize: 13, fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{fmtKg(x.kg)}×{x.reps}</button>
                   ))}
                 </div>
               </div>
@@ -70,7 +70,7 @@ export function EditSetSheet({ setId }: { setId: string }) {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
         <button type="button" data-testid="delete-set" onClick={() => { deleteSet(set.id); closeSheet() }} style={{ height: 56, borderRadius: 28, border: 0, background: '#FDE8EA', color: '#D13B4D', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, fontSize: 16, fontWeight: 700 }}>
           <IcTrash />Supprimer</button>
-        <button type="button" data-testid="save-set" disabled={!ok} onClick={() => { updateSet(set.id, Math.round(k * 100) / 100, r); closeSheet() }} style={{ height: 56, borderRadius: 28, border: 0, background: '#6C4DF6', opacity: ok ? 1 : 0.5, color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, fontWeight: 800 }}>Enregistrer</button>
+        <button type="button" data-testid="save-set" disabled={!ok} onClick={() => { updateSet(set.id, Math.round(k * 100) / 100, r); closeSheet() }} style={{ height: 56, borderRadius: 28, border: 0, background: '#EE6100', opacity: ok ? 1 : 0.5, color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, fontWeight: 800 }}>Enregistrer</button>
       </div>
     </Sheet>
   )
