@@ -69,6 +69,9 @@ export function Exercise({ id }: { id: string }) {
   const pct = extra ? (done ? 100 : 0) : (done / planned) * 100
   const count = extra ? `${done} série${done > 1 ? 's' : ''}` : `${done}/${planned}`
   const countColor = full ? '#13804E' : extra ? '#2F74F0' : '#1D1A26'
+  const prev = exerciseHistory(st, id, sess?.id)[0]
+  const prevLine = prev ? `Dernière fois (${dayMonth(prev.ts)}) : ${prev.sets.map(x => `${fmtKg(x.kg)}×${x.reps}`).join(' · ')}` : ''
+  const tip = item ? `Conseil volume : finis chaque série à ${item.rir} rép. de l'échec. Toutes les séries à ${item.repsMax} reps → ajoute du poids.` : ''
   const objective = item ? `Objectif ${item.repsMin}-${item.repsMax} reps · RIR ${item.rir}${item.note ? ' · ' + item.note : ''}` : ''
 
   return (
@@ -90,6 +93,8 @@ export function Exercise({ id }: { id: string }) {
         <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 2 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 15, fontWeight: 800 }}><span data-testid="series-title" style={{ color: titleColor }}>{title}</span><span style={{ color: countColor, fontVariantNumeric: 'tabular-nums' }}>{count}</span></div>
           {objective && <span data-testid="objective" style={{ fontSize: 13, fontWeight: 500, color: '#6B6679' }}>{objective}</span>}
+          {prevLine && <span data-testid="prev-sets" style={{ fontSize: 13, fontWeight: 600, color: '#1D1A26', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{prevLine}</span>}
+          {tip && <span data-testid="tip" style={{ fontSize: 12, fontWeight: 500, color: '#2F74F0' }}>{tip}</span>}
         </div>
         {today.length > 0 && <Pills sets={today} resting={!!resting} color={full ? '#13804E' : extra ? '#2F74F0' : '#5236D9'} />}
       </FillCard>
