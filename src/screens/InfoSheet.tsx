@@ -11,7 +11,7 @@ const label = { display: 'flex', flexDirection: 'column', gap: 6, fontSize: 12, 
 const area = { borderRadius: 22, border: '2px solid #E6DDD5', background: '#F7F4F1', color: '#1D1A26', fontSize: 16, fontWeight: 500, lineHeight: 1.45, padding: '12px 14px', resize: 'none', letterSpacing: 0, boxSizing: 'border-box', width: '100%' } as const
 const line = { ...area, height: 48, padding: '0 14px' } as const
 
-function usePhoto(myPhoto: string, official: string) {
+export function usePhoto(myPhoto: string, official: string) {
   const [url, setUrl] = useState<string>('')
   useEffect(() => {
     let alive = true, obj = ''

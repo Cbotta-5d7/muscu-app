@@ -9,7 +9,8 @@ import { NumField } from '../ui/NumField'
 import { LumbarPill } from '../ui/Pill'
 import { SHADOW } from '../ui/tokens'
 import { IcBack, IcInfo, IcClose, IcCheck, IcSkip, IcUndo } from '../ui/Icons'
-import type { SetEntry } from '../types'
+import type { Exercise, SetEntry } from '../types'
+import { usePhoto } from './InfoSheet'
 
 const capsS = { fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', color: '#6B6679' } as const
 
@@ -78,7 +79,7 @@ export function Exercise({ id }: { id: string }) {
     <div className="noscroll" data-testid="exercise-screen" style={{ flex: 1, padding: '12px 16px 16px', display: 'flex', flexDirection: 'column', gap: 12, minHeight: 0, overflowY: 'auto' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 'none' }}>
         <button type="button" aria-label="Retour à la séance" onClick={() => navigate({ name: 'muscu' })} style={{ width: 44, height: 44, borderRadius: 22, background: '#FFFFFF', border: 0, padding: 0, color: '#1D1A26', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}><IcBack /></button>
-        <MuscleIcon muscle={ex.muscle} size={40} bg="#FFFFFF" />
+        <MachineThumb ex={ex} onOpen={() => openSheet({ kind: 'info', exerciseId: id })} />
         <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
             <span data-testid="exercise-name" style={{ fontSize: 20, fontWeight: 800, letterSpacing: '-0.01em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{ex.name}</span>
@@ -212,5 +213,18 @@ function Curve({ st, id, sessionId, today, finished }: { st: State; id: string; 
         ))}
       </div>
     </>
+  )
+}
+
+/** Miniature de la machine (photo perso, sinon officielle) ; à défaut, l'icône du muscle. Touche : fiche infos. */
+function MachineThumb({ ex, onOpen }: { ex: Exercise; onOpen: () => void }) {
+  const photo = usePhoto(ex.myPhoto, ex.officialPhoto)
+  const [broken, setBroken] = useState(false)
+  useEffect(() => setBroken(false), [photo])
+  if (!photo || broken) return <MuscleIcon muscle={ex.muscle} size={40} bg="#FFFFFF" />
+  return (
+    <button type="button" aria-label="Photo de la machine" data-testid="machine-thumb" onClick={onOpen} style={{ width: 52, height: 52, flex: 'none', borderRadius: 14, border: 0, padding: 0, overflow: 'hidden', background: '#FFFFFF', boxShadow: SHADOW }}>
+      <img src={photo} alt="" referrerPolicy="no-referrer" onError={() => setBroken(true)} style={{ width: '100%', height: '100%', objectFit: photo === ex.officialPhoto ? 'contain' : 'cover', display: 'block' }} />
+    </button>
   )
 }
