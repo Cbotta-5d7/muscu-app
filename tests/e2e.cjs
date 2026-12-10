@@ -135,7 +135,7 @@ async function noScroll(page, label) {
   await page.click(T('exo-Leg Press'))
   ok(await page.isVisible(T('lumbar-pill')), 'pastille « Lombaires » à côté du nom')
   await page.click(T('lumbar-pill'))
-  ok((await page.inputValue(T('technique'))).startsWith('Bas du dos plaqué.'), 'consigne affichée')
+  ok((await page.inputValue(T('technique'))).startsWith('Dos et fessiers collés au dossier'), 'consigne affichée')
   ok((await page.inputValue(T('lumbar'))).startsWith('Si le bassin décolle'), 'bloc ATTENTION LOMBAIRES')
   ok((await page.getAttribute(T('video-link'), 'href')) === 'https://musclewiki.com/exercise/machine-horizontal-leg-press', 'vidéo par défaut (MuscleWiki)')
   await page.fill(T('video-url'), 'https://www.youtube.com/watch?v=abc')
