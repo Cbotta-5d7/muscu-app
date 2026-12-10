@@ -82,6 +82,8 @@ export function weekProgress(s: State, seanceId: string, now = Date.now()): numb
   const total = seance ? seance.items.reduce((n, i) => n + i.sets, 0) : 0
   if (!w || !total) return 0
   const ids = new Set(s.sessions.filter(x => x.seanceId === seanceId).map(x => x.id))
-  const done = s.sets.filter(x => ids.has(x.sessionId) && x.ts >= w[0] && x.ts < w[1]).length
+  const week = s.sets.filter(x => ids.has(x.sessionId) && x.ts >= w[0] && x.ts < w[1])
+  // Seules les séries des exercices prévus comptent, plafonnées au nombre prévu par exercice.
+  const done = seance!.items.reduce((n, i) => n + Math.min(i.sets, week.filter(x => x.exerciseId === i.exerciseId).length), 0)
   return Math.min(1, done / total)
 }

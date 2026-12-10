@@ -1,6 +1,6 @@
 import { MuscleIcon } from '../ui/MuscleIcon'
 import { weekProgress } from '../lib/stats'
-import { WeekBar } from '../ui/WeekBar'
+import { weekBg } from '../ui/WeekBar'
 import { useEffect, useRef } from 'react'
 import { useStore, sortedSeances, seanceById, exById, navigate, openSheet, closeSheet, updateSeance, updateItem, removeItem, createSeance, startSession, setState } from '../store'
 import { DragList, move } from '../ui/DragList'
@@ -29,7 +29,7 @@ export function Programme({ seanceId }: { seanceId?: string }) {
         <div ref={bar} className="noscroll" style={{ flex: 1, display: 'flex', gap: 6, overflowX: 'auto', minWidth: 0 }}>
           {seances.map(s => {
             const on = s.id === seance.id
-            return <button key={s.id} type="button" aria-pressed={on} data-testid={'tab-' + s.name} onClick={() => select(s.id)} style={{ flex: '1 0 auto', minWidth: seances.length > 3 ? 92 : 0, height: 44, border: 0, borderRadius: 18, background: on ? '#EE6100' : 'transparent', color: on ? '#FFFFFF' : '#1D1A26', font: `${on ? 800 : 700} 15px 'Plus Jakarta Sans', sans-serif`, whiteSpace: 'nowrap', padding: '0 8px', position: 'relative', overflow: 'hidden' }}>{s.name}<WeekBar pct={weekProgress(st, s.id)} testId={'week-tab-' + s.name} /></button>
+            return <button key={s.id} type="button" aria-pressed={on} data-testid={'tab-' + s.name} onClick={() => select(s.id)} style={{ flex: '1 0 auto', minWidth: seances.length > 3 ? 92 : 0, height: 44, border: 0, borderRadius: 18, background: weekBg(weekProgress(st, s.id), on ? '#EE6100' : 'transparent', on ? '#2F74F0' : '#C7DBFE'), color: on ? '#FFFFFF' : '#1D1A26', font: `${on ? 800 : 700} 15px 'Plus Jakarta Sans', sans-serif`, whiteSpace: 'nowrap', padding: '0 8px' }} data-week={Math.round(weekProgress(st, s.id) * 100)}>{s.name}</button>
           })}
         </div>
         <button type="button" aria-label="Ajouter une séance" data-testid="add-seance" onClick={() => select(createSeance().id)} style={{ width: 44, height: 44, flex: 'none', border: 0, borderRadius: 18, background: '#FFEEDF', color: '#1D1A26', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}><IcPlus w={2.6} /></button>
