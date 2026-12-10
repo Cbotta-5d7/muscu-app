@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Exercice, chrono de repos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>body{margin:0}a{color:inherit}</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F2FB; color: #1D1A26; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <dc-import name="Header" tab="muscu" session="{{ true }}" rest="1:48" hint-size="390px,112px"></dc-import>
+  <div style="flex: 1; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <a href="Main.dc.html" aria-label="Retour à la séance" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+        <span style="font-size: 20px; font-weight: 800; letter-spacing: -0.01em">Incline Chest Press</span>
+        <span style="font-size: 13px; color: #6B6679">Pectoraux</span>
+      </div>
+      <a href="SerieInfo.dc.html" aria-label="Infos machine" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; color: #2F74F0; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg></a>
+    </div>
+    <div style="position: relative; overflow: hidden; background: #FFFFFF; box-shadow: 0 4px 18px rgba(70,50,140,0.07); border-radius: 22px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+      <span aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: #CDEFDD"></span>
+      <div style="position: relative; display: flex; justify-content: space-between; font-size: 15px; font-weight: 800"><span style="color: #13804E">Exercice terminé</span><span style="color: #13804E; font-variant-numeric: tabular-nums">3/3</span></div>
+      <div style="position: relative; display: flex; gap: 6px">
+        <span style="padding: 5px 9px; border-radius: 14px; background: rgba(255,255,255,0.8); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums">S1 · 50 × 10</span>
+        <span style="padding: 5px 9px; border-radius: 14px; background: rgba(255,255,255,0.8); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums">S2 · 52,5 × 9</span>
+        <span style="padding: 5px 9px; border-radius: 14px; background: #FFFFFF; color: #13804E; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums">S3 · 52,5 × 9</span>
+      </div>
+    </div>
+    <div style="background: #FFFFFF; box-shadow: 0 4px 18px rgba(70,50,140,0.07); border-radius: 30px; padding: 16px; display: flex; align-items: center; gap: 16px">
+      <div style="position: relative; width: 132px; height: 132px; flex: none">
+        <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
+          <circle cx="66" cy="66" r="58" fill="none" stroke="#E8E2F3" stroke-width="10"></circle>
+          <circle cx="66" cy="66" r="58" fill="none" stroke="#6C4DF6" stroke-width="10" stroke-linecap="round" stroke-dasharray="262 365" transform="rotate(-90 66 66)"></circle>
+        </svg>
+        <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center">
+          <span style="font-size: 38px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1">1:48</span>
+          <span style="font-size: 12px; font-weight: 700; color: #6B6679; letter-spacing: 0.08em; margin-top: 4px">REPOS</span>
+        </div>
+      </div>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 10px">
+        <button type="button" style="height: 52px; border-radius: 26px; border: 2px solid #DCD4EA; background: transparent; color: #1D1A26; font: 700 16px 'Plus Jakarta Sans', sans-serif">+30 s</button>
+        <a href="ReposFini.dc.html" style="height: 52px; border-radius: 26px; background: #EEE8FA; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 16px; text-decoration: none">Passer
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5v14l10-7zM17 5h2v14h-2z"></path></svg></a>
+        <a href="Serie.dc.html" style="height: 36px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: 700; color: #C2364A; text-decoration: none">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10a6 6 0 0 1 0 12h-3"></path></svg>Annuler la série 3</a>
+      </div>
+    </div>
+    <div style="background: #FFFFFF; box-shadow: 0 4px 18px rgba(70,50,140,0.07); border-radius: 26px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #6B6679">FORCE ESTIMÉE (1RM)</span>
+        <span style="font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums">68,3 kg <span style="font-size: 13px; color: #1DAE6B">+2,4 %</span></span>
+      </div>
+      <svg width="326" height="84" viewBox="0 0 326 84" role="img" aria-label="Courbe du 1RM estimé, en hausse aujourd'hui">
+        <line x1="0" y1="78" x2="326" y2="78" stroke="#E8E2F3"></line>
+        <polyline points="15,64 88,47 161,39 234,28" fill="none" stroke="#C3BCD3" stroke-width="2.5" stroke-linejoin="round"></polyline>
+        <polyline points="234,28 307,12" fill="none" stroke="#1DAE6B" stroke-width="3"></polyline>
+        <circle cx="15" cy="64" r="4" fill="#C3BCD3"></circle><circle cx="88" cy="47" r="4" fill="#C3BCD3"></circle><circle cx="161" cy="39" r="4" fill="#C3BCD3"></circle><circle cx="234" cy="28" r="4" fill="#C3BCD3"></circle>
+        <circle cx="307" cy="12" r="6" fill="#1DAE6B"></circle>
+      </svg>
+      <div style="display: flex; justify-content: space-between; font-size: 11px; color: #6B6679"><span>16 nov.</span><span>23 nov.</span><span>30 nov.</span><span>7 déc.</span><span style="color: #1DAE6B; font-weight: 700">Auj.</span></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #6B6679; margin-bottom: 4px">4 DERNIÈRES SÉANCES</span>
+      <sc-for list="{{ hist }}" as="h" hint-placeholder-count="4">
+        <div style="display: flex; gap: 12px; font-size: 13px; padding: 5px 0; border-bottom: 1px solid #ECE7F3">
+          <span style="width: 52px; color: #6B6679; flex: none">{{ h.d }}</span>
+          <span style="font-weight: 600; font-variant-numeric: tabular-nums">{{ h.s }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { hist: [
+      { d: '7 déc.', s: '50×10 · 52,5×9 · 52,5×8' },
+      { d: '30 nov.', s: '50×10 · 50×9 · 50×9' },
+      { d: '23 nov.', s: '47,5×10 · 50×9 · 50×8' },
+      { d: '16 nov.', s: '47,5×10 · 47,5×9 · 47,5×8' }
+    ] };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Muscu, séance en cours</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>body{margin:0}a{color:inherit}</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F2FB; color: #1D1A26; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <dc-import name="Header" tab="muscu" session="{{ true }}" rest="1:48" hint-size="390px,112px"></dc-import>
+  <div style="flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-height: 0">
+    <div style="position: relative; overflow: hidden; background: #FFFFFF; box-shadow: 0 4px 18px rgba(70,50,140,0.07); border-radius: 26px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center">
+      <span aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 47%; background: #DDD3FF"></span>
+      <div style="position: relative; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; font-weight: 700; color: #5236D9; letter-spacing: 0.04em">SÉANCE 1</span>
+        <span style="font-size: 18px; font-weight: 800">Haut du corps</span>
+      </div>
+      <div style="position: relative; display: flex; flex-direction: column; align-items: flex-end">
+        <span style="font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1">47 %</span>
+        <span style="font-size: 13px; font-weight: 600; color: #6B6679">9 / 19 séries</span>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{ exos }}" as="e" hint-placeholder-count="7">
+        <a href="Serie.dc.html" style="position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; background: #FFFFFF; box-shadow: 0 4px 18px rgba(70,50,140,0.07); border-radius: 22px; text-decoration: none; border: 1px solid {{ e.outline }}">
+          <span aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: {{ e.pct }}; background: {{ e.fill }}"></span>
+          <div style="position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column">
+            <span style="font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ e.name }}</span>
+            <span style="font-size: 12px; font-weight: 500; color: #6B6679">{{ e.muscle }}</span>
+          </div>
+          <span style="position: relative; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: {{ e.countColor }}">{{ e.count }}</span>
+          <span style="position: relative; width: 40px; height: 40px; flex: none; border-radius: 20px; background: rgba(255,255,255,0.75); display: flex; align-items: center; justify-content: center; color: {{ e.color }}">
+            <sc-if value="{{ e.full }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+            <sc-if value="{{ e.notFull }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg></sc-if>
+          </span>
+        </a>
+      </sc-for>
+    </div>
+    <div style="flex: 1"></div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <a href="Serie.dc.html" style="height: 56px; border-radius: 28px; border: 2px solid #DCD4EA; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 15px; text-decoration: none">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Autre exercice</a>
+      <a href="Resume.dc.html" style="height: 56px; border-radius: 28px; background: #FDE8EA; color: #D13B4D; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 15px; text-decoration: none">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg>Terminer</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const raw = [
+      ['Chest Press', 'Pectoraux', 4, 4],
+      ['Pec Deck', 'Pectoraux', 3, 3],
+      ['Incline Chest Press', 'Pectoraux', 2, 3],
+      ['Shoulder Press', 'Épaules', 0, 3],
+      ['Lateral Raise', 'Épaules', 0, 3],
+      ['Triceps Pushdown', 'Triceps', 0, 3],
+      ['Abdominal Crunch', 'Hors programme', 1, 0]
+    ];
+    const exos = raw.map(([name, muscle, done, plan]) => {
+      const extra = plan === 0;
+      const full = !extra && done >= plan;
+      return {
+        name, muscle,
+        count: extra ? done + ' série' : done + '/' + plan,
+        pct: extra ? '100%' : Math.round((done / plan) * 100) + '%',
+        color: extra ? '#2F74F0' : full ? '#13804E' : '#6C4DF6',
+        countColor: full ? '#13804E' : extra ? '#2F74F0' : '#1D1A26',
+        fill: extra ? '#DCE8FE' : full ? '#CDEFDD' : '#E3DAFF',
+        full, notFull: !full,
+        outline: extra ? '#CFE0FD' : 'transparent'
+      };
+    });
+    return { exos };
+  }
+}
+</script>
+</body>
+</html>

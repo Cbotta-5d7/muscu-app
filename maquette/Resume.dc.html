@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Résumé de fin de séance</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>body{margin:0}a{color:inherit}</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F2FB; color: #1D1A26; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <dc-import name="Header" tab="muscu" session="{{ false }}" rest="" hint-size="390px,112px"></dc-import>
+  <div style="flex: 1; padding: 20px 16px 16px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #1DAE6B">SÉANCE TERMINÉE</span>
+      <h1 style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em">Séance 1 · Haut du corps</h1>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <div style="background: #FFFFFF; box-shadow: 0 4px 18px rgba(70,50,140,0.07); border-radius: 26px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #6B6679">DURÉE</span>
+        <span style="font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums">58:12</span>
+      </div>
+      <div style="background: #FFFFFF; box-shadow: 0 4px 18px rgba(70,50,140,0.07); border-radius: 26px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #6B6679">SÉRIES</span>
+        <span style="font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums">19<span style="font-size: 18px; color: #6B6679">/19</span> <span style="font-size: 16px; color: #2F74F0">+2</span></span>
+      </div>
+    </div>
+    <div style="background: #FFFFFF; box-shadow: 0 4px 18px rgba(70,50,140,0.07); border-radius: 26px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #6B6679">RECORDS</span>
+      <div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 700"><span>Incline Chest Press</span><span style="color: #1DAE6B; font-variant-numeric: tabular-nums">52,5 × 9</span></div>
+      <div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 700"><span>Shoulder Press</span><span style="color: #1DAE6B; font-variant-numeric: tabular-nums">40 × 10</span></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <sc-for list="{{ exos }}" as="e" hint-placeholder-count="7">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 8px 2px; border-bottom: 1px solid #ECE7F3; font-size: 14px">
+          <span style="width: 22px; height: 22px; border-radius: 11px; flex: none; display: flex; align-items: center; justify-content: center; background: {{ e.bg }}; color: #FFFFFF"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+          <span style="flex: 1; font-weight: 600">{{ e.name }}</span>
+          <span style="color: {{ e.fg }}; font-weight: 700; font-variant-numeric: tabular-nums">{{ e.c }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="flex: 1"></div>
+    <a href="Accueil.dc.html" style="height: 60px; border-radius: 30px; background: #6C4DF6; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; text-decoration: none">Fermer</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const g = { bg: '#1DAE6B', fg: '#6B6679' };
+    const x = { bg: '#2F74F0', fg: '#2F74F0' };
+    return { exos: [
+      { name: 'Chest Press', c: '4/4', ...g },
+      { name: 'Pec Deck', c: '3/3', ...g },
+      { name: 'Incline Chest Press', c: '3/3', ...g },
+      { name: 'Shoulder Press', c: '3/3', ...g },
+      { name: 'Lateral Raise', c: '3/3', ...g },
+      { name: 'Triceps Pushdown', c: '3/3', ...g },
+      { name: 'Abdominal Crunch', c: 'hors prog. · 2', ...x }
+    ] };
+  }
+}
+</script>
+</body>
+</html>
