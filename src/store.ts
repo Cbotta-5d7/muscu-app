@@ -145,6 +145,16 @@ export async function loadAll() {
     commit('seances', state.seances.map(s => (s.id === 'seance-1' ? { ...s, items: s1.items } : s)))
     await kvSet('progV6', true)
   }
+  // Une seule fois : fourchettes de répétitions resserrées (8-10 / 10-12 / 12-15).
+  if (files[0] && !(await kvGet('progV7'))) {
+    const seeds = new Map(seedSeances().map(s => [s.id, s]))
+    commit('seances', state.seances.map(s => {
+      const ref = seeds.get(s.id)
+      if (!ref) return s
+      return { ...s, items: s.items.map(i => { const r = ref.items.find(x => x.exerciseId === i.exerciseId); return r ? { ...i, repsMin: r.repsMin, repsMax: r.repsMax } : i }) }
+    }))
+    await kvSet('progV7', true)
+  }
 }
 
 /** Remplace un type de données par la version du dépôt (synchronisation). */
