@@ -36,7 +36,8 @@ async function noScroll(page, label) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Europe/Paris', locale: 'fr-FR', serviceWorkers: 'block' })
   const page = await ctx.newPage()
   page.on('pageerror', e => { failures++; console.log('  ERREUR JS ' + e.message) })
-  page.on('dialog', d => d.accept())
+  let dialogAnswer = true
+  page.on('dialog', d => (dialogAnswer ? d.accept() : d.dismiss()))
   await page.clock.install({ time: new Date('2026-12-10T18:00:00+01:00') })
   await page.goto('http://localhost:4182/muscu-app/')
   await page.waitForSelector(T('start-next'))
@@ -78,6 +79,11 @@ async function noScroll(page, label) {
   await page.click(T('cancel-set'))
   ok((await page.textContent(T('series-title'))) === 'Série 2 sur 4', 'série 2 supprimée')
   ok((await page.inputValue(T('kg'))) === '52,5', 'valeurs de la série annulée reprises')
+  let msg = ''
+  dialogAnswer = false; page.once('dialog', d => { msg = d.message() })
+  await page.click(T('cancel'))
+  ok(msg.includes('La série du jour sera effacée') && (await page.isVisible(T('exercise-screen'))) && (await page.locator(T('today-set')).count()) === 1, 'annuler l\'exercice demande confirmation (refus : rien effacé)')
+  dialogAnswer = true
 
   console.log('Corriger une série depuis sa pastille')
   await page.locator(T('today-set')).first().click()

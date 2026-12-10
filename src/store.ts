@@ -206,6 +206,12 @@ export function addSet(exerciseId: string, kg: number, reps: number) {
 export function updateSet(id: string, kg: number, reps: number) {
   commit('sets', state.sets.map(x => (x.id === id ? { ...x, kg, reps } : x)))
 }
+/** Annule un exercice : efface les séries données (celles du jour). */
+export function deleteSets(ids: string[]) {
+  const set = new Set(ids)
+  commit('sets', state.sets.filter(x => !set.has(x.id)))
+  if (state.rest && set.has(state.rest.setId)) stopRest()
+}
 export function deleteSet(id: string) {
   commit('sets', state.sets.filter(x => x.id !== id))
   if (state.rest?.setId === id) stopRest()

@@ -1,6 +1,6 @@
 import { MuscleIcon } from '../ui/MuscleIcon'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useStore, activeSession, exById, navigate, openSheet, addSet, addRest, deleteSet, restFinished, stopRest, type State } from '../store'
+import { useStore, activeSession, exById, navigate, openSheet, addSet, addRest, deleteSet, deleteSets, restFinished, stopRest, type State } from '../store'
 import { fmtKg, parseNum, mss, dayMonth } from '../lib/format'
 import { exerciseHistory, lastSetOf, planOf, best1RM } from '../lib/stats'
 import { unlockAudio } from '../lib/device'
@@ -46,6 +46,11 @@ export function Exercise({ id }: { id: string }) {
     if (!valid) return
     unlockAudio()
     addSet(id, Math.round(kgN * 100) / 100, repsN)
+  }
+  const cancelExercise = () => {
+    if (done && !window.confirm(`Annuler l'exercice ? ${done === 1 ? 'La série du jour sera effacée' : `Les ${done} séries du jour seront effacées`}.`)) return
+    if (done) deleteSets(today.map(s => s.id))
+    navigate({ name: 'muscu' })
   }
   const cancelSet = () => {
     if (!resting) return
@@ -98,7 +103,7 @@ export function Exercise({ id }: { id: string }) {
             <NumField label="RÉPÉTITIONS" value={reps} onChange={setReps} testId="reps" />
           </div>
           <div style={{ display: 'flex', gap: 10 }}>
-            <button type="button" data-testid="cancel" onClick={() => navigate({ name: 'muscu' })} style={{ width: 112, height: 60, flex: 'none', borderRadius: 30, border: '2px solid #F3C9CF', background: 'transparent', color: '#C2364A', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, fontSize: 15, fontWeight: 700 }}>
+            <button type="button" data-testid="cancel" onClick={cancelExercise} style={{ width: 112, height: 60, flex: 'none', borderRadius: 30, border: '2px solid #F3C9CF', background: 'transparent', color: '#C2364A', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, fontSize: 15, fontWeight: 700 }}>
               <IcClose size={16} w={2.8} />Annuler</button>
             <button type="button" data-testid="validate" disabled={!valid} onClick={validate} style={{ flex: 1, height: 60, borderRadius: 30, border: 0, background: '#6C4DF6', opacity: valid ? 1 : 0.5, color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, fontSize: 18, fontWeight: 800 }}>
               <IcCheck size={22} w={2.8} />Valider la série</button>
