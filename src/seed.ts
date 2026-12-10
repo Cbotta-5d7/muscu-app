@@ -1,5 +1,5 @@
 // Données initiales (catalogue et séances fixes), chargées uniquement au premier lancement
-// quand le dépôt muscu-data est vide. Textes repris mot pour mot du cahier des charges.
+// quand le dossier data/ du dépôt est vide. Textes repris mot pour mot du cahier des charges.
 import type { Exercise, Muscle, Seance } from './types'
 
 type Row = [name: string, equipment: string, muscle: Muscle, rest: number, status: string, technique: string, lumbar: string, alternatives: string]

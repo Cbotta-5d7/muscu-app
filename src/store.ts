@@ -42,7 +42,7 @@ export interface State {
   now: number
 }
 
-const DEFAULT_SETTINGS: Settings = { defaultRest: 150, beep: true, autoClose: true, token: '', repo: 'Cbotta-5d7/muscu-data' }
+const DEFAULT_SETTINGS: Settings = { defaultRest: 150, beep: true, autoClose: true, token: '', repo: 'Cbotta-5d7/muscu-app' }
 
 let state: State = {
   loaded: false, exercises: [], seances: [], sessions: [], sets: [],
@@ -100,6 +100,8 @@ export async function loadAll() {
     patch.updatedAt![k] = f ? f.updatedAt : 0
   })
   patch.settings = { ...DEFAULT_SETTINGS, ...(await kvGet<Settings>('settings')) }
+  // Les données vont maintenant dans le dossier data/ du dépôt de l'appli.
+  if (patch.settings.repo === 'Cbotta-5d7/muscu-data') patch.settings = { ...patch.settings, repo: DEFAULT_SETTINGS.repo }
   patch.rest = (await kvGet<RestState | null>('rest')) ?? null
   setState({ ...patch, loaded: true })
   if (!files[0]) await Promise.all(keys.map(k => kvSet(k, { updatedAt: 0, items: state[k] })))

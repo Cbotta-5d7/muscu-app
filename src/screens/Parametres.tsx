@@ -84,7 +84,7 @@ export function Parametres() {
               style={{ height: 48, borderRadius: 18, border: '2px solid #E6DDD5', background: '#F7F4F1', color: '#1D1A26', fontSize: 15, fontWeight: 600, padding: '0 14px', boxSizing: 'border-box', width: '100%', letterSpacing: 0 }} />
           </label>
           <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', color: '#6B6679' }}>DÉPÔT
-            <input data-testid="repo" autoCapitalize="off" autoCorrect="off" value={repo} placeholder="utilisateur/muscu-data" onChange={e => setRepo(e.target.value)} onBlur={() => repo !== st.settings.repo && updateSettings({ repo: repo.trim() })}
+            <input data-testid="repo" autoCapitalize="off" autoCorrect="off" value={repo} placeholder="utilisateur/muscu-app" onChange={e => setRepo(e.target.value)} onBlur={() => repo !== st.settings.repo && updateSettings({ repo: repo.trim() })}
               style={{ height: 48, borderRadius: 18, border: '2px solid #E6DDD5', background: '#F7F4F1', color: '#1D1A26', fontSize: 15, fontWeight: 600, padding: '0 14px', boxSizing: 'border-box', width: '100%', letterSpacing: 0 }} />
           </label>
         </div>

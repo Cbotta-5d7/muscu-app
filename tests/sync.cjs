@@ -25,7 +25,8 @@ async function fakeGitHub(route) {
   if (!url.pathname.startsWith('/repos/moi/muscu-data/contents/')) return route.fulfill({ status: 404, body: '{}' })
   if (offline) return route.abort('internetdisconnected')
   if (req.headers()['authorization'] !== 'Bearer jeton-test') return route.fulfill({ status: 401, body: '{}' })
-  const p = url.pathname.split('/contents/')[1]
+  if (!url.pathname.includes('/contents/data/')) return route.fulfill({ status: 404, body: '{}' })
+  const p = url.pathname.split('/contents/data/')[1]
   if (req.method() === 'GET') {
     const f = repo.get(p)
     if (!f) return route.fulfill({ status: 404, body: '{}' })

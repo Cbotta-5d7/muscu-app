@@ -1,4 +1,4 @@
-// Synchronisation en arrière-plan vers le dépôt privé muscu-data (API Contents de GitHub).
+// Synchronisation en arrière-plan vers le dossier data/ du dépôt GitHub choisi (API Contents de GitHub).
 // File d'attente persistée, anti-rebond de 2 s, relance automatique, dernière écriture gagnante.
 import type { DataKey } from '../types'
 import { applyRemote, getState, isFixture, setState } from '../store'
@@ -13,7 +13,7 @@ let backoff = 0
 
 const api = (path: string) => {
   const { repo } = getState().settings
-  return `https://api.github.com/repos/${repo.trim()}/contents/${path}`
+  return `https://api.github.com/repos/${repo.trim()}/contents/data/${path}`
 }
 const headers = (extra: Record<string, string> = {}) => ({
   Authorization: `Bearer ${getState().settings.token.trim()}`,
