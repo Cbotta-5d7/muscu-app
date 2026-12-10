@@ -31,7 +31,7 @@ function tick() {
     if (document.visibilityState === 'visible') restFinished(late < 3000 ? 'flash' : 'static')
     else {
       // Téléphone verrouillé ou appli en arrière-plan : bip tenté, état « repos terminé » au retour.
-      if (late < 3000) { if (s.settings.beep && !alarmArmed()) beep(2); vibrate() }
+      if (late < 15000) { if (s.settings.beep && !alarmArmed()) beep(2); vibrate() }
       restFinished('static', alarmArmed())
     }
   }

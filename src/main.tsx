@@ -1,17 +1,20 @@
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App, { routeFromHash } from './App'
-import { loadAll, setState, isFixture, getState } from './store'
+import { loadAll, setState, isFixture, getState, activeSession } from './store'
 import { sync } from './lib/sync'
 import { registerSW } from 'virtual:pwa-register'
 
-// Nouvelle version déployée : elle s'installe et la page se recharge d'elle-même.
+// Nouvelle version déployée : elle s'installe, mais la page ne se recharge qu'en dehors d'une séance,
+// pour ne jamais perdre une saisie en cours.
 if (!isFixture()) {
-  const update = registerSW({ immediate: true })
+  let pending = false
+  const update = registerSW({ immediate: true, onNeedRefresh() { pending = true; tryApply() } })
+  const tryApply = () => { if (pending && !activeSession(getState())) { pending = false; void update(true) } }
   const check = () => navigator.serviceWorker?.getRegistration().then(r => r?.update())
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') void check() })
   setInterval(check, 30 * 60 * 1000)
-  void update
+  setInterval(tryApply, 20 * 1000)
 }
 
 async function boot() {

@@ -193,6 +193,11 @@ export async function loadAll() {
     }
     await kvSet('importV1', true)
   }
+  // Une seule fois : repos du Rear Delt Fly porté à 90 s (au-delà de 60 s, léger gain de muscle).
+  if (files[0] && !(await kvGet('restV1'))) {
+    if (state.exercises.some(e => e.id === 'rear-delt-fly' && e.rest < 90)) migCommit('exercises', state.exercises.map(e => (e.id === 'rear-delt-fly' && e.rest < 90 ? { ...e, rest: 90 } : e)))
+    await kvSet('restV1', true)
+  }
 }
 
 /** Remplace un type de données par la version du dépôt (synchronisation). */
