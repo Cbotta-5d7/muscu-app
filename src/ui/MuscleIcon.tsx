@@ -3,28 +3,28 @@ import Model from 'react-body-highlighter'
 import type { Muscle as BodyMuscle } from 'react-body-highlighter'
 import type { Muscle } from '../types'
 
-type View = { type: 'anterior' | 'posterior'; muscles: BodyMuscle[]; box: [number, number, number] } // x, y, côté (repère 100 × 200)
-const UP: [number, number, number] = [5, 0, 90]
-const LEG: [number, number, number] = [5, 75, 90]
+type View = { type: 'anterior' | 'posterior'; muscles: BodyMuscle[]; c: [number, number, number] } // centre x, centre y, côté (repère 100 × 200)
+// Cadrage sur la zone du muscle, les deux côtés du corps visibles.
 const VIEWS: Record<Muscle, View> = {
-  Pectoraux: { type: 'anterior', muscles: ['chest'], box: UP },
-  Épaules: { type: 'anterior', muscles: ['front-deltoids'], box: UP },
-  Biceps: { type: 'anterior', muscles: ['biceps'], box: UP },
-  Triceps: { type: 'posterior', muscles: ['triceps'], box: UP },
-  Dos: { type: 'posterior', muscles: ['upper-back', 'lower-back'], box: UP },
-  Abdominaux: { type: 'anterior', muscles: ['abs', 'obliques'], box: UP },
-  Quadriceps: { type: 'anterior', muscles: ['quadriceps'], box: LEG },
-  'Ischio-jambiers': { type: 'posterior', muscles: ['hamstring'], box: LEG },
-  Fessiers: { type: 'posterior', muscles: ['gluteal'], box: LEG },
-  Adducteurs: { type: 'posterior', muscles: ['adductor'], box: LEG },
-  Mollets: { type: 'posterior', muscles: ['calves', 'left-soleus', 'right-soleus'], box: [5, 105, 90] },
+  Pectoraux: { type: 'anterior', muscles: ['chest'], c: [50, 52, 58] },
+  Épaules: { type: 'anterior', muscles: ['front-deltoids'], c: [50, 47, 70] },
+  Biceps: { type: 'anterior', muscles: ['biceps'], c: [50, 60, 74] },
+  Triceps: { type: 'posterior', muscles: ['triceps'], c: [50, 65, 78] },
+  Dos: { type: 'posterior', muscles: ['upper-back', 'lower-back'], c: [50, 68, 70] },
+  Abdominaux: { type: 'anterior', muscles: ['abs', 'obliques'], c: [50, 82, 60] },
+  Quadriceps: { type: 'anterior', muscles: ['quadriceps'], c: [50, 121, 60] },
+  'Ischio-jambiers': { type: 'posterior', muscles: ['hamstring'], c: [50, 144, 56] },
+  Fessiers: { type: 'posterior', muscles: ['gluteal'], c: [50, 113, 52] },
+  Adducteurs: { type: 'posterior', muscles: ['adductor'], c: [50, 133, 46] },
+  Mollets: { type: 'posterior', muscles: ['calves', 'left-soleus', 'right-soleus'], c: [50, 180, 58] },
 }
 
 /** Pastille ronde avec la silhouette et le muscle principal en orange. */
 export function MuscleIcon({ muscle, size = 36, bg = '#FFEEDF' }: { muscle: Muscle | undefined; size?: number; bg?: string }) {
   if (!muscle) return null
   const v = VIEWS[muscle]
-  const [x, y, side] = v.box
+  const [cx, cy, side] = v.c
+  const x = cx - side / 2, y = cy - side / 2
   const k = size / side
   return (
     <span aria-hidden="true" title={muscle} style={{ position: 'relative', width: size, height: size, flex: 'none', borderRadius: size / 2, background: bg, overflow: 'hidden', display: 'block' }}>
