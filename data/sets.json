@@ -1,0 +1,405 @@
+{
+ "updatedAt": 1796924140874,
+ "items": [
+  {
+   "id": "old-965",
+   "sessionId": "old-2026-12-09",
+   "exerciseId": "lying-chest-press",
+   "kg": 80,
+   "reps": 10,
+   "ts": 1796836461873
+  },
+  {
+   "id": "old-966",
+   "sessionId": "old-2026-12-09",
+   "exerciseId": "lying-chest-press",
+   "kg": 80,
+   "reps": 8,
+   "ts": 1796836650405
+  },
+  {
+   "id": "old-967",
+   "sessionId": "old-2026-12-09",
+   "exerciseId": "lying-chest-press",
+   "kg": 80,
+   "reps": 5,
+   "ts": 1796836853189
+  },
+  {
+   "id": "old-952",
+   "sessionId": "old-2026-11-10",
+   "exerciseId": "incline-dumbbell-press",
+   "kg": 52,
+   "reps": 8,
+   "ts": 1794332151579
+  },
+  {
+   "id": "old-953",
+   "sessionId": "old-2026-11-10",
+   "exerciseId": "incline-dumbbell-press",
+   "kg": 52,
+   "reps": 8,
+   "ts": 1794332356692
+  },
+  {
+   "id": "old-986",
+   "sessionId": "old-2026-12-09",
+   "exerciseId": "shoulder-press",
+   "kg": 41,
+   "reps": 9,
+   "ts": 1796838616483
+  },
+  {
+   "id": "old-987",
+   "sessionId": "old-2026-12-09",
+   "exerciseId": "shoulder-press",
+   "kg": 45,
+   "reps": 9,
+   "ts": 1796838668935
+  },
+  {
+   "id": "old-988",
+   "sessionId": "old-2026-12-09",
+   "exerciseId": "shoulder-press",
+   "kg": 50,
+   "reps": 10,
+   "ts": 1796838793623
+  },
+  {
+   "id": "old-972",
+   "sessionId": "old-2026-12-09",
+   "exerciseId": "pec-fly",
+   "kg": 73,
+   "reps": 8,
+   "ts": 1796837380319
+  },
+  {
+   "id": "old-973",
+   "sessionId": "old-2026-12-09",
+   "exerciseId": "pec-fly",
+   "kg": 73,
+   "reps": 8,
+   "ts": 1796837381186
+  },
+  {
+   "id": "old-939",
+   "sessionId": "old-2026-10-27",
+   "exerciseId": "dumbbell-lateral-raise",
+   "kg": 28,
+   "reps": 10,
+   "ts": 1793126675210
+  },
+  {
+   "id": "old-940",
+   "sessionId": "old-2026-10-27",
+   "exerciseId": "dumbbell-lateral-raise",
+   "kg": 28,
+   "reps": 10,
+   "ts": 1793126872838
+  },
+  {
+   "id": "old-989",
+   "sessionId": "old-2026-12-09",
+   "exerciseId": "rear-delt-fly",
+   "kg": 73,
+   "reps": 10,
+   "ts": 1796838930786
+  },
+  {
+   "id": "old-990",
+   "sessionId": "old-2026-12-09",
+   "exerciseId": "rear-delt-fly",
+   "kg": 73,
+   "reps": 6,
+   "ts": 1796839155233
+  },
+  {
+   "id": "old-971",
+   "sessionId": "old-2026-12-09",
+   "exerciseId": "lat-pulldown",
+   "kg": 80,
+   "reps": 10,
+   "ts": 1796837361492
+  },
+  {
+   "id": "old-974",
+   "sessionId": "old-2026-12-09",
+   "exerciseId": "lat-pulldown",
+   "kg": 80,
+   "reps": 10,
+   "ts": 1796837460107
+  },
+  {
+   "id": "old-975",
+   "sessionId": "old-2026-12-09",
+   "exerciseId": "lat-pulldown",
+   "kg": 80,
+   "reps": 10,
+   "ts": 1796837501151
+  },
+  {
+   "id": "old-977",
+   "sessionId": "old-2026-12-09",
+   "exerciseId": "lat-pulldown",
+   "kg": 80,
+   "reps": 10,
+   "ts": 1796837952601
+  },
+  {
+   "id": "old-981",
+   "sessionId": "old-2026-12-09",
+   "exerciseId": "lat-pulldown",
+   "kg": 80,
+   "reps": 10,
+   "ts": 1796838238935
+  },
+  {
+   "id": "old-978",
+   "sessionId": "old-2026-12-09",
+   "exerciseId": "seated-row",
+   "kg": 50,
+   "reps": 8,
+   "ts": 1796837998479
+  },
+  {
+   "id": "old-982",
+   "sessionId": "old-2026-12-09",
+   "exerciseId": "seated-row",
+   "kg": 50,
+   "reps": 8,
+   "ts": 1796838243704
+  },
+  {
+   "id": "old-983",
+   "sessionId": "old-2026-12-09",
+   "exerciseId": "seated-row",
+   "kg": 50,
+   "reps": 8,
+   "ts": 1796838244215
+  },
+  {
+   "id": "old-984",
+   "sessionId": "old-2026-12-09",
+   "exerciseId": "seated-row",
+   "kg": 50,
+   "reps": 8,
+   "ts": 1796838318360
+  },
+  {
+   "id": "old-387",
+   "sessionId": "old-2026-09-01",
+   "exerciseId": "incline-dumbbell-curl",
+   "kg": 28,
+   "reps": 8,
+   "ts": 1788283152601
+  },
+  {
+   "id": "old-388",
+   "sessionId": "old-2026-09-01",
+   "exerciseId": "incline-dumbbell-curl",
+   "kg": 28,
+   "reps": 8,
+   "ts": 1788283302491
+  },
+  {
+   "id": "old-891",
+   "sessionId": "old-2026-10-21",
+   "exerciseId": "leg-extension",
+   "kg": 93,
+   "reps": 8,
+   "ts": 1792601104079
+  },
+  {
+   "id": "old-892",
+   "sessionId": "old-2026-10-21",
+   "exerciseId": "leg-extension",
+   "kg": 93,
+   "reps": 8,
+   "ts": 1792601220962
+  },
+  {
+   "id": "old-893",
+   "sessionId": "old-2026-10-21",
+   "exerciseId": "leg-extension",
+   "kg": 93,
+   "reps": 8,
+   "ts": 1792601386403
+  },
+  {
+   "id": "old-916",
+   "sessionId": "old-2026-10-23",
+   "exerciseId": "seated-leg-curl",
+   "kg": 59,
+   "reps": 7,
+   "ts": 1792777222536
+  },
+  {
+   "id": "old-917",
+   "sessionId": "old-2026-10-23",
+   "exerciseId": "seated-leg-curl",
+   "kg": 59,
+   "reps": 7,
+   "ts": 1792777224535
+  },
+  {
+   "id": "old-944",
+   "sessionId": "old-2026-10-27",
+   "exerciseId": "triceps-press",
+   "kg": 86,
+   "reps": 8,
+   "ts": 1793127527018
+  },
+  {
+   "id": "old-945",
+   "sessionId": "old-2026-10-27",
+   "exerciseId": "triceps-press",
+   "kg": 86,
+   "reps": 10,
+   "ts": 1793127742837
+  },
+  {
+   "id": "mxhshfu89eoup",
+   "sessionId": "mxhsbak9i3kjl",
+   "exerciseId": "lat-pulldown",
+   "kg": 80,
+   "reps": 10,
+   "ts": 1796921195120
+  },
+  {
+   "id": "mxhsm5bsdyfs7",
+   "sessionId": "mxhsbak9i3kjl",
+   "exerciseId": "lat-pulldown",
+   "kg": 85,
+   "reps": 10,
+   "ts": 1796921414776
+  },
+  {
+   "id": "mxhspuso9oo37",
+   "sessionId": "mxhsbak9i3kjl",
+   "exerciseId": "lat-pulldown",
+   "kg": 80,
+   "reps": 8,
+   "ts": 1796921587752
+  },
+  {
+   "id": "mxhsu35yjasto",
+   "sessionId": "mxhsbak9i3kjl",
+   "exerciseId": "lat-pulldown",
+   "kg": 80,
+   "reps": 8,
+   "ts": 1796921785222
+  },
+  {
+   "id": "mxhsygdrifnny",
+   "sessionId": "mxhsbak9i3kjl",
+   "exerciseId": "seated-row",
+   "kg": 50,
+   "reps": 8,
+   "ts": 1796921988975
+  },
+  {
+   "id": "mxht2de1zsm54",
+   "sessionId": "mxhsbak9i3kjl",
+   "exerciseId": "seated-row",
+   "kg": 50,
+   "reps": 7,
+   "ts": 1796922171721
+  },
+  {
+   "id": "mxht5tncvor52",
+   "sessionId": "mxhsbak9i3kjl",
+   "exerciseId": "seated-row",
+   "kg": 40,
+   "reps": 7,
+   "ts": 1796922332760
+  },
+  {
+   "id": "mxht99c15b5nf",
+   "sessionId": "mxhsbak9i3kjl",
+   "exerciseId": "seated-row",
+   "kg": 40,
+   "reps": 7,
+   "ts": 1796922493057
+  },
+  {
+   "id": "mxhte9tg3u823",
+   "sessionId": "mxhsbak9i3kjl",
+   "exerciseId": "rear-delt-fly",
+   "kg": 66,
+   "reps": 6,
+   "ts": 1796922726965
+  },
+  {
+   "id": "mxhth24azveio",
+   "sessionId": "mxhsbak9i3kjl",
+   "exerciseId": "rear-delt-fly",
+   "kg": 59,
+   "reps": 6,
+   "ts": 1796922856954
+  },
+  {
+   "id": "mxhtlcazi3k3q",
+   "sessionId": "mxhsbak9i3kjl",
+   "exerciseId": "seated-dumbbell-curl",
+   "kg": 28,
+   "reps": 10,
+   "ts": 1796923056779
+  },
+  {
+   "id": "mxhto0jd54qvt",
+   "sessionId": "mxhsbak9i3kjl",
+   "exerciseId": "seated-dumbbell-curl",
+   "kg": 28,
+   "reps": 10,
+   "ts": 1796923181498
+  },
+  {
+   "id": "mxhtqj9hwf0h0",
+   "sessionId": "mxhsbak9i3kjl",
+   "exerciseId": "seated-dumbbell-curl",
+   "kg": 28,
+   "reps": 6,
+   "ts": 1796923299077
+  },
+  {
+   "id": "mxhttwk9mrbxm",
+   "sessionId": "mxhsbak9i3kjl",
+   "exerciseId": "incline-dumbbell-curl",
+   "kg": 24,
+   "reps": 6,
+   "ts": 1796923456281
+  },
+  {
+   "id": "mxhtxtvdyizz5",
+   "sessionId": "mxhsbak9i3kjl",
+   "exerciseId": "incline-dumbbell-curl",
+   "kg": 20,
+   "reps": 8,
+   "ts": 1796923639417
+  },
+  {
+   "id": "mxhu3ndc77wp2",
+   "sessionId": "mxhsbak9i3kjl",
+   "exerciseId": "prone-leg-curl",
+   "kg": 45,
+   "reps": 10,
+   "ts": 1796923910928
+  },
+  {
+   "id": "mxhu6a84b7xk2",
+   "sessionId": "mxhsbak9i3kjl",
+   "exerciseId": "prone-leg-curl",
+   "kg": 45,
+   "reps": 10,
+   "ts": 1796924033860
+  },
+  {
+   "id": "mxhu8ksqhibwa",
+   "sessionId": "mxhsbak9i3kjl",
+   "exerciseId": "prone-leg-curl",
+   "kg": 45,
+   "reps": 7,
+   "ts": 1796924140874
+  }
+ ]
+}
