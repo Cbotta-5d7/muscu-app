@@ -12,6 +12,8 @@ export interface Exercise {
   lumbar: string
   status: 'Confirmé' | 'Probable'
   officialPhoto: string
+  /** Lien vers une vidéo de démonstration (facultatif). */
+  video?: string
   myPhoto: string
   settingsNote: string
   archived: boolean

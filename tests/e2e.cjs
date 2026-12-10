@@ -137,6 +137,9 @@ async function noScroll(page, label) {
   await page.click(T('lumbar-pill'))
   ok((await page.inputValue(T('technique'))).startsWith('Bas du dos plaqué.'), 'consigne affichée')
   ok((await page.inputValue(T('lumbar'))).startsWith('Si le bassin décolle'), 'bloc ATTENTION LOMBAIRES')
+  ok(!(await page.isVisible(T('video-link'))), 'pas de bouton vidéo sans lien')
+  await page.fill(T('video-url'), 'https://www.youtube.com/watch?v=abc')
+  ok((await page.getAttribute(T('video-link'), 'href')) === 'https://www.youtube.com/watch?v=abc', 'lien vidéo → bouton « Vidéo »')
   await page.click(T('alt-Leg Extension'))
   ok((await page.textContent(T('exercise-name'))) === 'Leg Extension', 'alternative cliquable → Leg Extension')
 

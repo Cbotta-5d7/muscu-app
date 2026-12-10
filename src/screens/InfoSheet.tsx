@@ -54,6 +54,11 @@ export function InfoSheet({ exerciseId }: { exerciseId: string }) {
       </div>
       <div data-picture-slot style={{ position: 'relative', width: '100%', height: 220, flex: 'none', borderRadius: 26, background: '#EEE8FA', color: '#6B6679', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 600, overflow: 'hidden' }}>
         {photo && !broken ? <img src={photo} alt={ex.name} referrerPolicy="no-referrer" onError={() => setBroken(true)} style={{ width: '100%', height: '100%', objectFit: photo === ex.officialPhoto ? 'contain' : 'cover', background: '#fff' }} /> : 'Photo de la machine'}
+        {/^https?:\/\//.test(ex.video ?? '') && (
+          <a href={ex.video} target="_blank" rel="noopener noreferrer" data-testid="video-link" aria-label="Voir la vidéo"
+            style={{ position: 'absolute', right: 10, bottom: 10, height: 44, padding: '0 16px 0 12px', borderRadius: 22, background: '#6C4DF6', color: '#FFFFFF', display: 'flex', alignItems: 'center', gap: 6, fontSize: 15, fontWeight: 700, textDecoration: 'none' }}>
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>Vidéo</a>
+        )}
       </div>
       <input ref={file} type="file" accept="image/*" capture="environment" hidden onChange={async e => {
         const f = e.target.files?.[0]
@@ -117,6 +122,9 @@ export function InfoSheet({ exerciseId }: { exerciseId: string }) {
       </label>
       <label style={label}>URL DE LA PHOTO OFFICIELLE
         <input value={ex.officialPhoto} inputMode="url" onChange={e => up({ officialPhoto: e.target.value.trim() })} style={line} />
+      </label>
+      <label style={label}>LIEN VIDÉO (YouTube ou autre)
+        <input data-testid="video-url" value={ex.video ?? ''} inputMode="url" placeholder="https://…" onChange={e => up({ video: e.target.value.trim() })} style={line} />
       </label>
       <button type="button" data-testid="delete-exercise" onClick={() => { if (confirm(`Supprimer ${ex.name} ?`)) { deleteExercise(ex.id); closeSheet(); if (st.route.name === 'exercise') navigate({ name: 'exercices' }, true) } }}
         style={{ height: 56, flex: 'none', borderRadius: 28, border: 0, background: '#FDE8EA', color: '#D13B4D', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, fontSize: 16, fontWeight: 700 }}>
