@@ -13,7 +13,7 @@ if (!isFixture()) {
   const tryApply = () => { if (pending && !activeSession(getState())) { pending = false; void update(true) } }
   const check = () => navigator.serviceWorker?.getRegistration().then(r => r?.update())
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') void check() })
-  setInterval(check, 30 * 60 * 1000)
+  setInterval(check, 5 * 60 * 1000)
   setInterval(tryApply, 20 * 1000)
 }
 
