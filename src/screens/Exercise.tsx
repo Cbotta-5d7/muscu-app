@@ -2,7 +2,7 @@ import { MuscleIcon } from '../ui/MuscleIcon'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStore, activeSession, exById, navigate, openSheet, addSet, addRest, deleteSet, deleteSets, restFinished, stopRest, type State } from '../store'
 import { fmtKg, parseNum, mss, dayMonth } from '../lib/format'
-import { exerciseHistory, lastSetOf, planOf } from '../lib/stats'
+import { exerciseHistory, lastSetOf, planOf, suggest } from '../lib/stats'
 import { unlockAudio } from '../lib/device'
 import { FillCard } from '../ui/FillCard'
 import { NumField } from '../ui/NumField'
@@ -25,13 +25,16 @@ export function Exercise({ id }: { id: string }) {
 
   const [kg, setKg] = useState('')
   const [reps, setReps] = useState('')
+  const advice = ex ? suggest(st, id, ex.name, item?.repsMin ?? 8, item?.repsMax ?? 12, sess?.id) : null
   const initFor = useRef<string | null>(null)
   useEffect(() => {
     if (initFor.current === id) return
     initFor.current = id
-    setKg(last ? fmtKg(last.kg) : '')
-    setReps(last ? String(last.reps) : '')
-  }, [id, last])
+    // Première série du jour : champs préremplis avec le conseil ; ensuite, avec la dernière série.
+    const first = !today.length && advice
+    setKg(first ? fmtKg(advice.kg) : last ? fmtKg(last.kg) : '')
+    setReps(first ? String(advice.reps) : last ? String(last.reps) : '')
+  }, [id, last]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!ex) return <div style={{ padding: 16 }}>Exercice introuvable</div>
 
@@ -72,7 +75,10 @@ export function Exercise({ id }: { id: string }) {
   const countColor = full ? '#13804E' : extra ? '#2F74F0' : '#1D1A26'
   const prev = exerciseHistory(st, id, sess?.id)[0]
   const prevLine = prev ? `Dernière fois (${dayMonth(prev.ts)}) : ${prev.sets.map(x => `${fmtKg(x.kg)}×${x.reps}`).join(' · ')}` : ''
-  const tip = item ? `Conseil volume : finis chaque série à ${item.rir} rép. de l'échec. Toutes les séries à ${item.repsMax} reps → ajoute du poids.` : ''
+  const rir = item?.rir ?? '1-2'
+  const tip = advice
+    ? `Conseil du jour : ${fmtKg(advice.kg)} kg × ${advice.reps} reps, à ${rir} rép. de l'échec (${advice.why}).`
+    : `Conseil : prends une charge qui te permet ${item?.repsMin ?? 8} à ${item?.repsMax ?? 12} reps à ${rir} rép. de l'échec.`
   const objective = item ? `Objectif ${item.repsMin}-${item.repsMax} reps · RIR ${item.rir}${item.note ? ' · ' + item.note : ''}` : ''
 
   return (

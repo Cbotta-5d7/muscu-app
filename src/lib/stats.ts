@@ -93,3 +93,25 @@ export function weekDone(s: State, seanceId: string, now = Date.now()): boolean 
   const w = weekWindow(now)
   return !!w && s.sessions.some(x => x.seanceId === seanceId && x.end && x.start >= w[0] && x.start < w[1])
 }
+
+export interface Suggestion { kg: number; reps: number; why: string }
+
+/** Pas d'ajout de charge : 2 kg en haltères, sinon environ 5 % arrondis à 2,5 kg (au moins 2,5 kg). */
+function step(name: string, kg: number) {
+  if (/dumbbell/i.test(name)) return 2
+  return Math.max(2.5, Math.round((kg * 0.05) / 2.5) * 2.5)
+}
+
+/** Conseil de charge et de répétitions (double progression), d'après la dernière séance de l'exercice. */
+export function suggest(s: State, exerciseId: string, name: string, min: number, max: number, excludeSessionId?: string): Suggestion | null {
+  const prev = exerciseHistory(s, exerciseId, excludeSessionId)[0]
+  if (!prev) return null
+  const w = Math.max(...prev.sets.map(x => x.kg))
+  const atW = prev.sets.filter(x => x.kg === w).map(x => x.reps)
+  const low = Math.min(...atW), best = Math.max(...atW)
+  const inc = step(name, w)
+  if (low >= max) return { kg: w + inc, reps: min, why: `toutes tes séries à ${max} reps ou plus la dernière fois : +${String(inc).replace('.', ',')} kg` }
+  if (best < min - 1 && w - inc > 0) return { kg: w - inc, reps: min, why: `moins de ${min} reps la dernière fois : charge un peu plus légère` }
+  const reps = Math.min(max, Math.max(min, low + 1))
+  return { kg: w, reps, why: `même charge, vise 1 rép. de plus que ta plus faible série (${low})` }
+}
