@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797181326902,
+ "updatedAt": 1797181447182,
  "items": [
   {
    "id": "old-965",
@@ -480,6 +480,14 @@
    "kg": 24,
    "reps": 10,
    "ts": 1797181326902
+  },
+  {
+   "id": "mxm3fjm6tqnlk",
+   "sessionId": "mxm2cj221pw7c",
+   "exerciseId": "seated-dumbbell-hammer-curl",
+   "kg": 28,
+   "reps": 10,
+   "ts": 1797181447182
   }
  ]
 }
