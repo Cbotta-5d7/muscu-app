@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797180247122,
+ "updatedAt": 1797180256375,
  "items": [
   {
    "id": "seance-1",
@@ -152,6 +152,14 @@
      "note": "En alternance avec l'exercice suivant"
     },
     {
+     "exerciseId": "pec-fly",
+     "sets": 2,
+     "repsMin": 8,
+     "repsMax": 12,
+     "rir": "1-2",
+     "note": ""
+    },
+    {
      "exerciseId": "lat-pulldown",
      "sets": 3,
      "repsMin": 8,
@@ -201,14 +209,6 @@
     },
     {
      "exerciseId": "seated-calf-raise",
-     "sets": 3,
-     "repsMin": 8,
-     "repsMax": 12,
-     "rir": "1-2",
-     "note": ""
-    },
-    {
-     "exerciseId": "pec-fly",
      "sets": 3,
      "repsMin": 8,
      "repsMax": 12,
