@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797180256375,
+ "updatedAt": 1797180265845,
  "items": [
   {
    "id": "seance-1",
@@ -30,14 +30,6 @@
      "repsMax": 10,
      "rir": "1-2",
      "note": "Arrête la série si l'épaule fait mal"
-    },
-    {
-     "exerciseId": "pec-fly",
-     "sets": 2,
-     "repsMin": 10,
-     "repsMax": 12,
-     "rir": "0-1",
-     "note": ""
     },
     {
      "exerciseId": "dumbbell-lateral-raise",
@@ -203,14 +195,6 @@
      "exerciseId": "prone-leg-curl",
      "sets": 3,
      "repsMin": 10,
-     "repsMax": 12,
-     "rir": "1-2",
-     "note": ""
-    },
-    {
-     "exerciseId": "seated-calf-raise",
-     "sets": 3,
-     "repsMin": 8,
      "repsMax": 12,
      "rir": "1-2",
      "note": ""
