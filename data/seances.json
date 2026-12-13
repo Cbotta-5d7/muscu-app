@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797183140303,
+ "updatedAt": 1797183144885,
  "items": [
   {
    "id": "seance-1",
@@ -104,6 +104,14 @@
      "note": ""
     },
     {
+     "exerciseId": "shoulder-press",
+     "sets": 2,
+     "repsMin": 8,
+     "repsMax": 12,
+     "rir": "1-2",
+     "note": ""
+    },
+    {
      "exerciseId": "seated-dumbbell-curl",
      "sets": 3,
      "repsMin": 10,
@@ -129,14 +137,6 @@
     },
     {
      "exerciseId": "seated-calf-raise",
-     "sets": 3,
-     "repsMin": 8,
-     "repsMax": 12,
-     "rir": "1-2",
-     "note": ""
-    },
-    {
-     "exerciseId": "shoulder-press",
      "sets": 3,
      "repsMin": 8,
      "repsMax": 12,
