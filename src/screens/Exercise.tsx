@@ -8,7 +8,7 @@ import { FillCard } from '../ui/FillCard'
 import { NumField } from '../ui/NumField'
 import { LumbarPill } from '../ui/Pill'
 import { SHADOW } from '../ui/tokens'
-import { IcBack, IcInfo, IcClose, IcCheck, IcSkip, IcUndo } from '../ui/Icons'
+import { IcBack, IcInfo, IcClose, IcCheck, IcSkip, IcUndo, IcStop } from '../ui/Icons'
 import type { Exercise, SetEntry } from '../types'
 import { usePhoto } from './InfoSheet'
 
@@ -156,7 +156,10 @@ function RestCard({ st, done, onCancel }: { st: State; done: number; onCancel: (
         </div>
       </div>
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 10 }}>
-        <button type="button" data-testid="plus30" onClick={() => addRest(30)} style={{ height: 52, borderRadius: 26, border: '2px solid #E6DDD5', background: 'transparent', color: '#1D1A26', font: "700 16px 'Plus Jakarta Sans', sans-serif" }}>+30 s</button>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button type="button" data-testid="plus30" onClick={() => addRest(30)} style={{ flex: 1, height: 52, borderRadius: 26, border: '2px solid #E6DDD5', background: 'transparent', color: '#1D1A26', font: "700 16px 'Plus Jakarta Sans', sans-serif" }}>+30 s</button>
+          <button type="button" data-testid="stop-rest" aria-label="Arrêter le chrono" onClick={stopRest} style={{ flex: 1, height: 52, borderRadius: 26, border: '2px solid #E6DDD5', background: 'transparent', color: '#1D1A26', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, font: "700 15px 'Plus Jakarta Sans', sans-serif" }}><IcStop size={14} />Stop</button>
+        </div>
         <button type="button" data-testid="skip" onClick={() => restFinished('flash', false)} style={{ height: 52, borderRadius: 26, border: 0, background: '#FFEEDF', color: '#1D1A26', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, fontWeight: 700, fontSize: 16 }}>Passer
           <IcSkip /></button>
         <button type="button" data-testid="cancel-set" onClick={onCancel} style={{ height: 36, border: 0, background: 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, fontSize: 14, fontWeight: 700, color: '#C2364A' }}>
