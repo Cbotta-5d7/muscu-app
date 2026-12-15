@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797360001219,
+ "updatedAt": 1797360085125,
  "items": [
   {
    "id": "old-965",
@@ -664,6 +664,14 @@
    "kg": 77,
    "reps": 10,
    "ts": 1797360001219
+  },
+  {
+   "id": "mxp1sdj9un8uc",
+   "sessionId": "mxp067tl0ec52",
+   "exerciseId": "leg-extension",
+   "kg": 86,
+   "reps": 10,
+   "ts": 1797360085125
   }
  ]
 }
