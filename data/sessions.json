@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797357321985,
+ "updatedAt": 1797357336711,
  "items": [
   {
    "id": "old-2026-09-01",
@@ -48,6 +48,12 @@
    "seanceId": "seance-3",
    "start": 1797179626874,
    "end": 1797183402184
+  },
+  {
+   "id": "mxp05guffv24i",
+   "seanceId": "seance-1",
+   "start": 1797357336711,
+   "end": null
   }
  ]
 }
