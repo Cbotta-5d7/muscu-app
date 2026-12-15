@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797358612015,
+ "updatedAt": 1797358918416,
  "items": [
   {
    "id": "old-965",
@@ -600,6 +600,14 @@
    "kg": 73,
    "reps": 8,
    "ts": 1797358612015
+  },
+  {
+   "id": "mxp13daoe7z1f",
+   "sessionId": "mxp067tl0ec52",
+   "exerciseId": "pec-fly",
+   "kg": 73,
+   "reps": 9,
+   "ts": 1797358918416
   }
  ]
 }
