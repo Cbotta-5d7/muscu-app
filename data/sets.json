@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797359880897,
+ "updatedAt": 1797360001219,
  "items": [
   {
    "id": "old-965",
@@ -656,6 +656,14 @@
    "kg": 77,
    "reps": 10,
    "ts": 1797359880897
+  },
+  {
+   "id": "mxp1qksjmoq14",
+   "sessionId": "mxp067tl0ec52",
+   "exerciseId": "triceps-press",
+   "kg": 77,
+   "reps": 10,
+   "ts": 1797360001219
   }
  ]
 }
