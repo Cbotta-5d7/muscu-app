@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797443327293,
+ "updatedAt": 1797443482170,
  "items": [
   {
    "id": "chest-press",
@@ -573,7 +573,7 @@
    "muscle": "Biceps",
    "rest": 75,
    "status": "Confirmé",
-   "technique": "Dossier du banc à environ 60° par rapport au sol (incliné de 30° en arrière). Dos et tête collés au dossier, bras pendants à la verticale, légèrement derrière le buste. Paumes vers l'avant. Coudes immobiles et pointés vers le sol. Monte sans avancer les coudes, redescends en 2-3 s jusqu'à bras complètement tendus pour garder l'étirement. Charge plus légère qu'au curl assis.",
+   "technique": "Réglage : dossier du banc à environ 60° (incliné de 30° en arrière). Dos et tête collés au dossier.\nDépart : bras pendants à la verticale, légèrement derrière le buste, bras tendus.\nPoignets : paumes vers l'avant (pas en marteau), du début à la fin. Poignets droits, ni cassés vers l'arrière ni enroulés.\nRotation : aucune à faire, tu restes paumes vers l'avant. En haut, tu peux tourner un peu les petits doigts vers l'extérieur pour serrer le biceps.\nMontée : plie seulement les coudes. Ils restent immobiles et pointés vers le sol, ne les avance pas. Monte jusqu'à ce que les avant-bras soient à la verticale, pas plus haut.\nDescente : 2-3 s, jusqu'à bras complètement tendus. C'est l'étirement en bas qui fait grossir le biceps.\nLes deux bras ensemble ou en alterné, au choix. Charge plus légère qu'au curl assis.",
    "lumbar": "",
    "alternatives": [
     "Biceps Curl",
