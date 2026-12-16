@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797442973148,
+ "updatedAt": 1797443274030,
  "items": [
   {
    "id": "chest-press",
@@ -625,11 +625,11 @@
   {
    "id": "dumbbell-overhead-triceps-extension",
    "name": "Dumbbell Overhead Triceps Extension",
-   "equipment": "Haltère, assis sur banc à dossier vertical",
+   "equipment": "2 haltères (une par main), assis sur banc à dossier vertical",
    "muscle": "Triceps",
    "rest": 75,
    "status": "Confirmé",
-   "technique": "Dos plaqué, un haltère tenu à deux mains, descends derrière la tête jusqu'à l'étirement.",
+   "technique": "Un haltère dans chaque main, paumes face à face, bras tendus au-dessus de la tête. Coudes serrés et pointés vers le plafond. Descends lentement chaque haltère de son côté, derrière la tête, le plus bas possible, et marque 1 s d'étirement. Remonte en bougeant seulement les avant-bras. Charge modérée : c'est l'étirement qui compte.",
    "lumbar": "Côtes basses, pas de cambrure.",
    "alternatives": [
     "Triceps Press",
