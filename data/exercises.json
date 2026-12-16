@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797442789950,
+ "updatedAt": 1797442973148,
  "items": [
   {
    "id": "chest-press",
@@ -718,7 +718,7 @@
   {
    "id": "dumbbell-preacher-curl",
    "name": "Dumbbell Preacher Curl",
-   "equipment": "Pupitre à biceps + haltère",
+   "equipment": "Pupitre Matrix Magnum (réf. MG-A62) + haltère",
    "muscle": "Biceps",
    "rest": 75,
    "status": "Confirmé",
@@ -728,7 +728,7 @@
     "Biceps Curl",
     "Incline Dumbbell Curl"
    ],
-   "officialPhoto": "",
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/8403e1794b33f6738fa72085b6a8e3eace525e16/",
    "myPhoto": "",
    "settingsNote": "",
    "archived": false,
