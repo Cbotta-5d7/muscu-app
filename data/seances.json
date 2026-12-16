@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797442789950,
+ "updatedAt": 1797442829529,
  "items": [
   {
    "id": "seance-1",
@@ -24,16 +24,8 @@
      "note": ""
     },
     {
-     "exerciseId": "pec-fly",
-     "sets": 3,
-     "repsMin": 10,
-     "repsMax": 12,
-     "rir": "1",
-     "note": ""
-    },
-    {
      "exerciseId": "shoulder-press",
-     "sets": 3,
+     "sets": 2,
      "repsMin": 8,
      "repsMax": 10,
      "rir": "1-2",
@@ -56,11 +48,11 @@
      "note": ""
     },
     {
-     "exerciseId": "triceps-press",
+     "exerciseId": "hack-squat",
      "sets": 2,
-     "repsMin": 10,
-     "repsMax": 12,
-     "rir": "1",
+     "repsMin": 8,
+     "repsMax": 10,
+     "rir": "1-2",
      "note": ""
     },
     {
@@ -69,14 +61,6 @@
      "repsMin": 10,
      "repsMax": 12,
      "rir": "1",
-     "note": ""
-    },
-    {
-     "exerciseId": "hack-squat",
-     "sets": 2,
-     "repsMin": 8,
-     "repsMax": 10,
-     "rir": "1-2",
      "note": ""
     },
     {
@@ -113,7 +97,7 @@
     },
     {
      "exerciseId": "chest-supported-dumbbell-row",
-     "sets": 3,
+     "sets": 2,
      "repsMin": 8,
      "repsMax": 10,
      "rir": "1-2",
@@ -121,7 +105,7 @@
     },
     {
      "exerciseId": "rear-delt-fly",
-     "sets": 3,
+     "sets": 2,
      "repsMin": 12,
      "repsMax": 15,
      "rir": "0-1",
@@ -140,14 +124,6 @@
      "sets": 3,
      "repsMin": 10,
      "repsMax": 12,
-     "rir": "1",
-     "note": ""
-    },
-    {
-     "exerciseId": "seated-dumbbell-curl",
-     "sets": 2,
-     "repsMin": 10,
-     "repsMax": 12,
      "rir": "0-1",
      "note": ""
     },
@@ -161,7 +137,7 @@
     },
     {
      "exerciseId": "prone-leg-curl",
-     "sets": 3,
+     "sets": 2,
      "repsMin": 10,
      "repsMax": 12,
      "rir": "1",
@@ -184,19 +160,19 @@
      "note": ""
     },
     {
-     "exerciseId": "incline-dumbbell-press",
-     "sets": 3,
-     "repsMin": 8,
-     "repsMax": 10,
-     "rir": "1-2",
-     "note": ""
-    },
-    {
      "exerciseId": "pec-fly",
      "sets": 3,
      "repsMin": 10,
      "repsMax": 12,
      "rir": "0-1",
+     "note": ""
+    },
+    {
+     "exerciseId": "incline-dumbbell-press",
+     "sets": 2,
+     "repsMin": 8,
+     "repsMax": 10,
+     "rir": "1-2",
      "note": ""
     },
     {
@@ -210,14 +186,6 @@
     {
      "exerciseId": "triceps-press",
      "sets": 3,
-     "repsMin": 10,
-     "repsMax": 12,
-     "rir": "1",
-     "note": ""
-    },
-    {
-     "exerciseId": "dumbbell-overhead-triceps-extension",
-     "sets": 2,
      "repsMin": 10,
      "repsMax": 12,
      "rir": "1",
