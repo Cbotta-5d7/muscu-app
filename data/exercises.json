@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797443274030,
+ "updatedAt": 1797443320534,
  "items": [
   {
    "id": "chest-press",
@@ -648,7 +648,7 @@
    "muscle": "Triceps",
    "rest": 75,
    "status": "Confirmé",
-   "technique": "Allongé sur un banc plat, pieds au sol. Haltères bras tendus au-dessus des épaules, paumes face à face (prise neutre). Bras légèrement inclinés vers la tête. Garde les bras fixes et les coudes serrés, pointés vers le plafond : seuls les avant-bras bougent. Descends en 2-3 s jusqu'à ce que les haltères arrivent à côté des tempes, puis tends les bras sans verrouiller.",
+   "technique": "Allongé sur le banc plat, un haltère dans chaque main, paumes face à face. Monte les bras puis incline-les légèrement vers l'arrière (vers ta tête) : c'est ce qui étire le triceps. Garde les coudes fixes et serrés, descends lentement les haltères de chaque côté de la tête jusqu'à l'étirement, puis tends les bras sans bouger les coudes.",
    "lumbar": "",
    "alternatives": [
     "Dumbbell Overhead Triceps Extension",

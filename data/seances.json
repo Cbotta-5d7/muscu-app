@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797443160802,
+ "updatedAt": 1797443320534,
  "items": [
   {
    "id": "seance-1",
@@ -40,7 +40,7 @@
      "note": ""
     },
     {
-     "exerciseId": "dumbbell-overhead-triceps-extension",
+     "exerciseId": "dumbbell-lying-triceps-extension",
      "sets": 3,
      "repsMin": 10,
      "repsMax": 12,
@@ -192,7 +192,7 @@
      "note": ""
     },
     {
-     "exerciseId": "dumbbell-overhead-triceps-extension",
+     "exerciseId": "dumbbell-lying-triceps-extension",
      "sets": 3,
      "repsMin": 10,
      "repsMax": 12,
