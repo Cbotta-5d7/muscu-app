@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797360582301,
+ "updatedAt": 1797442789950,
  "items": [
   {
    "id": "chest-press",
@@ -696,6 +696,43 @@
    "myPhoto": "",
    "settingsNote": "",
    "archived": false
+  },
+  {
+   "id": "leg-press-calf-raise",
+   "name": "Leg Press Calf Raise",
+   "equipment": "Machine Matrix Aura (réf. G3-S70), mollets à la presse",
+   "muscle": "Mollets",
+   "rest": 60,
+   "status": "Confirmé",
+   "technique": "Pointes de pieds sur le bas du plateau, talons dans le vide, genoux tendus mais pas verrouillés. Descends les talons au maximum (étirement 1 s), puis pousse sur les pointes le plus haut possible. Ne plie pas les genoux.",
+   "lumbar": "",
+   "alternatives": [
+    "Seated Calf Raise"
+   ],
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/9051c73da092604e62d75966c281c425455fcc41/",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://www.youtube.com/results?search_query=leg+press+calf+raise"
+  },
+  {
+   "id": "dumbbell-preacher-curl",
+   "name": "Dumbbell Preacher Curl",
+   "equipment": "Pupitre à biceps + haltère",
+   "muscle": "Biceps",
+   "rest": 75,
+   "status": "Confirmé",
+   "technique": "Aisselle calée en haut du pupitre, bras à plat sur l'appui. Descends lentement jusqu'à bras presque tendu, sans décoller le bras ni lâcher en bas, puis remonte sans élan.",
+   "lumbar": "",
+   "alternatives": [
+    "Biceps Curl",
+    "Incline Dumbbell Curl"
+   ],
+   "officialPhoto": "",
+   "myPhoto": "",
+   "settingsNote": "",
+   "archived": false,
+   "video": "https://www.youtube.com/results?search_query=dumbbell+preacher+curl"
   }
  ]
 }
