@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797530755875,
+ "updatedAt": 1797530917323,
  "items": [
   {
    "id": "old-965",
@@ -776,6 +776,14 @@
    "kg": 36,
    "reps": 9,
    "ts": 1797530755874
+  },
+  {
+   "id": "mxrvhwi3tvx47",
+   "sessionId": "mxruo4wzyzexl",
+   "exerciseId": "assisted-pull-up",
+   "kg": 36,
+   "reps": 9,
+   "ts": 1797530917323
   }
  ]
 }
