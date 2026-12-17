@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797531421017,
+ "updatedAt": 1797531565056,
  "items": [
   {
    "id": "old-965",
@@ -808,6 +808,14 @@
    "kg": 66,
    "reps": 8,
    "ts": 1797531421017
+  },
+  {
+   "id": "mxrvvsaouljdw",
+   "sessionId": "mxruo4wzyzexl",
+   "exerciseId": "rear-delt-fly",
+   "kg": 66,
+   "reps": 5,
+   "ts": 1797531565056
   }
  ]
 }
