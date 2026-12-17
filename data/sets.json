@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797532338902,
+ "updatedAt": 1797532494096,
  "items": [
   {
    "id": "old-965",
@@ -856,6 +856,14 @@
    "kg": 27,
    "reps": 7,
    "ts": 1797532338902
+  },
+  {
+   "id": "mxrwfp5c5kgg2",
+   "sessionId": "mxruo4wzyzexl",
+   "exerciseId": "dumbbell-preacher-curl",
+   "kg": 27,
+   "reps": 7,
+   "ts": 1797532494096
   }
  ]
 }
