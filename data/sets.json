@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797530917323,
+ "updatedAt": 1797531092992,
  "items": [
   {
    "id": "old-965",
@@ -784,6 +784,14 @@
    "kg": 36,
    "reps": 9,
    "ts": 1797530917323
+  },
+  {
+   "id": "mxrvlo1skqx7i",
+   "sessionId": "mxruo4wzyzexl",
+   "exerciseId": "chest-supported-dumbbell-row",
+   "kg": 24,
+   "reps": 10,
+   "ts": 1797531092992
   }
  ]
 }
