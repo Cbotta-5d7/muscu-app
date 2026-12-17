@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797530038602,
+ "updatedAt": 1797530222942,
  "items": [
   {
    "id": "old-965",
@@ -744,6 +744,14 @@
    "kg": 110,
    "reps": 10,
    "ts": 1797530038602
+  },
+  {
+   "id": "mxrv30pqtucz7",
+   "sessionId": "mxruo4wzyzexl",
+   "exerciseId": "seated-row",
+   "kg": 40,
+   "reps": 13,
+   "ts": 1797530222942
   }
  ]
 }
