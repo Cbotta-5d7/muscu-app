@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797614683859,
+ "updatedAt": 1797614840517,
  "items": [
   {
    "id": "old-965",
@@ -1008,6 +1008,14 @@
    "kg": 15,
    "reps": 10,
    "ts": 1797614683859
+  },
+  {
+   "id": "mxt9go1xg4ald",
+   "sessionId": "mxt80i3sldl4i",
+   "exerciseId": "dumbbell-overhead-triceps-extension",
+   "kg": 20,
+   "reps": 10,
+   "ts": 1797614840517
   }
  ]
 }
