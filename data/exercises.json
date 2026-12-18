@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797531713722,
+ "updatedAt": 1797613010642,
  "items": [
   {
    "id": "chest-press",
@@ -79,21 +79,21 @@
   {
    "id": "lat-pulldown",
    "name": "Lat Pulldown",
-   "equipment": "Machine Matrix Aura (réf. G3-S30)",
+   "equipment": "Machine Matrix Magnum à disques (réf. MG-PL33)",
    "muscle": "Dos",
    "rest": 120,
    "status": "Confirmé",
-   "technique": "Règle le boudin pour bloquer les cuisses, pieds à plat. Prise un peu plus large que les épaules, paumes vers l'avant, pouces au-dessus de la barre si tu sens trop les biceps. Buste légèrement incliné en arrière (10-20°), poitrine sortie. Commence en abaissant les épaules, puis tire les coudes vers le bas et vers les hanches jusqu'à ce que la barre touche le haut de la poitrine. Jamais derrière la nuque. Remonte en 2 s jusqu'à bras tendus.",
+   "technique": "Charge les disques des deux côtés, à poids égal. Règle les boudins pour bloquer les cuisses, pieds à plat.\nPrends une poignée dans chaque main, paumes vers l'avant, pouces au-dessus si tu sens trop les biceps.\nBuste légèrement incliné en arrière, poitrine sortie.\nCommence en abaissant les épaules, puis tire les coudes vers le bas et vers les hanches jusqu'à ce que les mains arrivent au niveau du haut de la poitrine. Les deux bras sont indépendants : tire égal des deux côtés.\nRemonte en 2 s jusqu'à bras tendus pour bien étirer le dos.",
    "lumbar": "Pas d'élan avec le buste.",
    "alternatives": [
     "Assisted Pull-up",
     "Chest-Supported Dumbbell Row"
    ],
-   "officialPhoto": "https://assets.jhtbrand.co/files/product/a31b774d6107720f926047f05edec04edb470d09/",
+   "officialPhoto": "https://assets.jhtbrand.co/files/product/050562e7c8a43cd9d7df774516dae01762e361a4/",
    "myPhoto": "",
    "settingsNote": "",
    "archived": false,
-   "video": "https://musclewiki.com/exercise/machine-pulldown"
+   "video": "https://www.youtube.com/results?search_query=matrix+magnum+plate+loaded+lat+pulldown"
   },
   {
    "id": "seated-row",
