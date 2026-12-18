@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797615338629,
+ "updatedAt": 1797615342801,
  "items": [
   {
    "id": "seance-1",
@@ -213,6 +213,14 @@
      "repsMin": 10,
      "repsMax": 12,
      "rir": "1",
+     "note": ""
+    },
+    {
+     "exerciseId": "seated-calf-raise",
+     "sets": 3,
+     "repsMin": 8,
+     "repsMax": 12,
+     "rir": "1-2",
      "note": ""
     }
    ]
