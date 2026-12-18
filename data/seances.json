@@ -96,7 +96,7 @@
      "note": ""
     },
     {
-     "exerciseId": "assisted-pull-up",
+     "exerciseId": "chest-supported-dumbbell-row",
      "sets": 2,
      "repsMin": 8,
      "repsMax": 10,
@@ -104,11 +104,11 @@
      "note": ""
     },
     {
-     "exerciseId": "chest-supported-dumbbell-row",
+     "exerciseId": "chest-supported-dumbbell-rear-delt-fly",
      "sets": 2,
-     "repsMin": 8,
-     "repsMax": 10,
-     "rir": "1-2",
+     "repsMin": 12,
+     "repsMax": 15,
+     "rir": "0-1",
      "note": ""
     },
     {
@@ -168,19 +168,19 @@
      "note": ""
     },
     {
-     "exerciseId": "pec-fly",
-     "sets": 3,
-     "repsMin": 10,
-     "repsMax": 12,
-     "rir": "0-1",
-     "note": ""
-    },
-    {
      "exerciseId": "incline-dumbbell-press",
      "sets": 2,
      "repsMin": 8,
      "repsMax": 10,
      "rir": "1-2",
+     "note": ""
+    },
+    {
+     "exerciseId": "pec-fly",
+     "sets": 3,
+     "repsMin": 10,
+     "repsMax": 12,
+     "rir": "0-1",
      "note": ""
     },
     {
