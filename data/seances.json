@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797615331841,
+ "updatedAt": 1797615338629,
  "items": [
   {
    "id": "seance-1",
@@ -213,14 +213,6 @@
      "repsMin": 10,
      "repsMax": 12,
      "rir": "1",
-     "note": ""
-    },
-    {
-     "exerciseId": "leg-press-calf-raise",
-     "sets": 3,
-     "repsMin": 10,
-     "repsMax": 15,
-     "rir": "0-1",
      "note": ""
     }
    ]
