@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797614840517,
+ "updatedAt": 1797615053876,
  "items": [
   {
    "id": "old-965",
@@ -1016,6 +1016,14 @@
    "kg": 20,
    "reps": 10,
    "ts": 1797614840517
+  },
+  {
+   "id": "mxt9l8oktxibh",
+   "sessionId": "mxt80i3sldl4i",
+   "exerciseId": "hack-squat",
+   "kg": 40,
+   "reps": 10,
+   "ts": 1797615053876
   }
  ]
 }
