@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797533328267,
+ "updatedAt": 1797613625838,
  "items": [
   {
    "id": "seance-1",
@@ -96,7 +96,7 @@
      "note": ""
     },
     {
-     "exerciseId": "chest-supported-dumbbell-row",
+     "exerciseId": "assisted-pull-up",
      "sets": 2,
      "repsMin": 8,
      "repsMax": 10,
@@ -104,11 +104,11 @@
      "note": ""
     },
     {
-     "exerciseId": "chest-supported-dumbbell-rear-delt-fly",
+     "exerciseId": "chest-supported-dumbbell-row",
      "sets": 2,
-     "repsMin": 12,
-     "repsMax": 15,
-     "rir": "0-1",
+     "repsMin": 8,
+     "repsMax": 10,
+     "rir": "1-2",
      "note": ""
     },
     {
