@@ -1,9 +1,9 @@
 import { MuscleIcon } from '../ui/MuscleIcon'
-import { useStore, activeSession, seanceById, navigate, openSheet, finishSession, exById } from '../store'
+import { useStore, activeSession, seanceById, navigate, openSheet, finishSession, exById, removeFromSession } from '../store'
 import { sessionRows } from '../lib/stats'
 import { FillCard } from '../ui/FillCard'
 import { SHADOW } from '../ui/tokens'
-import { IcCheck, IcPlay, IcPlus, IcStop } from '../ui/Icons'
+import { IcCheck, IcPlay, IcPlus, IcStop, IcTrash } from '../ui/Icons'
 
 export function MainSession() {
   const st = useStore(s => s)
@@ -35,10 +35,15 @@ export function MainSession() {
           const countColor = full ? '#13804E' : extra ? '#2F74F0' : '#1D1A26'
           const fill = extra ? '#DCE8FE' : full ? '#CDEFDD' : '#FFE0C7'
           const second = extra ? `${ex?.muscle ?? ''} · Hors programme` : `${ex?.muscle ?? ''} · ${r.item!.repsMin}-${r.item!.repsMax} reps`
+          const remove = () => {
+            const msg = r.done ? `Retirer ${ex?.name ?? 'cet exercice'} de cette séance ? ${r.done === 1 ? 'La série du jour sera effacée' : `Les ${r.done} séries du jour seront effacées`}. Le programme ne change pas.` : `Retirer ${ex?.name ?? 'cet exercice'} de cette séance ? Le programme ne change pas.`
+            if (window.confirm(msg)) removeFromSession(r.exerciseId)
+          }
           return (
-            <FillCard key={r.exerciseId} testId={'exo-' + (ex?.name ?? '')} as="button" onClick={() => navigate({ name: 'exercise', id: r.exerciseId })}
+            <div key={r.exerciseId} style={{ display: 'flex', alignItems: 'stretch', gap: 6, flex: '0 1 62px', minHeight: 44 }}>
+            <FillCard testId={'exo-' + (ex?.name ?? '')} as="button" onClick={() => navigate({ name: 'exercise', id: r.exerciseId })}
               pct={extra ? 100 : (r.done / r.planned) * 100} fill={fill}
-              style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '0 12px 0 16px', flex: '0 1 62px', minHeight: 44, boxSizing: 'border-box', background: '#FFFFFF', boxShadow: SHADOW, borderRadius: 22, border: `1px solid ${extra ? '#CFE0FD' : 'transparent'}` }}>
+              style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '0 12px 0 16px', flex: 1, minWidth: 0, minHeight: 44, boxSizing: 'border-box', background: '#FFFFFF', boxShadow: SHADOW, borderRadius: 22, border: `1px solid ${extra ? '#CFE0FD' : 'transparent'}` }}>
               <MuscleIcon muscle={ex?.muscle} size={36} bg="rgba(255,255,255,0.75)" />
               <div style={{ position: 'relative', flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
                 <span style={{ fontSize: 15, fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{ex?.name ?? '?'}</span>
@@ -49,6 +54,9 @@ export function MainSession() {
                 {full ? <IcCheck /> : <IcPlay size={16} />}
               </span>
             </FillCard>
+            <button type="button" aria-label={`Retirer ${ex?.name ?? ''} de la séance`} data-testid={'remove-' + (ex?.name ?? '')} onClick={remove}
+              style={{ width: 44, flex: 'none', border: 0, borderRadius: 22, background: 'transparent', color: '#B3ADBA', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><IcTrash /></button>
+            </div>
           )
         })}
       </div>

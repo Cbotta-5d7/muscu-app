@@ -7,8 +7,10 @@ export const bestSet = (sets: SetEntry[]) => sets.reduce<SetEntry | null>((b, x)
 
 /** Plan de la séance réalisée : éléments prévus de la séance fixe d'origine. */
 export function planOf(s: State, sess: Session | null): SeanceItem[] {
-  if (!sess?.seanceId) return []
-  return s.seances.find(x => x.id === sess.seanceId)?.items ?? []
+  if (!sess) return []
+  const base = sess.seanceId ? s.seances.find(x => x.id === sess.seanceId)?.items ?? [] : []
+  const removed = new Set(sess.removed ?? [])
+  return [...base.filter(i => !removed.has(i.exerciseId)), ...(sess.added ?? []).filter(i => !removed.has(i.exerciseId))]
 }
 
 /** Séances passées (hors séance donnée) contenant l'exercice, la plus récente d'abord. */
@@ -79,12 +81,17 @@ export function weekWindow(now = Date.now()): [number, number] | null {
 export function weekProgress(s: State, seanceId: string, now = Date.now()): number {
   const w = weekWindow(now)
   const seance = s.seances.find(x => x.id === seanceId)
-  const total = seance ? seance.items.reduce((n, i) => n + i.sets, 0) : 0
-  if (!w || !total) return 0
-  const ids = new Set(s.sessions.filter(x => x.seanceId === seanceId).map(x => x.id))
+  if (!w || !seance) return 0
+  const mine = s.sessions.filter(x => x.seanceId === seanceId)
+  // Plan de la dernière séance de la semaine (avec ses ajouts et retraits), sinon le programme.
+  const latest = mine.filter(x => x.start >= w[0] && x.start < w[1]).sort((a, b) => b.start - a.start)[0]
+  const items = latest ? planOf(s, latest) : seance.items
+  const total = items.reduce((n, i) => n + i.sets, 0)
+  if (!total) return 0
+  const ids = new Set(mine.map(x => x.id))
   const week = s.sets.filter(x => ids.has(x.sessionId) && x.ts >= w[0] && x.ts < w[1])
   // Seules les séries des exercices prévus comptent, plafonnées au nombre prévu par exercice.
-  const done = seance!.items.reduce((n, i) => n + Math.min(i.sets, week.filter(x => x.exerciseId === i.exerciseId).length), 0)
+  const done = items.reduce((n, i) => n + Math.min(i.sets, week.filter(x => x.exerciseId === i.exerciseId).length), 0)
   return Math.min(1, done / total)
 }
 

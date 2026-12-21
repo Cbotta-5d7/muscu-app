@@ -41,6 +41,10 @@ export interface Session {
   seanceId: string | null
   start: number
   end: number | null
+  /** Exercices ajoutés pour cette séance seulement (le programme n'est pas modifié). */
+  added?: SeanceItem[]
+  /** Exercices du programme retirés pour cette séance seulement. */
+  removed?: string[]
 }
 
 export interface SetEntry {

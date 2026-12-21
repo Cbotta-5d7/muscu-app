@@ -1,6 +1,6 @@
 import { MuscleIcon } from '../ui/MuscleIcon'
 import { useState } from 'react'
-import { useStore, openSheet, navigate, closeSheet, addItem, createExercise, getState } from '../store'
+import { useStore, openSheet, navigate, closeSheet, addItem, addToSession, createExercise, getState } from '../store'
 import { mss, parseMss } from '../lib/format'
 import { MUSCLES, type Exercise, type Muscle } from '../types'
 import { LumbarPill } from '../ui/Pill'
@@ -62,7 +62,7 @@ export function PickerSheet({ mode, seanceId }: { mode: 'session' | 'programme';
       <span style={{ fontSize: 20, fontWeight: 800, flex: 'none' }}>{mode === 'session' ? 'Autre exercice' : 'Ajouter un exercice'}</span>
       <CatalogList picker onPick={x => {
         if (mode === 'programme' && seanceId) { addItem(seanceId, x.id); closeSheet() }
-        else navigate({ name: 'exercise', id: x.id })
+        else { addToSession(x.id); navigate({ name: 'exercise', id: x.id }) }
       }} />
     </Sheet>
   )

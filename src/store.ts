@@ -274,6 +274,34 @@ export function finishSession(): string | null {
   return cur.id
 }
 
+/** Ajoute un exercice à la séance en cours seulement (le programme n'est pas modifié). */
+export function addToSession(exerciseId: string) {
+  const cur = activeSession(state)
+  if (!cur) return
+  const removed = (cur.removed ?? []).filter(id => id !== exerciseId)
+  const base = cur.seanceId ? seanceById(state, cur.seanceId)?.items ?? [] : []
+  const inPlan = base.some(i => i.exerciseId === exerciseId) || (cur.added ?? []).some(i => i.exerciseId === exerciseId)
+  let added = cur.added ?? []
+  if (!inPlan) {
+    // Réglages repris d'une autre séance qui contient l'exercice, sinon 3 séries de 8 à 12.
+    const tpl = state.seances.flatMap(x => x.items).find(i => i.exerciseId === exerciseId)
+    added = [...added, tpl ? { ...tpl } : { exerciseId, sets: 3, repsMin: 8, repsMax: 12, rir: '1-2', note: '' }]
+  }
+  commit('sessions', state.sessions.map(x => (x.id === cur.id ? { ...x, added, removed } : x)))
+}
+
+/** Retire un exercice de la séance en cours seulement, avec ses séries du jour. */
+export function removeFromSession(exerciseId: string) {
+  const cur = activeSession(state)
+  if (!cur) return
+  const ids = state.sets.filter(x => x.sessionId === cur.id && x.exerciseId === exerciseId).map(x => x.id)
+  if (ids.length) deleteSets(ids)
+  if (state.rest?.exerciseId === exerciseId) stopRest()
+  const added = (cur.added ?? []).filter(i => i.exerciseId !== exerciseId)
+  const removed = [...new Set([...(cur.removed ?? []), exerciseId])]
+  commit('sessions', state.sessions.map(x => (x.id === cur.id ? { ...x, added, removed } : x)))
+}
+
 /** Clôture automatique d'une séance oubliée (2 h sans saisie). */
 export function autoCloseCheck() {
   const cur = activeSession(state)
