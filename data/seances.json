@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797876898228,
+ "updatedAt": 1797876902881,
  "items": [
   {
    "id": "seance-1",
@@ -53,14 +53,6 @@
      "repsMin": 8,
      "repsMax": 12,
      "rir": "1-2",
-     "note": ""
-    },
-    {
-     "exerciseId": "dumbbell-overhead-triceps-extension",
-     "sets": 3,
-     "repsMin": 10,
-     "repsMax": 12,
-     "rir": "1",
      "note": ""
     },
     {
