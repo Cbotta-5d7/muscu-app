@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797877949693,
+ "updatedAt": 1797878066554,
  "items": [
   {
    "id": "old-965",
@@ -1240,6 +1240,14 @@
    "kg": 40,
    "reps": 11,
    "ts": 1797877949693
+  },
+  {
+   "id": "mxxm6ika9vrz0",
+   "sessionId": "mxxjohz0g0zsg",
+   "exerciseId": "seated-calf-raise",
+   "kg": 40,
+   "reps": 10,
+   "ts": 1797878066554
   }
  ]
 }
