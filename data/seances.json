@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797876920592,
+ "updatedAt": 1797876925093,
  "items": [
   {
    "id": "seance-1",
@@ -200,11 +200,11 @@
      "note": ""
     },
     {
-     "exerciseId": "dumbbell-overhead-triceps-extension",
+     "exerciseId": "dumbbell-lying-triceps-extension",
      "sets": 3,
-     "repsMin": 10,
+     "repsMin": 8,
      "repsMax": 12,
-     "rir": "1",
+     "rir": "1-2",
      "note": ""
     },
     {
@@ -225,14 +225,6 @@
     },
     {
      "exerciseId": "seated-calf-raise",
-     "sets": 3,
-     "repsMin": 8,
-     "repsMax": 12,
-     "rir": "1-2",
-     "note": ""
-    },
-    {
-     "exerciseId": "dumbbell-lying-triceps-extension",
      "sets": 3,
      "repsMin": 8,
      "repsMax": 12,
