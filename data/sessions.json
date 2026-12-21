@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797875290941,
+ "updatedAt": 1797875306595,
  "items": [
   {
    "id": "old-2026-09-01",
@@ -76,12 +76,6 @@
    "removed": [
     "lying-chest-press"
    ]
-  },
-  {
-   "id": "mxxkj0vxdkosm",
-   "seanceId": "seance-1",
-   "start": 1797875290941,
-   "end": null
   }
  ]
 }
