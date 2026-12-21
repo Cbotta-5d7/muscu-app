@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797874027435,
+ "updatedAt": 1797874217416,
  "items": [
   {
    "id": "old-965",
@@ -1080,6 +1080,14 @@
    "kg": 79,
    "reps": 8,
    "ts": 1797874027435
+  },
+  {
+   "id": "mxxjw0jst9hsi",
+   "sessionId": "mxxjohz0g0zsg",
+   "exerciseId": "chest-press",
+   "kg": 79,
+   "reps": 7,
+   "ts": 1797874217416
   }
  ]
 }
