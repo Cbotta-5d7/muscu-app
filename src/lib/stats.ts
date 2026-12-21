@@ -10,7 +10,16 @@ export function planOf(s: State, sess: Session | null): SeanceItem[] {
   if (!sess) return []
   const base = sess.seanceId ? s.seances.find(x => x.id === sess.seanceId)?.items ?? [] : []
   const removed = new Set(sess.removed ?? [])
-  return [...base.filter(i => !removed.has(i.exerciseId)), ...(sess.added ?? []).filter(i => !removed.has(i.exerciseId))]
+  const plan = [...base.filter(i => !removed.has(i.exerciseId)), ...(sess.added ?? []).filter(i => !removed.has(i.exerciseId))]
+  // Exercice fait pendant la séance sans y avoir été ajouté (ancienne version de l'appli) : compté comme ajouté.
+  const inPlan = new Set(plan.map(i => i.exerciseId))
+  for (const x of s.sets.filter(y => y.sessionId === sess.id).sort((a, b) => a.ts - b.ts)) {
+    if (inPlan.has(x.exerciseId) || removed.has(x.exerciseId)) continue
+    inPlan.add(x.exerciseId)
+    const tpl = s.seances.flatMap(y => y.items).find(i => i.exerciseId === x.exerciseId)
+    plan.push(tpl ? { ...tpl } : { exerciseId: x.exerciseId, sets: 3, repsMin: 8, repsMax: 12, rir: '1-2', note: '' })
+  }
+  return plan
 }
 
 /** Séances passées (hors séance donnée) contenant l'exercice, la plus récente d'abord. */
