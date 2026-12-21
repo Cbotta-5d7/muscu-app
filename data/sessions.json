@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797875366889,
+ "updatedAt": 1797876768697,
  "items": [
   {
    "id": "old-2026-09-01",
@@ -72,7 +72,16 @@
    "seanceId": "seance-1",
    "start": 1797873866749,
    "end": null,
-   "added": [],
+   "added": [
+    {
+     "exerciseId": "dumbbell-lying-triceps-extension",
+     "sets": 3,
+     "repsMin": 8,
+     "repsMax": 12,
+     "rir": "1-2",
+     "note": ""
+    }
+   ],
    "removed": [
     "lying-chest-press"
    ]
