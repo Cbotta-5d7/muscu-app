@@ -159,7 +159,23 @@ async function noScroll(page, label) {
 
   console.log('Terminer')
   await page.click('[aria-label="Retour à la séance"]')
-  await page.click(T('remove-Shoulder Press'))
+  {
+    const b = await page.locator(T('swipe-Shoulder Press')).boundingBox()
+    await page.mouse.move(b.x + b.width - 30, b.y + b.height / 2)
+    await page.mouse.down()
+    for (let i = 1; i <= 4; i++) await page.mouse.move(b.x + b.width - 30 - i * 15, b.y + b.height / 2)
+    await page.mouse.up()
+    await page.waitForTimeout(300)
+    ok(await page.isVisible(T('exo-Shoulder Press')), 'glissement partiel : rien n\'est retiré')
+  }
+  {
+    const b = await page.locator(T('swipe-Shoulder Press')).boundingBox()
+    await page.mouse.move(b.x + b.width - 30, b.y + b.height / 2)
+    await page.mouse.down()
+    for (let i = 1; i <= 10; i++) await page.mouse.move(b.x + b.width - 30 - i * 20, b.y + b.height / 2)
+    await page.mouse.up()
+  }
+  ok(!page.url().includes('shoulder-press'), 'le glissement n\'ouvre pas l\'exercice')
   ok(!(await page.isVisible(T('exo-Shoulder Press'))), 'exercice retiré de la séance en cours')
   await page.click('a[href="#programme"]')
   ok(await page.isVisible('text=Shoulder Press'), 'programme inchangé après le retrait')

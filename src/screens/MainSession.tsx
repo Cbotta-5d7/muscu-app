@@ -1,3 +1,4 @@
+import { useRef, useState, type ReactNode } from 'react'
 import { MuscleIcon } from '../ui/MuscleIcon'
 import { useStore, activeSession, seanceById, navigate, openSheet, finishSession, exById, removeFromSession } from '../store'
 import { sessionRows } from '../lib/stats'
@@ -37,10 +38,10 @@ export function MainSession() {
           const second = extra ? `${ex?.muscle ?? ''} · Hors programme` : `${ex?.muscle ?? ''} · ${r.item!.repsMin}-${r.item!.repsMax} reps`
           const remove = () => {
             const msg = r.done ? `Retirer ${ex?.name ?? 'cet exercice'} de cette séance ? ${r.done === 1 ? 'La série du jour sera effacée' : `Les ${r.done} séries du jour seront effacées`}. Le programme ne change pas.` : `Retirer ${ex?.name ?? 'cet exercice'} de cette séance ? Le programme ne change pas.`
-            if (window.confirm(msg)) removeFromSession(r.exerciseId)
+            if (!r.done || window.confirm(msg)) removeFromSession(r.exerciseId)
           }
           return (
-            <div key={r.exerciseId} style={{ display: 'flex', alignItems: 'stretch', gap: 6, flex: '0 1 62px', minHeight: 44 }}>
+            <SwipeRow key={r.exerciseId} testId={'swipe-' + (ex?.name ?? '')} onSwipe={remove}>
             <FillCard testId={'exo-' + (ex?.name ?? '')} as="button" onClick={() => navigate({ name: 'exercise', id: r.exerciseId })}
               pct={extra ? 100 : (r.done / r.planned) * 100} fill={fill}
               style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '0 12px 0 16px', flex: 1, minWidth: 0, minHeight: 44, boxSizing: 'border-box', background: '#FFFFFF', boxShadow: SHADOW, borderRadius: 22, border: `1px solid ${extra ? '#CFE0FD' : 'transparent'}` }}>
@@ -54,9 +55,7 @@ export function MainSession() {
                 {full ? <IcCheck /> : <IcPlay size={16} />}
               </span>
             </FillCard>
-            <button type="button" aria-label={`Retirer ${ex?.name ?? ''} de la séance`} data-testid={'remove-' + (ex?.name ?? '')} onClick={remove}
-              style={{ width: 44, flex: 'none', border: 0, borderRadius: 22, background: 'transparent', color: '#B3ADBA', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><IcTrash /></button>
-            </div>
+            </SwipeRow>
           )
         })}
       </div>
@@ -67,6 +66,45 @@ export function MainSession() {
         <button type="button" data-testid="finish" onClick={finish} style={{ height: 56, borderRadius: 28, border: 0, background: '#FDE8EA', color: '#D13B4D', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, fontWeight: 700, fontSize: 15 }}>
           <IcStop />Terminer</button>
       </div>
+    </div>
+  )
+}
+
+/** Glisser vers la gauche pour retirer l'exercice de la séance en cours. */
+function SwipeRow({ children, onSwipe, testId }: { children: ReactNode; onSwipe: () => void; testId: string }) {
+  const [dx, setDx] = useState(0)
+  const [anim, setAnim] = useState(false)
+  const g = useRef<{ x: number; y: number; id: number; on: boolean; moved: boolean } | null>(null)
+  const lastMoved = useRef(false)
+  const LIMIT = 110
+  const end = () => {
+    const d = dx
+    g.current = null
+    setAnim(true)
+    setDx(0)
+    if (d <= -LIMIT) onSwipe()
+  }
+  return (
+    <div data-testid={testId} style={{ position: 'relative', display: 'flex', flex: '0 1 62px', minHeight: 44, borderRadius: 22, overflow: 'hidden', touchAction: 'pan-y' }}
+      onPointerDown={e => { g.current = { x: e.clientX, y: e.clientY, id: e.pointerId, on: false, moved: false }; setAnim(false) }}
+      onPointerMove={e => {
+        const t = g.current
+        if (!t || t.id !== e.pointerId) return
+        const mx = e.clientX - t.x, my = e.clientY - t.y
+        if (!t.on) {
+          if (Math.abs(mx) < 10 && Math.abs(my) < 10) return
+          if (Math.abs(my) > Math.abs(mx) || mx > 0) { g.current = null; return }
+          t.on = true; t.moved = true
+          ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+        }
+        setDx(Math.min(0, mx))
+      }}
+      onPointerUp={() => { if (g.current?.on) end(); else g.current = null }}
+      onPointerCancel={() => { g.current = null; setAnim(true); setDx(0) }}
+      onClickCapture={e => { if (lastMoved.current) { e.stopPropagation(); e.preventDefault() } lastMoved.current = false }}
+      onPointerUpCapture={() => { lastMoved.current = !!g.current?.moved }}>
+      <div style={{ position: 'absolute', inset: 0, background: dx <= -LIMIT ? '#D13B4D' : '#F5C9CF', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', padding: '0 22px', opacity: dx ? 1 : 0 }}><span style={{ display: 'flex', transform: `scale(${Math.min(1.25, 0.6 + Math.abs(dx) / LIMIT * 0.6)})`, transition: 'transform 0.1s' }}><IcTrash size={22} /></span></div>
+      <div style={{ position: 'relative', display: 'flex', flex: 1, minWidth: 0, transform: `translateX(${dx}px)`, transition: anim ? 'transform 0.2s ease' : 'none' }}>{children}</div>
     </div>
   )
 }
