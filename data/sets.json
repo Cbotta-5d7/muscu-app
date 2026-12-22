@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797964733574,
+ "updatedAt": 1797964873269,
  "items": [
   {
    "id": "old-965",
@@ -1424,6 +1424,14 @@
    "kg": 52,
    "reps": 12,
    "ts": 1797964733574
+  },
+  {
+   "id": "mxz1v31x7v0ib",
+   "sessionId": "mxyzinkdnu9qx",
+   "exerciseId": "prone-leg-curl",
+   "kg": 50,
+   "reps": 8,
+   "ts": 1797964873269
   }
  ]
 }
