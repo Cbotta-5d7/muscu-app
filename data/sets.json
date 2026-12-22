@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797963678110,
+ "updatedAt": 1797963800289,
  "items": [
   {
    "id": "old-965",
@@ -1360,6 +1360,14 @@
    "kg": 32,
    "reps": 10,
    "ts": 1797963678109
+  },
+  {
+   "id": "mxz1834xj6ne5",
+   "sessionId": "mxyzinkdnu9qx",
+   "exerciseId": "incline-dumbbell-curl",
+   "kg": 32,
+   "reps": 8,
+   "ts": 1797963800289
   }
  ]
 }
