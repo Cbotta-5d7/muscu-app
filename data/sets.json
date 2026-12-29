@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798553897250,
+ "updatedAt": 1798554004810,
  "items": [
   {
    "id": "old-965",
@@ -1536,6 +1536,14 @@
    "kg": 20,
    "reps": 12,
    "ts": 1798553897250
+  },
+  {
+   "id": "my8sm7uxe2p4b",
+   "sessionId": "my8r1lv1ubc97",
+   "exerciseId": "dumbbell-lateral-raise",
+   "kg": 20,
+   "reps": 8,
+   "ts": 1798554004809
   }
  ]
 }
