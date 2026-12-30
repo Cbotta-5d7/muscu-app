@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798649461896,
+ "updatedAt": 1798649649809,
  "items": [
   {
    "id": "old-965",
@@ -1648,6 +1648,14 @@
    "kg": 115,
    "reps": 12,
    "ts": 1798649461896
+  },
+  {
+   "id": "myadk80g3aur7",
+   "sessionId": "myad6xa47iuyn",
+   "exerciseId": "seated-row",
+   "kg": 55,
+   "reps": 9,
+   "ts": 1798649649808
   }
  ]
 }
