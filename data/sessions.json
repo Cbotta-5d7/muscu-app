@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798555843601,
+ "updatedAt": 1798649029373,
  "items": [
   {
    "id": "old-2026-09-01",
@@ -97,6 +97,12 @@
    "seanceId": "seance-1",
    "start": 1798551363565,
    "end": 1798555843601
+  },
+  {
+   "id": "myad6xa47iuyn",
+   "seanceId": "seance-2",
+   "start": 1798649029372,
+   "end": null
   }
  ]
 }
