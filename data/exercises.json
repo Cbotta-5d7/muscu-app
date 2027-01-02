@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798910923280,
+ "updatedAt": 1798912741482,
  "items": [
   {
    "id": "chest-press",
@@ -175,7 +175,7 @@
    "name": "Leg Extension",
    "equipment": "Machine Matrix Aura (réf. G3-S71)",
    "muscle": "Quadriceps",
-   "rest": 90,
+   "rest": 120,
    "status": "Confirmé",
    "technique": "Règle le dossier pour que l'arrière des genoux touche le bord du siège et que l'axe de rotation de la machine soit en face de tes genoux. Le boudin repose sur le bas des tibias, juste au-dessus des chevilles. Tiens les poignées, fessiers collés au siège. Tends les jambes en 1 s sans à-coup, marque un temps en haut, redescends en 2-3 s jusqu'à environ 90°.",
    "lumbar": "",
