@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798912306015,
+ "updatedAt": 1798912469934,
  "items": [
   {
    "id": "seance-1",
@@ -217,7 +217,7 @@
     },
     {
      "exerciseId": "hack-squat",
-     "sets": 3,
+     "sets": 2,
      "repsMin": 8,
      "repsMax": 12,
      "rir": "1-2",
