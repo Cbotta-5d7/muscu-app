@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798910243807,
+ "updatedAt": 1798910458790,
  "items": [
   {
    "id": "old-965",
@@ -1832,6 +1832,14 @@
    "kg": 85,
    "reps": 10,
    "ts": 1798910243807
+  },
+  {
+   "id": "myeou9idxr2x2",
+   "sessionId": "myeoau6trt4v9",
+   "exerciseId": "incline-dumbbell-press",
+   "kg": 52,
+   "reps": 8,
+   "ts": 1798910458790
   }
  ]
 }
