@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798911846091,
+ "updatedAt": 1798911994921,
  "items": [
   {
    "id": "old-965",
@@ -1904,6 +1904,14 @@
    "kg": 25,
    "reps": 12,
    "ts": 1798911846090
+  },
+  {
+   "id": "myepr6spv5hhj",
+   "sessionId": "myeoau6trt4v9",
+   "exerciseId": "dumbbell-lying-triceps-extension",
+   "kg": 25,
+   "reps": 12,
+   "ts": 1798911994921
   }
  ]
 }
