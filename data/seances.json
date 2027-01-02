@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798912287817,
+ "updatedAt": 1798912306015,
  "items": [
   {
    "id": "seance-1",
@@ -208,22 +208,6 @@
      "note": ""
     },
     {
-     "exerciseId": "seated-calf-raise",
-     "sets": 2,
-     "repsMin": 8,
-     "repsMax": 12,
-     "rir": "1-2",
-     "note": ""
-    },
-    {
-     "exerciseId": "leg-press",
-     "sets": 2,
-     "repsMin": 8,
-     "repsMax": 10,
-     "rir": "1-2",
-     "note": ""
-    },
-    {
      "exerciseId": "leg-extension",
      "sets": 2,
      "repsMin": 10,
@@ -234,6 +218,14 @@
     {
      "exerciseId": "hack-squat",
      "sets": 3,
+     "repsMin": 8,
+     "repsMax": 12,
+     "rir": "1-2",
+     "note": ""
+    },
+    {
+     "exerciseId": "seated-calf-raise",
+     "sets": 2,
      "repsMin": 8,
      "repsMax": 12,
      "rir": "1-2",
