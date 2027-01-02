@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797964791527,
+ "updatedAt": 1798910923280,
  "items": [
   {
    "id": "chest-press",
@@ -25,7 +25,7 @@
    "name": "Pec Fly",
    "equipment": "Machine Matrix Aura (Pec Fly / Rear Delt)",
    "muscle": "Pectoraux",
-   "rest": 90,
+   "rest": 150,
    "status": "Confirmé",
    "technique": "Règle le siège pour que les poignées soient à hauteur des épaules et tes bras parallèles au sol. Dos et tête collés au dossier, pieds à plat. Coudes légèrement fléchis et fixes du début à la fin : seules les épaules bougent. Rapproche les poignées devant la poitrine en 1 s, reviens en 2 s jusqu'à sentir l'étirement des pectoraux, sans que les coudes passent derrière la ligne des épaules.",
    "lumbar": "",
